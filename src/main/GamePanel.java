@@ -1,5 +1,7 @@
 package main;
 
+import entity.Player;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -8,7 +10,7 @@ public class GamePanel extends JPanel implements Runnable {
     // Screen settings
     final int originalTileSize = 16;
     final int scale = 3;
-    final int tileSize = originalTileSize * scale;
+    public final int tileSize = originalTileSize * scale;
 
     final int maxScreenColumns = 16;
     final int maxScreenRows = 12;
@@ -19,6 +21,7 @@ public class GamePanel extends JPanel implements Runnable {
 
     KeyHandler keyHandler = new KeyHandler();
     Thread gameThread;
+    Player player = new Player(this, keyHandler);
 
     // Set player's default position
     int playerX = 100;
@@ -82,19 +85,7 @@ public class GamePanel extends JPanel implements Runnable {
 
     public void update() {
 
-        // Update player's position
-
-        if (keyHandler.upPressed)
-            playerY -= playerSpeed;
-
-        else if (keyHandler.downPressed)
-            playerY += playerSpeed;
-
-        else if (keyHandler.leftPressed)
-            playerX -= playerSpeed;
-
-        else if (keyHandler.rightPressed)
-            playerX += playerSpeed;
+        player.update();
     }
 
     // Draw a component (player)
@@ -103,8 +94,9 @@ public class GamePanel extends JPanel implements Runnable {
         super.paintComponent(graphics);
 
         Graphics2D graphics2D = (Graphics2D)graphics;
-        graphics2D.setColor(Color.white);
-        graphics2D.fillRect(playerX, playerY, tileSize, tileSize);
+
+        player.draw(graphics2D);
+
         graphics2D.dispose();
     }
 }
