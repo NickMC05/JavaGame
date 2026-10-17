@@ -19,5 +19,8 @@ public class Main {
 
         window.setLocationRelativeTo(null);
         window.setVisible(true);
+
+        // Start game
+        gamePanel.startGameThread();
     }
 }
