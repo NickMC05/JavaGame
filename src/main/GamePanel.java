@@ -88,7 +88,7 @@ public class GamePanel extends JPanel implements Runnable {
         player.update();
     }
 
-    // Draw a component (player)
+    // Draw a component
     public void paintComponent(Graphics graphics) {
 
         super.paintComponent(graphics);
