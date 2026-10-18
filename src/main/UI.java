@@ -26,7 +26,7 @@ public class UI {
         arial_40 = new Font("Arial", Font.PLAIN, 40);
         arial_80Bold = new Font("Arial", Font.BOLD, 80);
 
-        OBJECT_Key key = new OBJECT_Key();
+        OBJECT_Key key = new OBJECT_Key(gamePanel);
         keyImage = key.image;
     }
 

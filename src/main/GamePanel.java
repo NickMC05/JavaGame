@@ -113,6 +113,11 @@ public class GamePanel extends JPanel implements Runnable {
 
         Graphics2D graphics2D = (Graphics2D)graphics;
 
+        // Debug
+        long drawStart = 0;
+        if (keyHandler.checkDrawTime)
+            drawStart = System.nanoTime();
+
         // Tile
         tileManager.draw(graphics2D);
 
@@ -128,6 +133,16 @@ public class GamePanel extends JPanel implements Runnable {
 
         // UI
         ui.draw(graphics2D);
+
+        // Debug
+        if (keyHandler.checkDrawTime) {
+
+            long drawEnd = System.nanoTime();
+            long passed = drawEnd - drawStart;
+            graphics2D.setColor(Color.white);
+            graphics2D.drawString("Draw Time: " + passed, 10, 400);
+            System.out.println("Draw Time: " + passed);
+        }
 
         graphics2D.dispose();
     }
