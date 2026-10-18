@@ -24,6 +24,9 @@ public class Player extends Entity {
         screenX = (gamePanel.screenWidth / 2) - (gamePanel.tileSize / 2);
         screenY = (gamePanel.screenHeight / 2) - (gamePanel.tileSize / 2);
 
+        // Player's collision box
+        solidArea = new Rectangle(8, 16, 32, 32);
+
         setDefaultValues();
         getPlayerImage();
     }
@@ -61,18 +64,28 @@ public class Player extends Entity {
         if (keyHandler.upPressed || keyHandler.downPressed ||
             keyHandler.leftPressed || keyHandler.rightPressed) {
 
-            if (keyHandler.upPressed) {
+            if (keyHandler.upPressed)
                 direction = "up";
-                worldY -= speed;
-            } else if (keyHandler.downPressed) {
+            else if (keyHandler.downPressed)
                 direction = "down";
-                worldY += speed;
-            } else if (keyHandler.leftPressed) {
+            else if (keyHandler.leftPressed)
                 direction = "left";
-                worldX -= speed;
-            } else if (keyHandler.rightPressed) {
+            else if (keyHandler.rightPressed)
                 direction = "right";
-                worldX += speed;
+
+            // Check tile collision
+            collisionOn = false;
+            gamePanel.collisionChecker.checkTile(this);
+
+            if (collisionOn == false) {
+
+                switch (direction) {
+
+                    case "up"    -> worldY -= speed;
+                    case "down"  -> worldY += speed;
+                    case "left"  -> worldX -= speed;
+                    case "right" -> worldX += speed;
+                }
             }
 
             // Switch the sprite for animation
