@@ -29,7 +29,8 @@ public class GamePanel extends JPanel implements Runnable {
     // System
     TileManager tileManager = new TileManager(this);
     KeyHandler keyHandler = new KeyHandler();
-    Sound sound = new Sound();
+    Sound music = new Sound();
+    Sound soundEffect = new Sound();
     public CollisionChecker collisionChecker = new CollisionChecker(this);
     public AssetSetter assetSetter = new AssetSetter(this);
     Thread gameThread;
@@ -129,19 +130,19 @@ public class GamePanel extends JPanel implements Runnable {
 
     public void playMusic(int index) {
 
-        sound.setFile(index);
-        sound.play();
-        sound.loop();
+        music.setFile(index);
+        music.play();
+        music.loop();
     }
 
     public void stopMusic() {
 
-        sound.stop();
+        music.stop();
     }
 
     public void playSoundEffect(int index) {
 
-        sound.setFile(index);
-        sound.play();
+        soundEffect.setFile(index);
+        soundEffect.play();
     }
 }
