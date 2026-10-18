@@ -133,6 +133,11 @@ public class Player extends Entity {
                     }
                     System.out.println("Key:" + hasKey);
                     break;
+
+                case "Boots":
+                    speed += 2;
+                    gamePanel.object[index] = null;
+                    break;
             }
         }
     }

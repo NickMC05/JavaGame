@@ -1,5 +1,6 @@
 package main;
 
+import object.OBJECT_Boots;
 import object.OBJECT_Chest;
 import object.OBJECT_Door;
 import object.OBJECT_Key;
@@ -44,5 +45,9 @@ public class AssetSetter {
         gamePanel.object[6] = new OBJECT_Chest();
         gamePanel.object[6].worldX = 10 * gamePanel.tileSize;
         gamePanel.object[6].worldY = 7 * gamePanel.tileSize;
+
+        gamePanel.object[7] = new OBJECT_Boots();
+        gamePanel.object[7].worldX = 37 * gamePanel.tileSize;
+        gamePanel.object[7].worldY = 42 * gamePanel.tileSize;
     }
 }
