@@ -22,16 +22,19 @@ public class GamePanel extends JPanel implements Runnable {
     // World settings
     public final int maxWorldColumns = 50;
     public final int maxWorldRows = 50;
-    public final int worldWidth = tileSize * maxWorldColumns;
-    public final int worldHeight = tileSize * maxWorldRows;
 
+    // FPS
     int FPS = 60;
 
+    // System
     TileManager tileManager = new TileManager(this);
     KeyHandler keyHandler = new KeyHandler();
-    Thread gameThread;
+    Sound sound = new Sound();
     public CollisionChecker collisionChecker = new CollisionChecker(this);
     public AssetSetter assetSetter = new AssetSetter(this);
+    Thread gameThread;
+
+    // Entity and object
     public Player player = new Player(this, keyHandler);
     public SuperObject object[] = new SuperObject[10];
 
@@ -48,6 +51,7 @@ public class GamePanel extends JPanel implements Runnable {
     public void setupGame() {
 
         assetSetter.setObject();
+        playMusic(0);
     }
 
     public void startGameThread() {
@@ -121,5 +125,23 @@ public class GamePanel extends JPanel implements Runnable {
         player.draw(graphics2D);
 
         graphics2D.dispose();
+    }
+
+    public void playMusic(int index) {
+
+        sound.setFile(index);
+        sound.play();
+        sound.loop();
+    }
+
+    public void stopMusic() {
+
+        sound.stop();
+    }
+
+    public void playSoundEffect(int index) {
+
+        sound.setFile(index);
+        sound.play();
     }
 }

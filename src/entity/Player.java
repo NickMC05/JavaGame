@@ -121,6 +121,7 @@ public class Player extends Entity {
             switch (objectName) {
 
                 case "Key":
+                    gamePanel.playSoundEffect(1);
                     hasKey++;
                     gamePanel.object[index] = null;
                     System.out.println("Key:" + hasKey);
@@ -128,6 +129,7 @@ public class Player extends Entity {
 
                 case "Door":
                     if (hasKey > 0) {
+                        gamePanel.playSoundEffect(3);
                         gamePanel.object[index] = null;
                         hasKey--;
                     }
@@ -135,6 +137,7 @@ public class Player extends Entity {
                     break;
 
                 case "Boots":
+                    gamePanel.playSoundEffect(2);
                     speed += 2;
                     gamePanel.object[index] = null;
                     break;
