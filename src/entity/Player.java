@@ -18,6 +18,11 @@ public class Player extends Entity {
 
     public int hasKey = 0;
 
+    int standCounter = 0;
+    int pixelCounter = 0;
+
+    boolean moving = false;
+
     public Player(GamePanel gamePanel, KeyHandler keyHandler) {
 
         this.gamePanel = gamePanel;
@@ -27,7 +32,11 @@ public class Player extends Entity {
         screenY = (gamePanel.screenHeight / 2) - (gamePanel.tileSize / 2);
 
         // Player's collision box
-        solidArea = new Rectangle(8, 16, 32, 32);
+        solidArea = new Rectangle();
+        solidArea.x = 1;
+        solidArea.y = 1;
+        solidArea.width = 46;
+        solidArea.height = 46;
         solidAreaDefaultX = solidArea.x;
         solidAreaDefaultY = solidArea.y;
 
@@ -64,26 +73,45 @@ public class Player extends Entity {
 
     public void update() {
 
-        // Update player facing direction and position
-        if (keyHandler.upPressed || keyHandler.downPressed ||
-            keyHandler.leftPressed || keyHandler.rightPressed) {
+        if (!moving) {
 
-            if (keyHandler.upPressed)
-                direction = "up";
-            else if (keyHandler.downPressed)
-                direction = "down";
-            else if (keyHandler.leftPressed)
-                direction = "left";
-            else if (keyHandler.rightPressed)
-                direction = "right";
+            // Update player facing direction and position
+            if (keyHandler.upPressed || keyHandler.downPressed ||
+                keyHandler.leftPressed || keyHandler.rightPressed) {
 
-            // Check tile collision
-            collisionOn = false;
-            gamePanel.collisionChecker.checkTile(this);
+                if (keyHandler.upPressed)
+                    direction = "up";
+                else if (keyHandler.downPressed)
+                    direction = "down";
+                else if (keyHandler.leftPressed)
+                    direction = "left";
+                else if (keyHandler.rightPressed)
+                    direction = "right";
 
-            // Check object collision
-            int objectIndex = gamePanel.collisionChecker.checkObject(this, true);
-            pickUpObject(objectIndex);
+                moving = true;
+
+                // Check tile collision
+                collisionOn = false;
+                gamePanel.collisionChecker.checkTile(this);
+
+                // Check object collision
+                int objectIndex = gamePanel.collisionChecker.checkObject(this, true);
+                pickUpObject(objectIndex);
+
+            }
+            else {
+
+                standCounter++;
+
+                if (standCounter == 20) {
+
+                    spriteNumber = 1;
+                    standCounter = 0;
+                }
+            }
+        }
+
+        if (moving) {
 
             // If no collision, player can move
             if (collisionOn == false) {
@@ -108,6 +136,12 @@ public class Player extends Entity {
                     spriteNumber = 1;
 
                 spriteCounter = 0;
+            }
+
+            pixelCounter += speed;
+            if (pixelCounter == 48) {
+                moving = false;
+                pixelCounter = 0;
             }
         }
     }
@@ -194,5 +228,9 @@ public class Player extends Entity {
         }
 
         graphics2D.drawImage(image, screenX, screenY, gamePanel.tileSize, gamePanel.tileSize, null);
+
+        // Display collision area
+        // graphics2D.setColor(Color.red);
+        // graphics2D.drawRect(screenX + solidArea.x, screenY + solidArea.y, solidArea.width, solidArea.height);
     }
 }
