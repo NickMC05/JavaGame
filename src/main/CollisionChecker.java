@@ -31,56 +31,109 @@ public class CollisionChecker {
         switch (entity.direction) {
 
             case "up":
-
                 entityTopRow = (entityTopWorldY - entity.speed) / gamePanel.tileSize;
                 tileNumber1 = gamePanel.tileManager.mapTileNumber[entityLeftColumn][entityTopRow];
                 tileNumber2 = gamePanel.tileManager.mapTileNumber[entityRightColumn][entityTopRow];
-                
                 if (gamePanel.tileManager.tile[tileNumber1].collision ||
                         gamePanel.tileManager.tile[tileNumber2].collision)
-
                     entity.collisionOn = true;
-
                 break;
 
             case "down":
-                
                 entityBottomRow = (entityBottomWorldY + entity.speed) / gamePanel.tileSize;
                 tileNumber1 = gamePanel.tileManager.mapTileNumber[entityLeftColumn][entityBottomRow];
                 tileNumber2 = gamePanel.tileManager.mapTileNumber[entityRightColumn][entityBottomRow];
-
                 if (gamePanel.tileManager.tile[tileNumber1].collision ||
                         gamePanel.tileManager.tile[tileNumber2].collision)
-
                     entity.collisionOn = true;
-
                 break;
 
             case "left":
-                
                 entityLeftColumn = (entityLeftWorldX - entity.speed) / gamePanel.tileSize;
                 tileNumber1 = gamePanel.tileManager.mapTileNumber[entityLeftColumn][entityTopRow];
                 tileNumber2 = gamePanel.tileManager.mapTileNumber[entityLeftColumn][entityBottomRow];
-
                 if (gamePanel.tileManager.tile[tileNumber1].collision ||
                         gamePanel.tileManager.tile[tileNumber2].collision)
-
                     entity.collisionOn = true;
-
                 break;
 
             case "right":
-
                 entityRightColumn = (entityRightWorldX + entity.speed) / gamePanel.tileSize;
                 tileNumber1 = gamePanel.tileManager.mapTileNumber[entityRightColumn][entityTopRow];
                 tileNumber2 = gamePanel.tileManager.mapTileNumber[entityRightColumn][entityBottomRow];
-
                 if (gamePanel.tileManager.tile[tileNumber1].collision ||
                         gamePanel.tileManager.tile[tileNumber2].collision)
-
                     entity.collisionOn = true;
-
                 break;
         }
+    }
+
+    public int checkObject(Entity entity, boolean player) {
+
+        int index = 999;
+
+        for (int i = 0; i < gamePanel.object.length; i++) {
+
+            if (gamePanel.object[i] != null) {
+
+                // Get entity's solid area position
+                entity.solidArea.x += entity.worldX;
+                entity.solidArea.y += entity.worldY;
+
+                // Get object's solid area position
+                gamePanel.object[i].solidArea.x += gamePanel.object[i].worldX;
+                gamePanel.object[i].solidArea.y += gamePanel.object[i].worldY;
+
+                switch (entity.direction) {
+
+                    case "up":
+                        entity.solidArea.y -= entity.speed;
+                        if (entity.solidArea.intersects(gamePanel.object[i].solidArea)) {
+                            if (gamePanel.object[i].collision)
+                                entity.collisionOn = true;
+                            if (player)
+                                index = i;
+                        }
+                        break;
+
+                    case "down":
+                        entity.solidArea.y += entity.speed;
+                        if (entity.solidArea.intersects(gamePanel.object[i].solidArea)) {
+                            if (gamePanel.object[i].collision)
+                                entity.collisionOn = true;
+                            if (player)
+                                index = i;
+                        }
+                        break;
+
+                    case "left":
+                        entity.solidArea.x -= entity.speed;
+                        if (entity.solidArea.intersects(gamePanel.object[i].solidArea)) {
+                            if (gamePanel.object[i].collision)
+                                entity.collisionOn = true;
+                            if (player)
+                                index = i;
+                        }
+                        break;
+
+                    case "right":
+                        entity.solidArea.x += entity.speed;
+                        if (entity.solidArea.intersects(gamePanel.object[i].solidArea)) {
+                            if (gamePanel.object[i].collision)
+                                entity.collisionOn = true;
+                            if (player)
+                                index = i;
+                        }
+                        break;
+                }
+
+                entity.solidArea.x = entity.solidAreaDefaultX;
+                entity.solidArea.y = entity.solidAreaDefaultY;
+                gamePanel.object[i].solidArea.x = gamePanel.object[i].solidAreaDefaultX;
+                gamePanel.object[i].solidArea.y = gamePanel.object[i].solidAreaDefaultY;
+            }
+        }
+
+        return index;
     }
 }

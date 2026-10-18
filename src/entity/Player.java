@@ -16,6 +16,8 @@ public class Player extends Entity {
     public final int screenX;
     public final int screenY;
 
+    int hasKey = 0;
+
     public Player(GamePanel gamePanel, KeyHandler keyHandler) {
 
         this.gamePanel = gamePanel;
@@ -26,6 +28,8 @@ public class Player extends Entity {
 
         // Player's collision box
         solidArea = new Rectangle(8, 16, 32, 32);
+        solidAreaDefaultX = solidArea.x;
+        solidAreaDefaultY = solidArea.y;
 
         setDefaultValues();
         getPlayerImage();
@@ -77,6 +81,11 @@ public class Player extends Entity {
             collisionOn = false;
             gamePanel.collisionChecker.checkTile(this);
 
+            // Check object collision
+            int objectIndex = gamePanel.collisionChecker.checkObject(this, true);
+            pickUpObject(objectIndex);
+
+            // If no collision, player can move
             if (collisionOn == false) {
 
                 switch (direction) {
@@ -99,6 +108,31 @@ public class Player extends Entity {
                     spriteNumber = 1;
 
                 spriteCounter = 0;
+            }
+        }
+    }
+
+    public void pickUpObject(int index) {
+
+        if (index != 999) {
+
+            String objectName = gamePanel.object[index].name;
+
+            switch (objectName) {
+
+                case "Key":
+                    hasKey++;
+                    gamePanel.object[index] = null;
+                    System.out.println("Key:" + hasKey);
+                    break;
+
+                case "Door":
+                    if (hasKey > 0) {
+                        gamePanel.object[index] = null;
+                        hasKey--;
+                    }
+                    System.out.println("Key:" + hasKey);
+                    break;
             }
         }
     }
