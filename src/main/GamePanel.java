@@ -33,6 +33,7 @@ public class GamePanel extends JPanel implements Runnable {
     Sound soundEffect = new Sound();
     public CollisionChecker collisionChecker = new CollisionChecker(this);
     public AssetSetter assetSetter = new AssetSetter(this);
+    public UI ui = new UI(this);
     Thread gameThread;
 
     // Entity and object
@@ -124,6 +125,9 @@ public class GamePanel extends JPanel implements Runnable {
 
         // Player
         player.draw(graphics2D);
+
+        // UI
+        ui.draw(graphics2D);
 
         graphics2D.dispose();
     }

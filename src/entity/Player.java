@@ -16,7 +16,7 @@ public class Player extends Entity {
     public final int screenX;
     public final int screenY;
 
-    int hasKey = 0;
+    public int hasKey = 0;
 
     public Player(GamePanel gamePanel, KeyHandler keyHandler) {
 
@@ -124,7 +124,7 @@ public class Player extends Entity {
                     gamePanel.playSoundEffect(1);
                     hasKey++;
                     gamePanel.object[index] = null;
-                    System.out.println("Key:" + hasKey);
+                    gamePanel.ui.showMessage("You got a key!");
                     break;
 
                 case "Door":
@@ -132,14 +132,22 @@ public class Player extends Entity {
                         gamePanel.playSoundEffect(3);
                         gamePanel.object[index] = null;
                         hasKey--;
-                    }
-                    System.out.println("Key:" + hasKey);
+                        gamePanel.ui.showMessage("You opened the door!");
+                    } else {
+                        gamePanel.ui.showMessage("You need a key!");                    }
                     break;
 
                 case "Boots":
                     gamePanel.playSoundEffect(2);
                     speed += 2;
                     gamePanel.object[index] = null;
+                    gamePanel.ui.showMessage("Speed up!");
+                    break;
+
+                case "Chest":
+                    gamePanel.ui.gameFinished = true;
+                    gamePanel.stopMusic();
+                    gamePanel.playSoundEffect(4);
                     break;
             }
         }
