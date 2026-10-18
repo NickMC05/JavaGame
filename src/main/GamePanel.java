@@ -1,6 +1,7 @@
 package main;
 
 import entity.Player;
+import object.SuperObject;
 import tile.TileManager;
 
 import javax.swing.*;
@@ -30,12 +31,9 @@ public class GamePanel extends JPanel implements Runnable {
     KeyHandler keyHandler = new KeyHandler();
     Thread gameThread;
     public CollisionChecker collisionChecker = new CollisionChecker(this);
+    public AssetSetter assetSetter = new AssetSetter(this);
     public Player player = new Player(this, keyHandler);
-
-    // Set player's default position
-    int playerX = 100;
-    int playerY = 100;
-    int playerSpeed = 4;
+    public SuperObject object[] = new SuperObject[10];
 
     public GamePanel() {
 
@@ -45,6 +43,11 @@ public class GamePanel extends JPanel implements Runnable {
         this.setDoubleBuffered(true);
         this.addKeyListener(keyHandler);
         this.setFocusable(true);
+    }
+
+    public void setupGame() {
+
+        assetSetter.setObject();
     }
 
     public void startGameThread() {
@@ -104,7 +107,17 @@ public class GamePanel extends JPanel implements Runnable {
 
         Graphics2D graphics2D = (Graphics2D)graphics;
 
+        // Tile
         tileManager.draw(graphics2D);
+
+        // Object
+        for (int i = 0; i < object.length; i++) {
+
+            if (object[i] != null)
+                object[i].draw(graphics2D, this);
+        }
+
+        // Player
         player.draw(graphics2D);
 
         graphics2D.dispose();

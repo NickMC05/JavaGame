@@ -21,6 +21,7 @@ public class Main {
         window.setVisible(true);
 
         // Start game
+        gamePanel.setupGame();
         gamePanel.startGameThread();
     }
 }

@@ -37,10 +37,9 @@ public class CollisionChecker {
                 tileNumber2 = gamePanel.tileManager.mapTileNumber[entityRightColumn][entityTopRow];
                 
                 if (gamePanel.tileManager.tile[tileNumber1].collision ||
-                        gamePanel.tileManager.tile[tileNumber2].collision) {
+                        gamePanel.tileManager.tile[tileNumber2].collision)
 
                     entity.collisionOn = true;
-                }
 
                 break;
 
@@ -51,10 +50,9 @@ public class CollisionChecker {
                 tileNumber2 = gamePanel.tileManager.mapTileNumber[entityRightColumn][entityBottomRow];
 
                 if (gamePanel.tileManager.tile[tileNumber1].collision ||
-                        gamePanel.tileManager.tile[tileNumber2].collision) {
+                        gamePanel.tileManager.tile[tileNumber2].collision)
 
                     entity.collisionOn = true;
-                }
 
                 break;
 
@@ -65,10 +63,9 @@ public class CollisionChecker {
                 tileNumber2 = gamePanel.tileManager.mapTileNumber[entityLeftColumn][entityBottomRow];
 
                 if (gamePanel.tileManager.tile[tileNumber1].collision ||
-                        gamePanel.tileManager.tile[tileNumber2].collision) {
+                        gamePanel.tileManager.tile[tileNumber2].collision)
 
                     entity.collisionOn = true;
-                }
 
                 break;
 
@@ -79,10 +76,9 @@ public class CollisionChecker {
                 tileNumber2 = gamePanel.tileManager.mapTileNumber[entityRightColumn][entityBottomRow];
 
                 if (gamePanel.tileManager.tile[tileNumber1].collision ||
-                        gamePanel.tileManager.tile[tileNumber2].collision) {
+                        gamePanel.tileManager.tile[tileNumber2].collision)
 
                     entity.collisionOn = true;
-                }
 
                 break;
         }
