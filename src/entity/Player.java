@@ -11,7 +11,6 @@ import java.io.IOException;
 
 public class Player extends Entity {
 
-    GamePanel gamePanel;
     KeyHandler keyHandler;
 
     public final int screenX;
@@ -23,6 +22,8 @@ public class Player extends Entity {
     boolean moving = false;
 
     public Player(GamePanel gamePanel, KeyHandler keyHandler) {
+
+        super(gamePanel);
 
         this.gamePanel = gamePanel;
         this.keyHandler = keyHandler;
@@ -54,30 +55,14 @@ public class Player extends Entity {
 
     public void getPlayerImage() {
 
-        up1 = setup("boy_up_1");
-        up2 = setup("boy_up_2");
-        down1 = setup("boy_down_1");
-        down2 = setup("boy_down_2");
-        left1 = setup("boy_left_1");
-        left2 = setup("boy_left_2");
-        right1 = setup("boy_right_1");
-        right2 = setup("boy_right_2");
-    }
-
-    public BufferedImage setup(String imageName) {
-
-        UtilityTool utilityTool = new UtilityTool();
-        BufferedImage image = null;
-
-        try {
-            image = ImageIO.read(getClass().getResourceAsStream("/player/" + imageName + ".png"));
-            image = utilityTool.scaleImage(image, gamePanel.tileSize, gamePanel.tileSize);
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
-        return image;
+        up1 = setup("/player/boy_up_1");
+        up2 = setup("/player/boy_up_2");
+        down1 = setup("/player/boy_down_1");
+        down2 = setup("/player/boy_down_2");
+        left1 = setup("/player/boy_left_1");
+        left2 = setup("/player/boy_left_2");
+        right1 = setup("/player/boy_right_1");
+        right2 = setup("/player/boy_right_2");
     }
 
     public void update() {
@@ -107,6 +92,9 @@ public class Player extends Entity {
                 int objectIndex = gamePanel.collisionChecker.checkObject(this, true);
                 pickUpObject(objectIndex);
 
+                // Check NPC collision
+                int npcIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.npc);
+                interactNPC(npcIndex);
             }
             else {
 
@@ -163,6 +151,12 @@ public class Player extends Entity {
             // switch (objectName) {
             //    case "...":
         }
+    }
+
+    public void interactNPC(int index) {
+
+        if (index != 999)
+            System.out.println("You are hitting an NPC!");
     }
 
     public void draw(Graphics2D graphics2D) {

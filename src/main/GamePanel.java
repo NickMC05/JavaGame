@@ -1,5 +1,6 @@
 package main;
 
+import entity.Entity;
 import entity.Player;
 import object.SuperObject;
 import tile.TileManager;
@@ -39,6 +40,7 @@ public class GamePanel extends JPanel implements Runnable {
     // Entity and object
     public Player player = new Player(this, keyHandler);
     public SuperObject object[] = new SuperObject[10];
+    public Entity npc[] = new Entity[10];
 
     // Game state
     public enum GameState {
@@ -60,6 +62,7 @@ public class GamePanel extends JPanel implements Runnable {
     public void setupGame() {
 
         assetSetter.setObject();
+        assetSetter.setNPC();
         playMusic(0);
         gameState = GameState.play;
     }
@@ -111,8 +114,18 @@ public class GamePanel extends JPanel implements Runnable {
 
     public void update() {
 
-        if (gameState == GameState.play)
+        if (gameState == GameState.play) {
+
+            // Player
             player.update();
+
+            // NPC
+            for (int i = 0; i < npc.length; i++) {
+                if (npc[i] != null) {
+                    npc[i].update();
+                }
+            }
+        }
     }
 
     // Draw a component
@@ -135,6 +148,13 @@ public class GamePanel extends JPanel implements Runnable {
 
             if (object[i] != null)
                 object[i].draw(graphics2D, this);
+        }
+
+        // NPC
+        for (int i = 0; i < npc.length; i++) {
+
+            if (npc[i] != null)
+                npc[i].draw(graphics2D);
         }
 
         // Player
