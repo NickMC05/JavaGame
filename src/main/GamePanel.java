@@ -122,9 +122,8 @@ public class GamePanel extends JPanel implements Runnable {
 
             // NPC
             for (int i = 0; i < npc.length; i++) {
-                if (npc[i] != null) {
+                if (npc[i] != null)
                     npc[i].update();
-                }
             }
         }
     }
@@ -133,8 +132,7 @@ public class GamePanel extends JPanel implements Runnable {
     public void paintComponent(Graphics graphics) {
 
         super.paintComponent(graphics);
-
-        Graphics2D graphics2D = (Graphics2D)graphics;
+        Graphics2D graphics2D = (Graphics2D) graphics;
 
         // Debug
         long drawStart = 0;
@@ -146,14 +144,12 @@ public class GamePanel extends JPanel implements Runnable {
 
         // Object
         for (int i = 0; i < object.length; i++) {
-
             if (object[i] != null)
                 object[i].draw(graphics2D, this);
         }
 
         // NPC
         for (int i = 0; i < npc.length; i++) {
-
             if (npc[i] != null)
                 npc[i].draw(graphics2D);
         }
@@ -166,7 +162,6 @@ public class GamePanel extends JPanel implements Runnable {
 
         // Debug
         if (keyHandler.checkDrawTime) {
-
             long drawEnd = System.nanoTime();
             long passed = drawEnd - drawStart;
             graphics2D.setColor(Color.white);

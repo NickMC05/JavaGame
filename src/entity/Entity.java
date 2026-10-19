@@ -48,7 +48,6 @@ public class Entity {
 
         // Look at player
         switch (gamePanel.player.direction) {
-
             case "up"    -> direction = "down";
             case "down"  -> direction = "up";
             case "left"  -> direction = "right";
@@ -60,16 +59,15 @@ public class Entity {
 
         setAction();
 
+        // Collision check
         collisionOn = false;
         gamePanel.collisionChecker.checkTile(this);
         gamePanel.collisionChecker.checkObject(this, false);
         gamePanel.collisionChecker.checkPlayer(this);
 
         // If no collision, player can move
-        if (collisionOn == false) {
-
+        if (!collisionOn) {
             switch (direction) {
-
                 case "up"    -> worldY -= speed;
                 case "down"  -> worldY += speed;
                 case "left"  -> worldX -= speed;
@@ -80,7 +78,6 @@ public class Entity {
         // Switch the sprite for animation
         spriteCounter++;
         if (spriteCounter > 12) {
-
             // TODO: refactor the hardcoded statements and magic number
             if (spriteNumber == 1)
                 spriteNumber = 2;
@@ -93,52 +90,23 @@ public class Entity {
 
     public void draw(Graphics2D graphics2D) {
 
-        BufferedImage image = null;
-
         int screenX = worldX - gamePanel.player.worldX + gamePanel.player.screenX;
         int screenY = worldY - gamePanel.player.worldY + gamePanel.player.screenY;
 
         // Render tiles that are visible in player camera
         if (worldX + gamePanel.tileSize > gamePanel.player.worldX - gamePanel.player.screenX &&
-                worldX - gamePanel.tileSize < gamePanel.player.worldX + gamePanel.player.screenX &&
-                worldY + gamePanel.tileSize > gamePanel.player.worldY - gamePanel.player.screenY &&
-                worldY - gamePanel.tileSize < gamePanel.player.worldY + gamePanel.player.screenY) {
+            worldX - gamePanel.tileSize < gamePanel.player.worldX + gamePanel.player.screenX &&
+            worldY + gamePanel.tileSize > gamePanel.player.worldY - gamePanel.player.screenY &&
+            worldY - gamePanel.tileSize < gamePanel.player.worldY + gamePanel.player.screenY) {
 
-            // TODO: refactor the hardcoded sprite selection
-            switch (direction) {
-
-                case "up":
-                    if (spriteNumber == 1)
-                        image = up1;
-                    else if (spriteNumber == 2) {
-                        image = up2;
-                    }
-                    break;
-
-                case "down":
-                    if (spriteNumber == 1)
-                        image = down1;
-                    else if (spriteNumber == 2) {
-                        image = down2;
-                    }
-                    break;
-
-                case "left":
-                    if (spriteNumber == 1)
-                        image = left1;
-                    else if (spriteNumber == 2) {
-                        image = left2;
-                    }
-                    break;
-
-                case "right":
-                    if (spriteNumber == 1)
-                        image = right1;
-                    else if (spriteNumber == 2) {
-                        image = right2;
-                    }
-                    break;
-            }
+            // Selects the sprite based on direction and animation frame
+            BufferedImage image = switch (direction) {
+                case "up"    -> spriteNumber == 1 ? up1 : up2;
+                case "down"  -> spriteNumber == 1 ? down1 : down2;
+                case "left"  -> spriteNumber == 1 ? left1 : left2;
+                case "right" -> spriteNumber == 1 ? right1 : right2;
+                default      -> down1;
+            };
 
             graphics2D.drawImage(image, screenX, screenY, gamePanel.tileSize, gamePanel.tileSize, null);
         }
@@ -146,6 +114,7 @@ public class Entity {
 
     public BufferedImage setup(String imagePath) {
 
+        // Loads a sprite image from resources and scales it to the game's tile size
         UtilityTool utilityTool = new UtilityTool();
         BufferedImage image = null;
 

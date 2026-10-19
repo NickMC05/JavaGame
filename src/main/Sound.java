@@ -12,8 +12,6 @@ public class Sound {
 
     public Sound() {
 
-        // TODO: make it less hardcoded for maintainability if possible
-
         soundURL[0] = getClass().getResource("/sounds/BlueBoyAdventure.wav");
         soundURL[1] = getClass().getResource("/sounds/coin.wav");
         soundURL[2] = getClass().getResource("/sounds/powerup.wav");
@@ -28,23 +26,12 @@ public class Sound {
             clip = AudioSystem.getClip();
             clip.open(audioInputStream);
 
-        } catch (Exception e) {
-
-        }
+        } catch (Exception e) {}
     }
 
-    public void play() {
+    public void play() { clip.start(); }
 
-        clip.start();
-    }
+    public void loop() { clip.loop(Clip.LOOP_CONTINUOUSLY); }
 
-    public void loop() {
-
-        clip.loop(Clip.LOOP_CONTINUOUSLY);
-    }
-
-    public void stop() {
-
-        clip.stop();
-    }
+    public void stop() { clip.stop(); }
 }

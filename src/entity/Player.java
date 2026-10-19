@@ -70,17 +70,12 @@ public class Player extends Entity {
         if (!moving) {
 
             // Update player facing direction and position
-            if (keyHandler.upPressed || keyHandler.downPressed ||
-                keyHandler.leftPressed || keyHandler.rightPressed) {
+            if (keyHandler.upPressed || keyHandler.downPressed || keyHandler.leftPressed || keyHandler.rightPressed) {
 
-                if (keyHandler.upPressed)
-                    direction = "up";
-                else if (keyHandler.downPressed)
-                    direction = "down";
-                else if (keyHandler.leftPressed)
-                    direction = "left";
-                else if (keyHandler.rightPressed)
-                    direction = "right";
+                if      (keyHandler.upPressed)    direction = "up";
+                else if (keyHandler.downPressed)  direction = "down";
+                else if (keyHandler.leftPressed)  direction = "left";
+                else if (keyHandler.rightPressed) direction = "right";
 
                 moving = true;
 
@@ -97,11 +92,8 @@ public class Player extends Entity {
                 interactNPC(npcIndex);
             }
             else {
-
                 standCounter++;
-
                 if (standCounter == 20) {
-
                     spriteNumber = 1;
                     standCounter = 0;
                 }
@@ -111,10 +103,8 @@ public class Player extends Entity {
         if (moving) {
 
             // If no collision, player can move
-            if (collisionOn == false) {
-
+            if (!collisionOn) {
                 switch (direction) {
-
                     case "up"    -> worldY -= speed;
                     case "down"  -> worldY += speed;
                     case "left"  -> worldX -= speed;
@@ -125,7 +115,6 @@ public class Player extends Entity {
             // Switch the sprite for animation
             spriteCounter++;
             if (spriteCounter > 12) {
-
                 // TODO: refactor the hardcoded statements and magic number
                 if (spriteNumber == 1)
                     spriteNumber = 2;
@@ -135,7 +124,7 @@ public class Player extends Entity {
                 spriteCounter = 0;
             }
 
-            // Tile/Grid based movement not in use
+            // Tile/Grid based movement (not in use)
                 // pixelCounter += speed;
                 // if (pixelCounter == 48) {
                 //     moving = false;
@@ -149,67 +138,37 @@ public class Player extends Entity {
 
         if (index != 999) {
 
-            // String objectName = gamePanel.object[index].name;
-            // switch (objectName) {
-            //    case "...":
+            // Object interaction (not in use)
+                // String objectName = gamePanel.object[index].name;
+                // switch (objectName) {
+                //    case "...":
         }
     }
 
     public void interactNPC(int index) {
 
+        // Play NPC dialogue
         if (gamePanel.keyHandler.enterPressed && index != 999) {
-
             gamePanel.gameState = GamePanel.GameState.dialogue;
             gamePanel.npc[index].speak();
         }
-
         gamePanel.keyHandler.enterPressed = false;
     }
 
     public void draw(Graphics2D graphics2D) {
 
-        BufferedImage image = null;
-
-        // TODO: refactor the hardcoded sprite selection
-        switch (direction) {
-
-            case "up":
-                if (spriteNumber == 1)
-                    image = up1;
-                else if (spriteNumber == 2) {
-                    image = up2;
-                }
-                break;
-
-            case "down":
-                if (spriteNumber == 1)
-                    image = down1;
-                else if (spriteNumber == 2) {
-                    image = down2;
-                }
-                break;
-
-            case "left":
-                if (spriteNumber == 1)
-                    image = left1;
-                else if (spriteNumber == 2) {
-                    image = left2;
-                }
-                break;
-
-            case "right":
-                if (spriteNumber == 1)
-                    image = right1;
-                else if (spriteNumber == 2) {
-                    image = right2;
-                }
-                break;
-        }
-
+        // Get either 1st or 2nd sprite for animation
+        BufferedImage image = switch (direction) {
+            case "up"    -> spriteNumber == 1 ? up1 : up2;
+            case "down"  -> spriteNumber == 1 ? down1 : down2;
+            case "left"  -> spriteNumber == 1 ? left1 : left2;
+            case "right" -> spriteNumber == 1 ? right1 : right2;
+            default      -> down1;
+        };
         graphics2D.drawImage(image, screenX, screenY, null);
 
-        // Display collision area
-        // graphics2D.setColor(Color.red);
-        // graphics2D.drawRect(screenX + solidArea.x, screenY + solidArea.y, solidArea.width, solidArea.height);
+        // Display collision area for debugging (not in use)
+            // graphics2D.setColor(Color.red);
+            // graphics2D.drawRect(screenX + solidArea.x, screenY + solidArea.y, solidArea.width, solidArea.height);
     }
 }

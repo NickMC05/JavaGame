@@ -80,6 +80,7 @@ public class TileManager {
 
     private void setup(int index, String imageName, boolean collision) {
 
+        // Loads and scales a tile image, then sets its collision property
         UtilityTool utilityTool = new UtilityTool();
 
         try {
@@ -95,35 +96,16 @@ public class TileManager {
 
     private void loadMap(String filePath) {
 
-        try {
-            InputStream inputStream = getClass().getResourceAsStream(filePath);
-            BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
+        // Loads the tile map from a text file into the world map array
+        try (BufferedReader bufferedReader = new BufferedReader(
+                new InputStreamReader(getClass().getResourceAsStream(filePath)))) {
 
-            int column = 0;
-            int row = 0;
+            for (int row = 0; row < gamePanel.maxWorldRows; row++) {
+                String[] numbers = bufferedReader.readLine().split(" ");
 
-            while (column < gamePanel.maxWorldColumns && row < gamePanel.maxWorldRows) {
-
-                String line = bufferedReader.readLine();
-
-                while (column < gamePanel.maxWorldColumns) {
-
-                    String numbers[] = line.split(" ");
-                    int number = Integer.parseInt(numbers[column]);
-
-                    mapTileNumber[column][row] = number;
-
-                    column++;
-                }
-
-                if (column == gamePanel.maxWorldColumns) {
-
-                    column = 0;
-                    row++;
-                }
+                for (int column = 0; column < gamePanel.maxWorldColumns; column++)
+                    mapTileNumber[column][row] = Integer.parseInt(numbers[column]);
             }
-
-            bufferedReader.close();
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -132,34 +114,23 @@ public class TileManager {
 
     public void draw(Graphics2D graphics2D) {
 
-        int worldColumn = 0;
-        int worldRow = 0;
+        for (int row = 0; row < gamePanel.maxWorldRows; row++) {
+            for (int column = 0; column < gamePanel.maxWorldColumns; column++) {
 
-        while (worldColumn < gamePanel.maxWorldColumns && worldRow < gamePanel.maxWorldRows) {
+                // Calculates the tile's world position and its corresponding screen position relative to the player
+                int tileNumber = mapTileNumber[column][row];
+                int worldX = column * gamePanel.tileSize;
+                int worldY = row * gamePanel.tileSize;
+                int screenX = worldX - gamePanel.player.worldX + gamePanel.player.screenX;
+                int screenY = worldY - gamePanel.player.worldY + gamePanel.player.screenY;
 
-            int tileNumber = mapTileNumber[worldColumn][worldRow];
+                // Renders only tiles within the camera's visible area
+                if (worldX + gamePanel.tileSize > gamePanel.player.worldX - gamePanel.player.screenX &&
+                        worldX - gamePanel.tileSize < gamePanel.player.worldX + gamePanel.player.screenX &&
+                        worldY + gamePanel.tileSize > gamePanel.player.worldY - gamePanel.player.screenY &&
+                        worldY - gamePanel.tileSize < gamePanel.player.worldY + gamePanel.player.screenY)
 
-            // Set tile position based on player's character and camera position
-            int worldX = worldColumn * gamePanel.tileSize;
-            int worldY = worldRow * gamePanel.tileSize;
-            int screenX = worldX - gamePanel.player.worldX + gamePanel.player.screenX;
-            int screenY = worldY - gamePanel.player.worldY + gamePanel.player.screenY;
-
-            // Render tiles that are visible in player camera
-            if (worldX + gamePanel.tileSize > gamePanel.player.worldX - gamePanel.player.screenX &&
-                worldX - gamePanel.tileSize < gamePanel.player.worldX + gamePanel.player.screenX &&
-                worldY + gamePanel.tileSize > gamePanel.player.worldY - gamePanel.player.screenY &&
-                worldY - gamePanel.tileSize < gamePanel.player.worldY + gamePanel.player.screenY)
-
-                graphics2D.drawImage(tile[tileNumber].image, screenX, screenY, gamePanel.tileSize, gamePanel.tileSize, null);
-
-            worldColumn++;
-
-            if (worldColumn == gamePanel.maxWorldColumns) {
-
-                worldColumn = 0;
-                worldRow++;
+                    graphics2D.drawImage(tile[tileNumber].image, screenX, screenY, gamePanel.tileSize, gamePanel.tileSize, null);
             }
-        }
-    }
+        }}
 }
