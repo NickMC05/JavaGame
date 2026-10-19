@@ -28,7 +28,7 @@ public class GamePanel extends JPanel implements Runnable {
 
     // System
     TileManager tileManager = new TileManager(this);
-    KeyHandler keyHandler = new KeyHandler();
+    KeyHandler keyHandler = new KeyHandler(this);
     Sound music = new Sound();
     Sound soundEffect = new Sound();
     public CollisionChecker collisionChecker = new CollisionChecker(this);
@@ -39,6 +39,13 @@ public class GamePanel extends JPanel implements Runnable {
     // Entity and object
     public Player player = new Player(this, keyHandler);
     public SuperObject object[] = new SuperObject[10];
+
+    // Game state
+    public enum GameState {
+        play,
+        pause
+    }
+    GameState gameState;
 
     public GamePanel() {
 
@@ -54,6 +61,7 @@ public class GamePanel extends JPanel implements Runnable {
 
         assetSetter.setObject();
         playMusic(0);
+        gameState = GameState.play;
     }
 
     public void startGameThread() {
@@ -103,7 +111,8 @@ public class GamePanel extends JPanel implements Runnable {
 
     public void update() {
 
-        player.update();
+        if (gameState == GameState.play)
+            player.update();
     }
 
     // Draw a component

@@ -9,8 +9,8 @@ import java.text.DecimalFormat;
 public class UI {
 
     GamePanel gamePanel;
+    Graphics2D graphics2D;
     Font arial_40, arial_80Bold;
-    BufferedImage keyImage;
     public boolean messageOn = false;
     public String message = "";
     int messageCounter = 0;
@@ -25,9 +25,6 @@ public class UI {
 
         arial_40 = new Font("Arial", Font.PLAIN, 40);
         arial_80Bold = new Font("Arial", Font.BOLD, 80);
-
-        OBJECT_Key key = new OBJECT_Key(gamePanel);
-        keyImage = key.image;
     }
 
     public void showMessage(String text) {
@@ -38,67 +35,31 @@ public class UI {
 
     public void draw(Graphics2D graphics2D) {
 
-        // Game completed UI
-        if (gameFinished) {
+        this.graphics2D = graphics2D;
+        graphics2D.setFont(arial_40);
+        graphics2D.setColor(Color.white);
 
-            // Subtext
-            graphics2D.setFont(arial_40);
-            graphics2D.setColor(Color.white);
+        if (gamePanel.gameState == GamePanel.GameState.play) {
+            // TODO: do play state stuff later
+        } else
+            drawPauseScreen();
+    }
 
-            String text;
-            int textLength;
-            int x, y;
+    private void drawPauseScreen() {
 
-            text = "You found the treasure!";
-            textLength = (int) graphics2D.getFontMetrics().getStringBounds(text, graphics2D).getWidth();
-            x = (gamePanel.screenWidth / 2) - (textLength / 2);
-            y = (gamePanel.screenHeight / 2) - (gamePanel.tileSize * 3);
-            graphics2D.drawString(text, x, y);
+        graphics2D.setFont(graphics2D.getFont().deriveFont(Font.PLAIN, 80F));
 
-            // Time
-            text = "Your time is: " + decimalFormat.format(playTime) + "!";
-            textLength = (int) graphics2D.getFontMetrics().getStringBounds(text, graphics2D).getWidth();
-            x = (gamePanel.screenWidth / 2) - (textLength / 2);
-            y = (gamePanel.screenHeight / 2) + (gamePanel.tileSize * 4);
-            graphics2D.drawString(text, x, y);
+        String text = "PAUSED";
+        int x = getXforCenteredText(text);
+        int y = gamePanel.screenHeight / 2;
 
-            // Title
-            graphics2D.setFont(arial_80Bold);
-            graphics2D.setColor(Color.yellow);
+        graphics2D.drawString(text, x, y);
+    }
 
-            text = "Congratulations!";
-            textLength = (int) graphics2D.getFontMetrics().getStringBounds(text, graphics2D).getWidth();
-            x = (gamePanel.screenWidth / 2) - (textLength / 2);
-            y = (gamePanel.screenHeight / 2) + (gamePanel.tileSize * 2);
-            graphics2D.drawString(text, x, y);
+    public int getXforCenteredText(String text) {
 
-            gamePanel.gameThread = null;
-        }
-        else {
-
-            graphics2D.setFont(arial_40);
-            graphics2D.setColor(Color.white);
-            graphics2D.drawImage(keyImage, gamePanel.tileSize / 2, gamePanel.tileSize / 2, gamePanel.tileSize, gamePanel.tileSize, null);
-            graphics2D.drawString("x " + gamePanel.player.hasKey, 75, 65);
-
-            // Time
-            playTime += (double) 1 / 60;
-            graphics2D.drawString("Time: " + decimalFormat.format(playTime), gamePanel.tileSize * 11, 65);
-
-            // If notification message is on
-            if (messageOn) {
-
-                graphics2D.setFont(graphics2D.getFont().deriveFont(30F));
-                graphics2D.drawString(message, gamePanel.tileSize / 2, gamePanel.tileSize * 5);
-
-                messageCounter++;
-
-                if (messageCounter > 120) {
-
-                    messageCounter = 0;
-                    messageOn = false;
-                }
-            }
-        }
+        int length = (int) graphics2D.getFontMetrics().getStringBounds(text, graphics2D).getWidth();
+        int x = (gamePanel.screenWidth / 2) - (length / 2);
+        return x;
     }
 }

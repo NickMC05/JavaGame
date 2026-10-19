@@ -17,8 +17,6 @@ public class Player extends Entity {
     public final int screenX;
     public final int screenY;
 
-    public int hasKey = 0;
-
     int standCounter = 0;
     int pixelCounter = 0;
 
@@ -161,40 +159,9 @@ public class Player extends Entity {
 
         if (index != 999) {
 
-            String objectName = gamePanel.object[index].name;
-
-            switch (objectName) {
-
-                case "Key":
-                    gamePanel.playSoundEffect(1);
-                    hasKey++;
-                    gamePanel.object[index] = null;
-                    gamePanel.ui.showMessage("You got a key!");
-                    break;
-
-                case "Door":
-                    if (hasKey > 0) {
-                        gamePanel.playSoundEffect(3);
-                        gamePanel.object[index] = null;
-                        hasKey--;
-                        gamePanel.ui.showMessage("You opened the door!");
-                    } else {
-                        gamePanel.ui.showMessage("You need a key!");                    }
-                    break;
-
-                case "Boots":
-                    gamePanel.playSoundEffect(2);
-                    speed += 2;
-                    gamePanel.object[index] = null;
-                    gamePanel.ui.showMessage("Speed up!");
-                    break;
-
-                case "Chest":
-                    gamePanel.ui.gameFinished = true;
-                    gamePanel.stopMusic();
-                    gamePanel.playSoundEffect(4);
-                    break;
-            }
+            // String objectName = gamePanel.object[index].name;
+            // switch (objectName) {
+            //    case "...":
         }
     }
 
