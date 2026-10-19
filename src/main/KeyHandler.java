@@ -6,7 +6,7 @@ import java.awt.event.KeyListener;
 public class KeyHandler implements KeyListener {
 
     GamePanel gamePanel;
-    public boolean upPressed, downPressed, leftPressed, rightPressed;
+    public boolean upPressed, downPressed, leftPressed, rightPressed, enterPressed;
 
     // Debug
     boolean checkDrawTime = false;
@@ -17,32 +17,45 @@ public class KeyHandler implements KeyListener {
     }
 
     @Override
-    public void keyTyped(KeyEvent e) {
-
-    }
+    public void keyTyped(KeyEvent e) {}
 
     @Override
     public void keyPressed(KeyEvent e) {
 
-        switch (e.getKeyCode()) {
+        // Play state
+        if (gamePanel.gameState == GamePanel.GameState.play) {
 
-            // Movement
-            case KeyEvent.VK_W -> upPressed = true;
-            case KeyEvent.VK_S -> downPressed = true;
-            case KeyEvent.VK_A -> leftPressed = true;
-            case KeyEvent.VK_D -> rightPressed = true;
+            switch (e.getKeyCode()) {
 
-            // Pause/Play
-            case KeyEvent.VK_ESCAPE -> {
+                // Movement
+                case KeyEvent.VK_W -> upPressed = true;
+                case KeyEvent.VK_S -> downPressed = true;
+                case KeyEvent.VK_A -> leftPressed = true;
+                case KeyEvent.VK_D -> rightPressed = true;
 
-                if (gamePanel.gameState == GamePanel.GameState.play)
-                    gamePanel.gameState = GamePanel.GameState.pause;
-                else
-                    gamePanel.gameState = GamePanel.GameState.play;
+                // Pause
+                case KeyEvent.VK_ESCAPE -> gamePanel.gameState = GamePanel.GameState.pause;
+
+                // Dialogue
+                case KeyEvent.VK_ENTER -> enterPressed = true;
+
+                // Debug
+                case KeyEvent.VK_T -> checkDrawTime = !checkDrawTime;
             }
+        }
 
-            // Debug
-            case KeyEvent.VK_T -> checkDrawTime = !checkDrawTime;
+        // Pause state
+        else if (gamePanel.gameState == GamePanel.GameState.pause) {
+
+            if (e.getKeyCode() == KeyEvent.VK_ESCAPE)
+                gamePanel.gameState = GamePanel.GameState.play;
+        }
+
+        // Dialogue state
+        else if (gamePanel.gameState == GamePanel.GameState.dialogue) {
+
+            if (e.getKeyCode() == KeyEvent.VK_ENTER)
+                gamePanel.gameState = GamePanel.GameState.play;
         }
     }
 

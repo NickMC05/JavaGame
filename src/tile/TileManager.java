@@ -29,7 +29,7 @@ public class TileManager {
         loadMap("/maps/world02.txt");
     }
 
-    public void getTileImage() {
+    private void getTileImage() {
 
         // Placeholder
         setup(0, "grass00", false);
@@ -78,7 +78,7 @@ public class TileManager {
         setup(41, "tree", true);
     }
 
-    public void setup(int index, String imageName, boolean collision) {
+    private void setup(int index, String imageName, boolean collision) {
 
         UtilityTool utilityTool = new UtilityTool();
 
@@ -93,7 +93,7 @@ public class TileManager {
         }
     }
 
-    public void loadMap(String filePath) {
+    private void loadMap(String filePath) {
 
         try {
             InputStream inputStream = getClass().getResourceAsStream(filePath);

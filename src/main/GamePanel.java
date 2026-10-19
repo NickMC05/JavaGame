@@ -29,7 +29,7 @@ public class GamePanel extends JPanel implements Runnable {
 
     // System
     TileManager tileManager = new TileManager(this);
-    KeyHandler keyHandler = new KeyHandler(this);
+    public KeyHandler keyHandler = new KeyHandler(this);
     Sound music = new Sound();
     Sound soundEffect = new Sound();
     public CollisionChecker collisionChecker = new CollisionChecker(this);
@@ -45,9 +45,10 @@ public class GamePanel extends JPanel implements Runnable {
     // Game state
     public enum GameState {
         play,
-        pause
+        pause,
+        dialogue
     }
-    GameState gameState;
+    public GameState gameState = GameState.play;
 
     public GamePanel() {
 
@@ -112,7 +113,7 @@ public class GamePanel extends JPanel implements Runnable {
         }
     }
 
-    public void update() {
+    private void update() {
 
         if (gameState == GameState.play) {
 
@@ -176,19 +177,19 @@ public class GamePanel extends JPanel implements Runnable {
         graphics2D.dispose();
     }
 
-    public void playMusic(int index) {
+    private void playMusic(int index) {
 
         music.setFile(index);
         music.play();
         music.loop();
     }
 
-    public void stopMusic() {
+    private void stopMusic() {
 
         music.stop();
     }
 
-    public void playSoundEffect(int index) {
+    private void playSoundEffect(int index) {
 
         soundEffect.setFile(index);
         soundEffect.play();

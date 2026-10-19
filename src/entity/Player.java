@@ -135,11 +135,13 @@ public class Player extends Entity {
                 spriteCounter = 0;
             }
 
-            pixelCounter += speed;
-            if (pixelCounter == 48) {
-                moving = false;
-                pixelCounter = 0;
-            }
+            // Tile/Grid based movement not in use
+                // pixelCounter += speed;
+                // if (pixelCounter == 48) {
+                //     moving = false;
+                //     pixelCounter = 0;
+                // }
+            moving = false;
         }
     }
 
@@ -155,8 +157,13 @@ public class Player extends Entity {
 
     public void interactNPC(int index) {
 
-        if (index != 999)
-            System.out.println("You are hitting an NPC!");
+        if (gamePanel.keyHandler.enterPressed && index != 999) {
+
+            gamePanel.gameState = GamePanel.GameState.dialogue;
+            gamePanel.npc[index].speak();
+        }
+
+        gamePanel.keyHandler.enterPressed = false;
     }
 
     public void draw(Graphics2D graphics2D) {

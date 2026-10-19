@@ -27,12 +27,34 @@ public class Entity {
 
     public int actionLockCounter = 0;
 
+    String dialogues[] = new String[20];
+    int dialogueIndex = 0;
+
     public Entity(GamePanel gamePanel) {
 
         this.gamePanel = gamePanel;
     }
 
     public void setAction() {}
+
+    public void speak() {
+
+        if (dialogues[dialogueIndex] == null)
+            dialogueIndex = 0;
+
+        // Update UI dialogue text
+        gamePanel.ui.currentDialogue = dialogues[dialogueIndex];
+        dialogueIndex++;
+
+        // Look at player
+        switch (gamePanel.player.direction) {
+
+            case "up"    -> direction = "down";
+            case "down"  -> direction = "up";
+            case "left"  -> direction = "right";
+            case "right" -> direction = "left";
+        }
+    }
 
     public void update() {
 

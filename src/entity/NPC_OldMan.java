@@ -14,6 +14,7 @@ public class NPC_OldMan extends Entity {
         direction = "down";
 
         getImage();
+        setDialogue();
     }
 
     public void getImage() {
@@ -28,24 +29,31 @@ public class NPC_OldMan extends Entity {
         right2 = setup("/npc/oldman_right_2");
     }
 
+    public void setDialogue() {
+
+        dialogues[0] = "Hi bro.";
+        dialogues[1] = "Our life is\nno correct.";
+        dialogues[2] = "GIVE UP!";
+    }
+
     public void setAction() {
 
+        // Random move
         actionLockCounter++;
-
         if (actionLockCounter == 120) {
 
             Random random = new Random();
             int number = random.nextInt(4);
 
             switch (number) {
-
                 case 0 -> direction = "up";
                 case 1 -> direction = "down";
                 case 2 -> direction = "left";
                 case 3 -> direction = "right";
             }
-
             actionLockCounter = 0;
         }
     }
+
+    public void speak() { super.speak(); }
 }
