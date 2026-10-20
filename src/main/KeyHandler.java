@@ -22,8 +22,74 @@ public class KeyHandler implements KeyListener {
     @Override
     public void keyPressed(KeyEvent e) {
 
+        // Title state
+        if (gamePanel.gameState == GamePanel.GameState.title) {
+
+            // First title screen
+            if (gamePanel.ui.titleScreenState == UI.TitleScreenState.first) {
+
+                switch (e.getKeyCode()) {
+
+                    // Title options navigation
+                    case KeyEvent.VK_W -> {
+                        gamePanel.ui.commandNumber--;
+                        if (gamePanel.ui.commandNumber < 0)
+                            gamePanel.ui.commandNumber = 2;
+                    }
+                    case KeyEvent.VK_S -> {
+                        gamePanel.ui.commandNumber++;
+                        if (gamePanel.ui.commandNumber > 2)
+                            gamePanel.ui.commandNumber = 0;
+                    }
+                    case KeyEvent.VK_ENTER -> {
+                        if (gamePanel.ui.commandNumber == 0)
+                            gamePanel.ui.titleScreenState = UI.TitleScreenState.second;
+                        else if (gamePanel.ui.commandNumber == 2)
+                            System.exit(0);
+                    }
+                }
+            }
+
+            // Second title screen
+            else if (gamePanel.ui.titleScreenState == UI.TitleScreenState.second) {
+
+                switch (e.getKeyCode()) {
+
+                    // Title options navigation
+                    case KeyEvent.VK_W -> {
+                        gamePanel.ui.commandNumber--;
+                        if (gamePanel.ui.commandNumber < 0)
+                            gamePanel.ui.commandNumber = 3;
+                    }
+                    case KeyEvent.VK_S -> {
+                        gamePanel.ui.commandNumber++;
+                        if (gamePanel.ui.commandNumber > 3)
+                            gamePanel.ui.commandNumber = 0;
+                    }
+                    case KeyEvent.VK_ENTER -> {
+                        if (gamePanel.ui.commandNumber == 0) {
+                            System.out.println("Do some fighter specific stuff!");
+                            gamePanel.gameState = GamePanel.GameState.play;
+                            gamePanel.playMusic(0);
+                        } else if (gamePanel.ui.commandNumber == 1) {
+                            System.out.println("Do some thief specific stuff!");
+                            gamePanel.gameState = GamePanel.GameState.play;
+                            gamePanel.playMusic(0);
+                        } else if (gamePanel.ui.commandNumber == 2) {
+                            System.out.println("Do some sorcerer specific stuff!");
+                            gamePanel.gameState = GamePanel.GameState.play;
+                            gamePanel.playMusic(0);
+                        }
+                        else if (gamePanel.ui.commandNumber == 3) {
+                            gamePanel.ui.titleScreenState = UI.TitleScreenState.first;
+                        }
+                    }
+                }
+            }
+        }
+
         // Play state
-        if (gamePanel.gameState == GamePanel.GameState.play) {
+        else if (gamePanel.gameState == GamePanel.GameState.play) {
 
             switch (e.getKeyCode()) {
 

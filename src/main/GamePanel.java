@@ -44,11 +44,12 @@ public class GamePanel extends JPanel implements Runnable {
 
     // Game state
     public enum GameState {
+        title,
         play,
         pause,
         dialogue
     }
-    public GameState gameState = GameState.play;
+    public GameState gameState = GameState.title;
 
     public GamePanel() {
 
@@ -64,8 +65,6 @@ public class GamePanel extends JPanel implements Runnable {
 
         assetSetter.setObject();
         assetSetter.setNPC();
-        playMusic(0);
-        gameState = GameState.play;
     }
 
     public void startGameThread() {
@@ -139,26 +138,35 @@ public class GamePanel extends JPanel implements Runnable {
         if (keyHandler.checkDrawTime)
             drawStart = System.nanoTime();
 
-        // Tile
-        tileManager.draw(graphics2D);
+        // Title screen
+        if (gameState == GameState.title) {
 
-        // Object
-        for (int i = 0; i < object.length; i++) {
-            if (object[i] != null)
-                object[i].draw(graphics2D, this);
+            ui.draw(graphics2D);
+
+        // Others
+        } else {
+
+            // Tile
+            tileManager.draw(graphics2D);
+
+            // Object
+            for (int i = 0; i < object.length; i++) {
+                if (object[i] != null)
+                    object[i].draw(graphics2D, this);
+            }
+
+            // NPC
+            for (int i = 0; i < npc.length; i++) {
+                if (npc[i] != null)
+                    npc[i].draw(graphics2D);
+            }
+
+            // Player
+            player.draw(graphics2D);
+
+            // UI
+            ui.draw(graphics2D);
         }
-
-        // NPC
-        for (int i = 0; i < npc.length; i++) {
-            if (npc[i] != null)
-                npc[i].draw(graphics2D);
-        }
-
-        // Player
-        player.draw(graphics2D);
-
-        // UI
-        ui.draw(graphics2D);
 
         // Debug
         if (keyHandler.checkDrawTime) {
@@ -172,19 +180,19 @@ public class GamePanel extends JPanel implements Runnable {
         graphics2D.dispose();
     }
 
-    private void playMusic(int index) {
+    public void playMusic(int index) {
 
         music.setFile(index);
         music.play();
         music.loop();
     }
 
-    private void stopMusic() {
+    public void stopMusic() {
 
         music.stop();
     }
 
-    private void playSoundEffect(int index) {
+    public void playSoundEffect(int index) {
 
         soundEffect.setFile(index);
         soundEffect.play();
