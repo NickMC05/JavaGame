@@ -1,6 +1,8 @@
 package main;
 
+import object.OBJECT_Heart;
 import object.OBJECT_Key;
+import object.SuperObject;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -11,6 +13,7 @@ public class UI {
     GamePanel gamePanel;
     Graphics2D graphics2D;
     Font arial_40, arial_80Bold;
+    BufferedImage heart_full, heart_half, heart_blank;
     public boolean messageOn = false;
     public String message = "";
     int messageCounter = 0;
@@ -30,6 +33,12 @@ public class UI {
 
         arial_40 = new Font("Arial", Font.PLAIN, 40);
         arial_80Bold = new Font("Arial", Font.BOLD, 80);
+
+        // Create HUD object
+        SuperObject heart = new OBJECT_Heart(gamePanel);
+        heart_full = heart.image;
+        heart_half = heart.image2;
+        heart_blank = heart.image3;
     }
 
     public void showMessage(String text) {
@@ -47,9 +56,45 @@ public class UI {
         switch (gamePanel.gameState) {
 
             case title -> drawTitleScreen();
+            case play -> drawPlayerLife();
             case pause -> drawPauseScreen();
             case dialogue -> drawDialogueScreen();
         }
+    }
+
+    private void drawPlayerLife() {
+
+        // Test
+        gamePanel.player.life = 3;
+
+        int x = gamePanel.tileSize / 2;
+        int y = gamePanel.tileSize / 2;
+        int i = 0;
+
+        // Draw blank life
+        while (i < gamePanel.player.maxLife/2) {
+
+            graphics2D.drawImage(heart_blank, x, y, null);
+            i++;
+            x += gamePanel.tileSize;
+        }
+
+        // Reset
+        x = gamePanel.tileSize / 2;
+        y = gamePanel.tileSize / 2;
+        i = 0;
+
+        // Draw current life
+        while (i < gamePanel.player.life) {
+
+            graphics2D.drawImage(heart_half, x, y, null);
+            i++;
+            if (i < gamePanel.player.life)
+                graphics2D.drawImage(heart_full, x, y, null);
+            i++;
+            x += gamePanel.tileSize;
+        }
+
     }
 
     private void drawTitleScreen() {
