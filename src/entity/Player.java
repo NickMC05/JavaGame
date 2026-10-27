@@ -94,6 +94,11 @@ public class Player extends Entity {
                 // Check NPC collision
                 int npcIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.npc);
                 interactNPC(npcIndex);
+
+                // Check event
+                gamePanel.eventHandler.checkEvent();
+
+                gamePanel.keyHandler.enterPressed = false;
             }
             else {
                 standCounter++;
@@ -156,7 +161,6 @@ public class Player extends Entity {
             gamePanel.gameState = GamePanel.GameState.dialogue;
             gamePanel.npc[index].speak();
         }
-        gamePanel.keyHandler.enterPressed = false;
     }
 
     public void draw(Graphics2D graphics2D) {

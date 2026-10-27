@@ -64,9 +64,6 @@ public class UI {
 
     private void drawPlayerLife() {
 
-        // Test
-        gamePanel.player.life = 3;
-
         int x = gamePanel.tileSize / 2;
         int y = gamePanel.tileSize / 2;
         int i = 0;
