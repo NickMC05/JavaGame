@@ -26,12 +26,22 @@ public class Entity {
     public boolean collisionOn = false;
 
     public int actionLockCounter = 0;
+    public boolean invincible = false;
+    public int invincibleCounter = 0;
 
     String dialogues[] = new String[20];
     int dialogueIndex = 0;
     public BufferedImage image, image2, image3;
     public String name;
     public boolean collision = false;
+
+    // Entity type
+    public enum Type {
+        player,
+        npc,
+        monster
+    }
+    public Type type;
 
     // Character status
     public int maxLife;
@@ -70,7 +80,15 @@ public class Entity {
         collisionOn = false;
         gamePanel.collisionChecker.checkTile(this);
         gamePanel.collisionChecker.checkObject(this, false);
-        gamePanel.collisionChecker.checkPlayer(this);
+        gamePanel.collisionChecker.checkEntity(this, gamePanel.npc);
+        gamePanel.collisionChecker.checkEntity(this, gamePanel.monster);
+        boolean contactPlayer = gamePanel.collisionChecker.checkPlayer(this);
+
+        // Give damage to player if applicable
+        if (this.type == Type.monster && contactPlayer && !gamePanel.player.invincible) {
+            gamePanel.player.life -= 1;
+            gamePanel.player.invincible = true;
+        }
 
         // If no collision, player can move
         if (!collisionOn) {

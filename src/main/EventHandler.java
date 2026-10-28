@@ -22,10 +22,10 @@ public class EventHandler {
 
             // Event triggerer rectangle size
             eventRectangle[column][row] = new EventRectangle();
-            eventRectangle[column][row].x = 23;
-            eventRectangle[column][row].y = 23;
-            eventRectangle[column][row].width = 2;
-            eventRectangle[column][row].height = 2;
+            eventRectangle[column][row].x = 20;
+            eventRectangle[column][row].y = 20;
+            eventRectangle[column][row].width = 8;
+            eventRectangle[column][row].height = 8;
             eventRectangle[column][row].eventRectangleDefaultX = eventRectangle[column][row].x;
             eventRectangle[column][row].eventRectangleDefaultY = eventRectangle[column][row].y;
 

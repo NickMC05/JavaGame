@@ -44,6 +44,7 @@ public class GamePanel extends JPanel implements Runnable {
     public Player player = new Player(this, keyHandler);
     public Entity object[] = new Entity[10];
     public Entity npc[] = new Entity[10];
+    public Entity monster[] = new Entity[20];
     ArrayList<Entity> entityList = new ArrayList<>();
 
     // Game state
@@ -69,6 +70,7 @@ public class GamePanel extends JPanel implements Runnable {
 
         assetSetter.setObject();
         assetSetter.setNPC();
+        assetSetter.setMonster();
     }
 
     public void startGameThread() {
@@ -128,6 +130,12 @@ public class GamePanel extends JPanel implements Runnable {
                 if (npc[i] != null)
                     npc[i].update();
             }
+
+            // Monster
+            for (int i = 0; i < monster.length; i++) {
+                if (monster[i] != null)
+                    monster[i].update();
+            }
         }
     }
 
@@ -160,10 +168,13 @@ public class GamePanel extends JPanel implements Runnable {
                 if (npc[i] != null)
                     entityList.add(npc[i]);
             }
-
             for (int i = 0; i < object.length; i++) {
                 if (object[i] != null)
                     entityList.add(object[i]);
+            }
+            for (int i = 0; i < monster.length; i++) {
+                if (monster[i] != null)
+                    entityList.add(monster[i]);
             }
 
             // Sort

@@ -80,8 +80,10 @@ public class CollisionChecker {
 
                 // Detects intersections and handles collision and player interaction
                 if (entity.solidArea.intersects(gamePanel.object[i].solidArea)) {
-                    if (gamePanel.object[i].collision) entity.collisionOn = true;
-                    if (player) index = i;
+                    if (gamePanel.object[i].collision)
+                        entity.collisionOn = true;
+                    if (player)
+                        index = i;
                 }
 
                 // Restores both collision areas to their original local coordinates
@@ -119,8 +121,10 @@ public class CollisionChecker {
 
             // Detects collisions and records the target index
             if (entity.solidArea.intersects(target[i].solidArea)) {
-                entity.collisionOn = true;
-                index = i;
+                if (target[i] != entity) {
+                    entity.collisionOn = true;
+                    index = i;
+                }
             }
 
             // Restores the original collision areas
@@ -131,7 +135,9 @@ public class CollisionChecker {
         return index;
     }
 
-    public void checkPlayer(Entity entity) {
+    public boolean checkPlayer(Entity entity) {
+
+        boolean contactPlayer = false;
 
         // Converts collision areas to world coordinates
         entity.solidArea.x += entity.worldX;
@@ -148,11 +154,15 @@ public class CollisionChecker {
         }
 
         // Detects collision with the player
-        if (entity.solidArea.intersects(gamePanel.player.solidArea))
+        if (entity.solidArea.intersects(gamePanel.player.solidArea)) {
             entity.collisionOn = true;
+            contactPlayer = true;
+        }
 
         // Restores the original collision areas
         entity.solidArea.setLocation(entity.solidAreaDefaultX, entity.solidAreaDefaultY);
         gamePanel.player.solidArea.setLocation(gamePanel.player.solidAreaDefaultX, gamePanel.player.solidAreaDefaultY);
+
+        return contactPlayer;
     }
 }

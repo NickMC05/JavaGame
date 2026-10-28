@@ -93,6 +93,10 @@ public class Player extends Entity {
                 int npcIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.npc);
                 interactNPC(npcIndex);
 
+                // Check monster collision
+                int monsterIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.monster);
+                contactMonster(monsterIndex);
+
                 // Check event
                 gamePanel.eventHandler.checkEvent();
 
@@ -103,6 +107,15 @@ public class Player extends Entity {
                 if (standCounter == 20) {
                     spriteNumber = 1;
                     standCounter = 0;
+                }
+            }
+
+            // Invincible timer
+            if (invincible) {
+                invincibleCounter++;
+                if (invincibleCounter > 60) {
+                    invincible = false;
+                    invincibleCounter = 0;
                 }
             }
         }
@@ -161,6 +174,18 @@ public class Player extends Entity {
         }
     }
 
+    public void contactMonster(int index) {
+
+        if (index != 999) {
+
+            if (!invincible) {
+
+                life -= 1;
+                invincible = true;
+            }
+        }
+    }
+
     public void draw(Graphics2D graphics2D) {
 
         // Get either 1st or 2nd sprite for animation
@@ -171,10 +196,23 @@ public class Player extends Entity {
             case "right" -> spriteNumber == 1 ? right1 : right2;
             default      -> down1;
         };
+
+        // Invincible visual effect
+        if (invincible)
+            graphics2D.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.3f));
+
         graphics2D.drawImage(image, screenX, screenY, null);
 
-        // Display collision area for debugging (not in use)
+        // Reset alpha
+        graphics2D.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1f));
+
+        // [DEBUG] Display collision area
             // graphics2D.setColor(Color.red);
             // graphics2D.drawRect(screenX + solidArea.x, screenY + solidArea.y, solidArea.width, solidArea.height);
+
+        // [DEBUG] Invincible timer
+            // graphics2D.setFont(new Font("Arial", Font.PLAIN, 26));
+            // graphics2D.setColor(Color.white);
+            // graphics2D.drawString("Invincible:"+invincibleCounter, 10, 400);
     }
 }
