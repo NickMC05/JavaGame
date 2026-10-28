@@ -70,15 +70,15 @@ public class KeyHandler implements KeyListener {
                         if (gamePanel.ui.commandNumber == 0) {
                             System.out.println("Do some fighter specific stuff!");
                             gamePanel.gameState = GamePanel.GameState.play;
-                            gamePanel.playMusic(0);
+                            // gamePanel.playMusic(0);
                         } else if (gamePanel.ui.commandNumber == 1) {
                             System.out.println("Do some thief specific stuff!");
                             gamePanel.gameState = GamePanel.GameState.play;
-                            gamePanel.playMusic(0);
+                            // gamePanel.playMusic(0);
                         } else if (gamePanel.ui.commandNumber == 2) {
                             System.out.println("Do some sorcerer specific stuff!");
                             gamePanel.gameState = GamePanel.GameState.play;
-                            gamePanel.playMusic(0);
+                            // gamePanel.playMusic(0);
                         }
                         else if (gamePanel.ui.commandNumber == 3) {
                             gamePanel.ui.titleScreenState = UI.TitleScreenState.first;

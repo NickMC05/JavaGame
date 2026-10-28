@@ -5,33 +5,60 @@ import java.awt.*;
 public class EventHandler {
 
     GamePanel gamePanel;
-    Rectangle eventRectangle;
-    int eventRectangleDefaultX, eventRectangleDefaultY;
+    EventRectangle eventRectangle[][];
+
+    int previousEventX, previousEventY;
+    boolean canTouchEvent = true;
 
     public EventHandler(GamePanel gamePanel) {
 
         this.gamePanel = gamePanel;
 
-        // Event triggerer rectangle size
-        eventRectangle = new Rectangle();
-        eventRectangle.x = 23;
-        eventRectangle.y = 23;
-        eventRectangle.width = 2;
-        eventRectangle.height = 2;
-        eventRectangleDefaultX = eventRectangle.x;
-        eventRectangleDefaultY = eventRectangle.y;
+        eventRectangle = new EventRectangle[gamePanel.maxWorldColumns][gamePanel.maxWorldRows];
+
+        int column = 0;
+        int row = 0;
+        while (column < gamePanel.maxWorldColumns && row < gamePanel.maxWorldRows) {
+
+            // Event triggerer rectangle size
+            eventRectangle[column][row] = new EventRectangle();
+            eventRectangle[column][row].x = 23;
+            eventRectangle[column][row].y = 23;
+            eventRectangle[column][row].width = 2;
+            eventRectangle[column][row].height = 2;
+            eventRectangle[column][row].eventRectangleDefaultX = eventRectangle[column][row].x;
+            eventRectangle[column][row].eventRectangleDefaultY = eventRectangle[column][row].y;
+
+            column++;
+            if (column == gamePanel.maxWorldColumns) {
+                column = 0;
+                row++;
+            }
+        }
     }
 
     public void checkEvent() {
 
-        if (hit(27, 16, "right"))
-            damagePit(GamePanel.GameState.dialogue);
+        // Check if the player character is more than 1 tile away from the last event
+        int xDistance = Math.abs(gamePanel.player.worldX - previousEventX);
+        int yDistance = Math.abs(gamePanel.player.worldY - previousEventY);
+        int distance = Math.max(xDistance, yDistance);
 
-        if (hit(23, 12, "up"))
-            healingPool(GamePanel.GameState.dialogue);
+        if (distance > gamePanel.tileSize)
+            canTouchEvent = true;
+
+        if (canTouchEvent) {
+
+            // Pit
+            if (hit(27, 16, "right")) damagePit(27, 16, GamePanel.GameState.dialogue);
+            if (hit(23, 19, "any"))   damagePit(27, 16, GamePanel.GameState.dialogue);
+
+            // Healing pool
+            if (hit(23, 12, "up"))    healingPool(23, 12, GamePanel.GameState.dialogue);
+        }
     }
 
-    public boolean hit(int eventColumn, int eventRow, String requiredDirection) {
+    public boolean hit(int column, int row, String requiredDirection) {
 
         boolean hit = false;
 
@@ -40,33 +67,43 @@ public class EventHandler {
         gamePanel.player.solidArea.y = gamePanel.player.worldY + gamePanel.player.solidArea.y;
 
         // Get event rectangle's solidArea position
-        eventRectangle.x = eventColumn * gamePanel.tileSize + eventRectangle.x;
-        eventRectangle.y = eventRow * gamePanel.tileSize + eventRectangle.y;
+        eventRectangle[column][row].x = column * gamePanel.tileSize + eventRectangle[column][row].x;
+        eventRectangle[column][row].y = row * gamePanel.tileSize + eventRectangle[column][row].y;
 
         // Check collision
-        if (gamePanel.player.solidArea.intersects(eventRectangle)) {
+        if (gamePanel.player.solidArea.intersects(eventRectangle[column][row]) && !eventRectangle[column][row].eventDone) {
 
-            if (gamePanel.player.direction.equals(requiredDirection) || requiredDirection.equals("any"))
+            if (gamePanel.player.direction.equals(requiredDirection) || requiredDirection.equals("any")) {
+
                 hit = true;
+
+                previousEventX = gamePanel.player.worldX;
+                previousEventY = gamePanel.player.worldY;
+            }
         }
 
         gamePanel.player.solidArea.x = gamePanel.player.solidAreaDefaultX;
         gamePanel.player.solidArea.y = gamePanel.player.solidAreaDefaultY;
 
-        eventRectangle.x = eventRectangleDefaultX;
-        eventRectangle.y = eventRectangleDefaultY;
+        eventRectangle[column][row].x = eventRectangle[column][row].eventRectangleDefaultX;
+        eventRectangle[column][row].y = eventRectangle[column][row].eventRectangleDefaultY;
 
         return hit;
     }
 
-    public void damagePit(GamePanel.GameState gameState) {
+    public void damagePit(int column, int row, GamePanel.GameState gameState) {
 
         gamePanel.gameState = gameState;
         gamePanel.ui.currentDialogue = "You fall into a pit!";
         gamePanel.player.life -= 1;
+
+        // One-time event only
+        // eventRectangle[column][row].eventDone = true;
+
+        canTouchEvent = false;
     }
 
-    public void healingPool(GamePanel.GameState gameState) {
+    public void healingPool(int column, int row, GamePanel.GameState gameState) {
 
         if (gamePanel.keyHandler.enterPressed) {
 
