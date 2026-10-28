@@ -13,6 +13,13 @@ public class NPC_OldMan extends Entity {
         speed = 1;
         direction = "down";
 
+        solidArea.x = 11;
+        solidArea.y = 21;
+        solidArea.width = 26;
+        solidArea.height = 21;
+        solidAreaDefaultX = solidArea.x;
+        solidAreaDefaultY = solidArea.y;
+
         getImage();
         setDialogue();
     }

@@ -1,26 +1,23 @@
 package object;
 
+import entity.Entity;
 import main.GamePanel;
 
-import javax.imageio.ImageIO;
-import java.io.IOException;
-
-public class OBJECT_Door extends SuperObject {
+public class OBJECT_Door extends Entity {
 
     public OBJECT_Door(GamePanel gamePanel) {
 
-        this.gamePanel = gamePanel;
+        super(gamePanel);
 
         name = "Door";
-
-        try {
-            image = ImageIO.read(getClass().getResourceAsStream("/objects/door.png"));
-            utilityTool.scaleImage(image, gamePanel.tileSize, gamePanel.tileSize);
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-
+        down1 = setup("/objects/door");
         collision = true;
+
+        solidArea.x = 0;
+        solidArea.y = 16;
+        solidArea.width = 48;
+        solidArea.height = 32;
+        solidAreaDefaultX = solidArea.x;
+        solidAreaDefaultY = solidArea.y;
     }
 }

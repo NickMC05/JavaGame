@@ -2,11 +2,13 @@ package main;
 
 import entity.Entity;
 import entity.Player;
-import object.SuperObject;
 import tile.TileManager;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 public class GamePanel extends JPanel implements Runnable {
 
@@ -40,8 +42,9 @@ public class GamePanel extends JPanel implements Runnable {
 
     // Entity and object
     public Player player = new Player(this, keyHandler);
-    public SuperObject object[] = new SuperObject[10];
+    public Entity object[] = new Entity[10];
     public Entity npc[] = new Entity[10];
+    ArrayList<Entity> entityList = new ArrayList<>();
 
     // Game state
     public enum GameState {
@@ -150,20 +153,35 @@ public class GamePanel extends JPanel implements Runnable {
             // Tile
             tileManager.draw(graphics2D);
 
-            // Object
-            for (int i = 0; i < object.length; i++) {
-                if (object[i] != null)
-                    object[i].draw(graphics2D, this);
-            }
+            // Add entities to the list
+            entityList.add(player);
 
-            // NPC
             for (int i = 0; i < npc.length; i++) {
                 if (npc[i] != null)
-                    npc[i].draw(graphics2D);
+                    entityList.add(npc[i]);
             }
 
-            // Player
-            player.draw(graphics2D);
+            for (int i = 0; i < object.length; i++) {
+                if (object[i] != null)
+                    entityList.add(object[i]);
+            }
+
+            // Sort
+            Collections.sort(entityList, new Comparator<Entity>() {
+                @Override
+                public int compare(Entity entity1, Entity entity2) {
+                    int result = Integer.compare(entity1.worldY, entity2.worldY);
+                    return result;
+                }
+            });
+
+            // Draw entities
+            for (int i = 0; i < entityList.size(); i++)
+                entityList.get(i).draw(graphics2D);
+
+            // Empty entity list
+            for (int i = 0; i < entityList.size(); i++)
+                entityList.remove(i);
 
             // UI
             ui.draw(graphics2D);

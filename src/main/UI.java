@@ -1,12 +1,10 @@
 package main;
 
+import entity.Entity;
 import object.OBJECT_Heart;
-import object.OBJECT_Key;
-import object.SuperObject;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.text.DecimalFormat;
 
 public class UI {
 
@@ -35,7 +33,7 @@ public class UI {
         arial_80Bold = new Font("Arial", Font.BOLD, 80);
 
         // Create HUD object
-        SuperObject heart = new OBJECT_Heart(gamePanel);
+        Entity heart = new OBJECT_Heart(gamePanel);
         heart_full = heart.image;
         heart_half = heart.image2;
         heart_blank = heart.image3;

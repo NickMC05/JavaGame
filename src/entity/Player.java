@@ -31,12 +31,10 @@ public class Player extends Entity {
         screenX = (gamePanel.screenWidth / 2) - (gamePanel.tileSize / 2);
         screenY = (gamePanel.screenHeight / 2) - (gamePanel.tileSize / 2);
 
-        // Player's collision box
-        solidArea = new Rectangle();
-        solidArea.x = 1;
-        solidArea.y = 1;
-        solidArea.width = 46;
-        solidArea.height = 46;
+        solidArea.x = 11;
+        solidArea.y = 21;
+        solidArea.width = 26;
+        solidArea.height = 21;
         solidAreaDefaultX = solidArea.x;
         solidAreaDefaultY = solidArea.y;
 
