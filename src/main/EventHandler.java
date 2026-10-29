@@ -94,6 +94,7 @@ public class EventHandler {
     public void damagePit(int column, int row, GamePanel.GameState gameState) {
 
         gamePanel.gameState = gameState;
+        gamePanel.playSoundEffect(6);
         gamePanel.ui.currentDialogue = "You fall into a pit!";
         gamePanel.player.life -= 1;
 
@@ -108,6 +109,8 @@ public class EventHandler {
         if (gamePanel.keyHandler.enterPressed) {
 
             gamePanel.gameState = gameState;
+            gamePanel.player.attackCancelled = true;
+            gamePanel.playSoundEffect(2);
             gamePanel.ui.currentDialogue = "You drink the water.\nYour life has been recovered.";
             gamePanel.player.life = gamePanel.player.maxLife;
         }

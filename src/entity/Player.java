@@ -3,6 +3,8 @@ package entity;
 import main.GamePanel;
 import main.KeyHandler;
 import main.UtilityTool;
+import object.OBJECT_Shield_Wood;
+import object.OBJECT_Sword_Normal;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
@@ -18,6 +20,8 @@ public class Player extends Entity {
 
     int standCounter = 0;
     int pixelCounter = 0;
+
+    public boolean attackCancelled = false;
 
     boolean moving = false;
 
@@ -55,9 +59,23 @@ public class Player extends Entity {
         direction = "down";
 
         // Player status
+        level = 1;
         maxLife = 6;
         life = maxLife;
+        strength = 1;
+        dexterity = 1;
+        experience = 0;
+        nextLevelExperience = 5;
+        coin = 0;
+        currentWeapon = new OBJECT_Sword_Normal(gamePanel);
+        currentShield = new OBJECT_Shield_Wood(gamePanel);
+        attack = getAttack();
+        defense = getDefense();
     }
+
+    public int getAttack() { return attack = strength * currentWeapon.attackValue; }
+
+    public int getDefense() { return defense = dexterity * currentShield.defenseValue; }
 
     public void getPlayerImage() {
 
@@ -151,6 +169,13 @@ public class Player extends Entity {
                 }
             }
 
+            if (keyHandler.enterPressed && !attackCancelled) {
+                gamePanel.playSoundEffect(7);
+                attacking = true;
+                spriteCounter = 0;
+            }
+
+            attackCancelled = false;
             keyHandler.enterPressed = false;
 
             // Switch the sprite for animation
@@ -249,13 +274,9 @@ public class Player extends Entity {
 
             // Play NPC dialogue
             if (index != 999) {
+                attackCancelled = true;
                 gamePanel.gameState = GamePanel.GameState.dialogue;
                 gamePanel.npc[index].speak();
-            }
-            // Attack
-            else {
-                gamePanel.playSoundEffect(7);
-                attacking = true;
             }
         }
     }

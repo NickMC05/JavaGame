@@ -57,6 +57,7 @@ public class UI {
             case play -> drawPlayerLife();
             case pause -> drawPauseScreen();
             case dialogue -> drawDialogueScreen();
+            case character -> drawCharacterScreen();
         }
     }
 
@@ -217,6 +218,104 @@ public class UI {
         }
     }
 
+    private void drawCharacterScreen() {
+
+        // TODO: make it less hardcoded for maintainability
+
+        // Create a frame
+        final int frameX = gamePanel.tileSize * 2;
+        final int frameY = gamePanel.tileSize;
+        final int frameWidth = gamePanel.tileSize * 5;
+        final int frameHeight = gamePanel.tileSize * 10;
+        drawSubWindow(frameX, frameY, frameWidth, frameHeight);
+
+        // Text
+        graphics2D.setColor(Color.white);
+        graphics2D.setFont(graphics2D.getFont().deriveFont(32F));
+
+        int textX = frameX + 20;
+        int textY = frameY + gamePanel.tileSize;
+        final int lineHeight = 35;
+
+        // Names
+        graphics2D.drawString("Level", textX, textY);
+        textY += lineHeight;
+        graphics2D.drawString("Life", textX, textY);
+        textY += lineHeight;
+        graphics2D.drawString("Strength", textX, textY);
+        textY += lineHeight;
+        graphics2D.drawString("Dexterity", textX, textY);
+        textY += lineHeight;
+        graphics2D.drawString("Attack", textX, textY);
+        textY += lineHeight;
+        graphics2D.drawString("Defense", textX, textY);
+        textY += lineHeight;
+        graphics2D.drawString("Experience", textX, textY);
+        textY += lineHeight;
+        graphics2D.drawString("Next Level", textX, textY);
+        textY += lineHeight;
+        graphics2D.drawString("Coin", textX, textY);
+        textY += lineHeight + 20;
+        graphics2D.drawString("Weapon", textX, textY);
+        textY += lineHeight + 15;
+        graphics2D.drawString("Shield", textX, textY);
+
+        // Values
+        int tailX = (frameX + frameWidth) - 30;
+        textY = frameY + gamePanel.tileSize;
+        String value;
+
+        value = String.valueOf(gamePanel.player.level);
+        textX = getXforAlignToRightText(value, tailX);
+        graphics2D.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gamePanel.player.life + "/" + gamePanel.player.maxLife);
+        textX = getXforAlignToRightText(value, tailX);
+        graphics2D.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gamePanel.player.strength);
+        textX = getXforAlignToRightText(value, tailX);
+        graphics2D.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gamePanel.player.dexterity);
+        textX = getXforAlignToRightText(value, tailX);
+        graphics2D.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gamePanel.player.attack);
+        textX = getXforAlignToRightText(value, tailX);
+        graphics2D.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gamePanel.player.defense);
+        textX = getXforAlignToRightText(value, tailX);
+        graphics2D.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gamePanel.player.experience);
+        textX = getXforAlignToRightText(value, tailX);
+        graphics2D.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gamePanel.player.nextLevelExperience);
+        textX = getXforAlignToRightText(value, tailX);
+        graphics2D.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gamePanel.player.coin);
+        textX = getXforAlignToRightText(value, tailX);
+        graphics2D.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        graphics2D.drawImage(gamePanel.player.currentWeapon.down1, tailX-gamePanel.tileSize, textY-15, null);
+        textY += gamePanel.tileSize;
+
+        graphics2D.drawImage(gamePanel.player.currentShield.down1, tailX-gamePanel.tileSize, textY-15, null);
+    }
+
     private void drawSubWindow(int x, int y, int width, int height) {
 
         graphics2D.setColor(new Color(0, 0, 0, 200));
@@ -231,6 +330,13 @@ public class UI {
 
         int length = (int) graphics2D.getFontMetrics().getStringBounds(text, graphics2D).getWidth();
         int x = (gamePanel.screenWidth / 2) - (length / 2);
+        return x;
+    }
+
+    private int getXforAlignToRightText(String text, int tailX) {
+
+        int length = (int) graphics2D.getFontMetrics().getStringBounds(text, graphics2D).getWidth();
+        int x = tailX - length;
         return x;
     }
 }
