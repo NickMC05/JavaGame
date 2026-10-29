@@ -5,6 +5,7 @@ import object.OBJECT_Heart;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 
 public class UI {
 
@@ -12,10 +13,8 @@ public class UI {
     Graphics2D graphics2D;
     Font arial_40, arial_80Bold;
     BufferedImage heart_full, heart_half, heart_blank;
-    public boolean messageOn = false;
-    public String message = "";
-    int messageCounter = 0;
-    public boolean gameFinished = false;
+    ArrayList<String> message = new ArrayList<>();
+    ArrayList<Integer> messageCounter = new ArrayList<>();
     public String currentDialogue = "";
     public int commandNumber = 0;
 
@@ -39,10 +38,10 @@ public class UI {
         heart_blank = heart.image3;
     }
 
-    public void showMessage(String text) {
+    public void addMessage(String text) {
 
-        message = text;
-        messageOn = true;
+        message.add(text);
+        messageCounter.add(0);
     }
 
     public void draw(Graphics2D graphics2D) {
@@ -54,7 +53,10 @@ public class UI {
         switch (gamePanel.gameState) {
 
             case title -> drawTitleScreen();
-            case play -> drawPlayerLife();
+            case play -> {
+                drawPlayerLife();
+                drawMessage();
+            }
             case pause -> drawPauseScreen();
             case dialogue -> drawDialogueScreen();
             case character -> drawCharacterScreen();
@@ -90,7 +92,33 @@ public class UI {
             i++;
             x += gamePanel.tileSize;
         }
+    }
 
+    public void drawMessage() {
+
+        int messageX = gamePanel.tileSize;
+        int messageY = gamePanel.tileSize * 4;
+        graphics2D.setFont(graphics2D.getFont().deriveFont(Font.BOLD, 32F));
+
+        for (int i = 0; i < message.size(); i++) {
+
+            if (message.get(i) != null) {
+
+                graphics2D.setColor(Color.black);
+                graphics2D.drawString(message.get(i), messageX+2, messageY+2);
+                graphics2D.setColor(Color.white);
+                graphics2D.drawString(message.get(i), messageX, messageY);
+
+                messageCounter.set(i, messageCounter.get(i) + 1);
+                messageY += 50;
+
+                if (messageCounter.get(i) > 180) {
+
+                    message.remove(i);
+                    messageCounter.remove(i);
+                }
+            }
+        }
     }
 
     private void drawTitleScreen() {
@@ -250,7 +278,7 @@ public class UI {
         textY += lineHeight;
         graphics2D.drawString("Defense", textX, textY);
         textY += lineHeight;
-        graphics2D.drawString("Experience", textX, textY);
+        graphics2D.drawString("Exp", textX, textY);
         textY += lineHeight;
         graphics2D.drawString("Next Level", textX, textY);
         textY += lineHeight;
@@ -295,12 +323,12 @@ public class UI {
         graphics2D.drawString(value, textX, textY);
         textY += lineHeight;
 
-        value = String.valueOf(gamePanel.player.experience);
+        value = String.valueOf(gamePanel.player.exp);
         textX = getXforAlignToRightText(value, tailX);
         graphics2D.drawString(value, textX, textY);
         textY += lineHeight;
 
-        value = String.valueOf(gamePanel.player.nextLevelExperience);
+        value = String.valueOf(gamePanel.player.nextLevelExp);
         textX = getXforAlignToRightText(value, tailX);
         graphics2D.drawString(value, textX, textY);
         textY += lineHeight;

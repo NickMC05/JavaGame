@@ -56,8 +56,8 @@ public class Entity {
     public int dexterity;
     public int attack;
     public int defense;
-    public int experience;
-    public int nextLevelExperience;
+    public int exp;
+    public int nextLevelExp;
     public int coin;
     public Entity currentWeapon;
     public Entity currentShield;
@@ -115,7 +115,8 @@ public class Entity {
         // Give damage to player if applicable
         if (this.type == Type.monster && contactPlayer && !gamePanel.player.invincible) {
             gamePanel.playSoundEffect(6);
-            gamePanel.player.life -= 1;
+            int damage = Math.max(0, attack - gamePanel.player.defense);
+            gamePanel.player.life -= damage;
             gamePanel.player.invincible = true;
         }
 
@@ -175,7 +176,7 @@ public class Entity {
             if (type == Type.monster && hpBarOn) {
 
                 double oneScale = (double) gamePanel.tileSize / maxLife;
-                double hpBarValue = oneScale * life;
+                double hpBarValue = oneScale * Math.max(0, life);
 
                 graphics2D.setColor(new Color(35, 35, 35));
                 graphics2D.fillRect(screenX-1, screenY-16, gamePanel.tileSize+2, 12);

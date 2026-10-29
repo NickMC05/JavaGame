@@ -2,14 +2,11 @@ package entity;
 
 import main.GamePanel;
 import main.KeyHandler;
-import main.UtilityTool;
 import object.OBJECT_Shield_Wood;
 import object.OBJECT_Sword_Normal;
 
-import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
 
 public class Player extends Entity {
 
@@ -64,8 +61,8 @@ public class Player extends Entity {
         life = maxLife;
         strength = 1;
         dexterity = 1;
-        experience = 0;
-        nextLevelExperience = 5;
+        exp = 0;
+        nextLevelExp = 5;
         coin = 0;
         currentWeapon = new OBJECT_Sword_Normal(gamePanel);
         currentShield = new OBJECT_Shield_Wood(gamePanel);
@@ -288,7 +285,10 @@ public class Player extends Entity {
             if (!invincible) {
 
                 gamePanel.playSoundEffect(6);
-                life -= 1;
+
+                int damage = Math.max(0, gamePanel.monster[index].attack - defense);
+                life -= damage;
+
                 invincible = true;
             }
         }
@@ -301,13 +301,44 @@ public class Player extends Entity {
             if (!gamePanel.monster[index].invincible) {
 
                 gamePanel.playSoundEffect(5);
-                gamePanel.monster[index].life -= 1;
+
+                int damage = Math.max(0, attack - gamePanel.monster[index].defense);
+                gamePanel.monster[index].life -= damage;
+
+                gamePanel.ui.addMessage(damage + " damage!");
+
                 gamePanel.monster[index].invincible = true;
                 gamePanel.monster[index].damageReaction();
 
-                if (gamePanel.monster[index].life <= 0)
+                if (gamePanel.monster[index].life <= 0) {
+
                     gamePanel.monster[index].dying = true;
+                    gamePanel.ui.addMessage("Killed the " + gamePanel.monster[index].name + "!");
+
+                    exp += gamePanel.monster[index].exp;
+                    gamePanel.ui.addMessage("Exp " + gamePanel.monster[index].exp + "!");
+
+                    checkLevelUp();
+                }
             }
+        }
+    }
+
+    public void checkLevelUp() {
+
+        if (exp >= nextLevelExp) {
+
+            level++;
+            nextLevelExp *= 2;
+            maxLife += 2;
+            strength++;
+            dexterity++;
+            attack = getAttack();
+            defense = getDefense();
+
+            gamePanel.playSoundEffect(8);
+            gamePanel.gameState = GamePanel.GameState.dialogue;
+            gamePanel.ui.currentDialogue = "You are level " + level + " now!\nYou feel stronger!";
         }
     }
 

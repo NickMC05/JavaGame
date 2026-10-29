@@ -25,12 +25,6 @@ public class AssetSetter {
         gamePanel.npc[0] = new NPC_OldMan(gamePanel);
         gamePanel.npc[0].worldX = gamePanel.tileSize * 21;
         gamePanel.npc[0].worldY = gamePanel.tileSize * 21;
-
-        // Testing
-
-        // gamePanel.npc[0] = new NPC_OldMan(gamePanel);
-        // gamePanel.npc[0].worldX = gamePanel.tileSize * 9;
-        // gamePanel.npc[0].worldY = gamePanel.tileSize * 10;
     }
 
     public void setMonster() {
@@ -43,14 +37,8 @@ public class AssetSetter {
         gamePanel.monster[1].worldX = gamePanel.tileSize * 23;
         gamePanel.monster[1].worldY = gamePanel.tileSize * 37;
 
-        // Testing
-
-        // gamePanel.monster[0] = new MONSTER_GreenSlime(gamePanel);
-        // gamePanel.monster[0].worldX = gamePanel.tileSize * 11;
-        // gamePanel.monster[0].worldY = gamePanel.tileSize * 10;
-
-        // gamePanel.monster[1] = new MONSTER_GreenSlime(gamePanel);
-        // gamePanel.monster[1].worldX = gamePanel.tileSize * 11;
-        // gamePanel.monster[1].worldY = gamePanel.tileSize * 11;
+        gamePanel.monster[2] = new MONSTER_GreenSlime(gamePanel);
+        gamePanel.monster[2].worldX = gamePanel.tileSize * 23;
+        gamePanel.monster[2].worldY = gamePanel.tileSize * 38;
     }
 }
