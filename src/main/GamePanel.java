@@ -191,8 +191,7 @@ public class GamePanel extends JPanel implements Runnable {
                 entityList.get(i).draw(graphics2D);
 
             // Empty entity list
-            for (int i = 0; i < entityList.size(); i++)
-                entityList.remove(i);
+            entityList.clear();
 
             // UI
             ui.draw(graphics2D);

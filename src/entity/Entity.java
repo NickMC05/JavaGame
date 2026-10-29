@@ -12,28 +12,40 @@ public class Entity {
 
     GamePanel gamePanel;
 
-    public int worldX, worldY;
-    public int speed;
-
+    // Images
     public BufferedImage up1, up2, down1, down2, left1, left2, right1, right2;
-    public String direction = "down";
+    public BufferedImage attackUp1, attackUp2, attackDown1, attackDown2, attackLeft1, attackLeft2, attackRight1, attackRight2;
+    public BufferedImage image, image2, image3;
 
-    public int spriteCounter = 0;
-    public int spriteNumber = 1;
-
+    // Collision
     public Rectangle solidArea = new Rectangle(0, 0, 48, 48);
+    public Rectangle attackArea = new Rectangle(0, 0, 0, 0);
     public int solidAreaDefaultX, solidAreaDefaultY;
-    public boolean collisionOn = false;
+    public boolean collision = false;
 
-    public int actionLockCounter = 0;
+    // Dialogue
+    String dialogues[] = new String[20];
+
+    // State
+    public int worldX, worldY;
+    public String direction = "down";
+    public int spriteNumber = 1;
+    int dialogueIndex = 0;
+    public boolean collisionOn = false;
     public boolean invincible = false;
+    boolean attacking = false;
+
+    // Counter
+    public int spriteCounter = 0;
+    public int actionLockCounter = 0;
     public int invincibleCounter = 0;
 
-    String dialogues[] = new String[20];
-    int dialogueIndex = 0;
-    public BufferedImage image, image2, image3;
+    // Character attributes
+    public Type type;
     public String name;
-    public boolean collision = false;
+    public int speed;
+    public int maxLife;
+    public int life;
 
     // Entity type
     public enum Type {
@@ -41,11 +53,6 @@ public class Entity {
         npc,
         monster
     }
-    public Type type;
-
-    // Character status
-    public int maxLife;
-    public int life;
 
     public Entity(GamePanel gamePanel) {
 
@@ -111,6 +118,15 @@ public class Entity {
 
             spriteCounter = 0;
         }
+
+        // Invincible timer
+        if (invincible) {
+            invincibleCounter++;
+            if (invincibleCounter > 60) {
+                invincible = false;
+                invincibleCounter = 0;
+            }
+        }
     }
 
     public void draw(Graphics2D graphics2D) {
@@ -133,11 +149,18 @@ public class Entity {
                 default      -> down1;
             };
 
+            // Invincible visual effect
+            if (invincible)
+                graphics2D.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.4f));
+
             graphics2D.drawImage(image, screenX, screenY, gamePanel.tileSize, gamePanel.tileSize, null);
+
+            // Reset alpha
+            graphics2D.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1f));
         }
     }
 
-    public BufferedImage setup(String imagePath) {
+    public BufferedImage setup(String imagePath, int width, int height) {
 
         // Loads a sprite image from resources and scales it to the game's tile size
         UtilityTool utilityTool = new UtilityTool();
@@ -145,7 +168,7 @@ public class Entity {
 
         try {
             image = ImageIO.read(getClass().getResourceAsStream(imagePath + ".png"));
-            image = utilityTool.scaleImage(image, gamePanel.tileSize, gamePanel.tileSize);
+            image = utilityTool.scaleImage(image, width, height);
 
         } catch (IOException e) {
             e.printStackTrace();
