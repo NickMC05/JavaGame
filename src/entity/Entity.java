@@ -34,11 +34,16 @@ public class Entity {
     public boolean collisionOn = false;
     public boolean invincible = false;
     boolean attacking = false;
+    public boolean alive = true;
+    public boolean dying = false;
+    boolean hpBarOn = false;
 
     // Counter
     public int spriteCounter = 0;
     public int actionLockCounter = 0;
     public int invincibleCounter = 0;
+    int dyingCounter = 0;
+    int hpBarCounter = 0;
 
     // Character attributes
     public Type type;
@@ -60,6 +65,8 @@ public class Entity {
     }
 
     public void setAction() {}
+
+    public void damageReaction() {}
 
     public void speak() {
 
@@ -93,6 +100,7 @@ public class Entity {
 
         // Give damage to player if applicable
         if (this.type == Type.monster && contactPlayer && !gamePanel.player.invincible) {
+            gamePanel.playSoundEffect(6);
             gamePanel.player.life -= 1;
             gamePanel.player.invincible = true;
         }
@@ -149,15 +157,63 @@ public class Entity {
                 default      -> down1;
             };
 
-            // Invincible visual effect
-            if (invincible)
-                graphics2D.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.4f));
+            // Monster HP bar
+            if (type == Type.monster && hpBarOn) {
+
+                double oneScale = (double) gamePanel.tileSize / maxLife;
+                double hpBarValue = oneScale * life;
+
+                graphics2D.setColor(new Color(35, 35, 35));
+                graphics2D.fillRect(screenX-1, screenY-16, gamePanel.tileSize+2, 12);
+
+                graphics2D.setColor(new Color(255, 0, 30));
+                graphics2D.fillRect(screenX, screenY - 15, (int)hpBarValue, 10);
+
+                hpBarCounter++;
+
+                if (hpBarCounter > 600) {
+                    hpBarOn = false;
+                    hpBarCounter = 0;
+                }
+            }
+
+            if (invincible) {
+                hpBarOn = true;
+                hpBarCounter = 0;
+                changeAlpha(graphics2D, 0.4f);
+            }
+
+            if (dying)
+                dyingAnimation(graphics2D);
 
             graphics2D.drawImage(image, screenX, screenY, gamePanel.tileSize, gamePanel.tileSize, null);
 
             // Reset alpha
-            graphics2D.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1f));
+            changeAlpha(graphics2D, 1f);
         }
+    }
+
+    public void dyingAnimation(Graphics2D graphics2D) {
+
+        dyingCounter++;
+
+        if      (dyingCounter <= 5)  changeAlpha(graphics2D, 0f);
+        else if (dyingCounter <= 10) changeAlpha(graphics2D, 1f);
+        else if (dyingCounter <= 15) changeAlpha(graphics2D, 0f);
+        else if (dyingCounter <= 20) changeAlpha(graphics2D, 1f);
+        else if (dyingCounter <= 25) changeAlpha(graphics2D, 0f);
+        else if (dyingCounter <= 30) changeAlpha(graphics2D, 1f);
+        else if (dyingCounter <= 35) changeAlpha(graphics2D, 0f);
+        else if (dyingCounter <= 40) changeAlpha(graphics2D, 1f);
+        else {
+            dying = false;
+            alive = false;
+        }
+    }
+
+    public void changeAlpha(Graphics2D graphics2D, float alphaValue) {
+
+        graphics2D.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, alphaValue));
     }
 
     public BufferedImage setup(String imagePath, int width, int height) {

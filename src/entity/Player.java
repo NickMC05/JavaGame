@@ -254,6 +254,7 @@ public class Player extends Entity {
             }
             // Attack
             else {
+                gamePanel.playSoundEffect(7);
                 attacking = true;
             }
         }
@@ -265,6 +266,7 @@ public class Player extends Entity {
 
             if (!invincible) {
 
+                gamePanel.playSoundEffect(6);
                 life -= 1;
                 invincible = true;
             }
@@ -277,11 +279,13 @@ public class Player extends Entity {
 
             if (!gamePanel.monster[index].invincible) {
 
+                gamePanel.playSoundEffect(5);
                 gamePanel.monster[index].life -= 1;
                 gamePanel.monster[index].invincible = true;
+                gamePanel.monster[index].damageReaction();
 
                 if (gamePanel.monster[index].life <= 0)
-                    gamePanel.monster[index] = null;
+                    gamePanel.monster[index].dying = true;
             }
         }
     }
@@ -343,12 +347,12 @@ public class Player extends Entity {
 
         // Invincible visual effect
         if (invincible)
-            graphics2D.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.4f));
+            changeAlpha(graphics2D, 0.4f);
 
         graphics2D.drawImage(image, tempScreenX, tempScreenY, null);
 
         // Reset alpha
-        graphics2D.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1f));
+        changeAlpha(graphics2D, 1f);
 
         // [DEBUG] Display collision area
             // graphics2D.setColor(Color.red);

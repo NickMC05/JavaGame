@@ -61,4 +61,10 @@ public class MONSTER_GreenSlime extends Entity {
             actionLockCounter = 0;
         }
     }
+
+    public void damageReaction() {
+
+        actionLockCounter = 0;
+        direction = gamePanel.player.direction;
+    }
 }
