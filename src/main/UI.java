@@ -21,12 +21,6 @@ public class UI {
     public int slotColumn = 0;
     public int slotRow = 0;
 
-    enum TitleScreenState {
-        first,
-        second
-    }
-    public TitleScreenState titleScreenState = TitleScreenState.first;
-
     public UI(GamePanel gamePanel) {
 
         this.gamePanel = gamePanel;
@@ -148,97 +142,52 @@ public class UI {
 
     private void drawTitleScreen() {
 
-        // First title screen
-        if (titleScreenState == TitleScreenState.first) {
+        // Background color
+        graphics2D.setColor(new Color(70, 120, 80));
+        graphics2D.fillRect(0, 0, gamePanel.screenWidth, gamePanel.screenHeight);
 
-            // Background color
-            graphics2D.setColor(new Color(70, 120, 80));
-            graphics2D.fillRect(0, 0, gamePanel.screenWidth, gamePanel.screenHeight);
+        // Title name
+        graphics2D.setFont(graphics2D.getFont().deriveFont(Font.BOLD, 96F));
+        String text = "Goofy Adventure";
+        int x = getXforCenteredText(text);
+        int y = gamePanel.tileSize * 3;
 
-            // Title name
-            graphics2D.setFont(graphics2D.getFont().deriveFont(Font.BOLD, 96F));
-            String text = "Goofy Adventure";
-            int x = getXforCenteredText(text);
-            int y = gamePanel.tileSize * 3;
+        // Shadow
+        graphics2D.setColor(Color.gray);
+        graphics2D.drawString(text, x + 5, y + 5);
 
-            // Shadow
-            graphics2D.setColor(Color.gray);
-            graphics2D.drawString(text, x + 5, y + 5);
+        // Main color
+        graphics2D.setColor(Color.white);
+        graphics2D.drawString(text, x, y);
 
-            // Main color
-            graphics2D.setColor(Color.white);
-            graphics2D.drawString(text, x, y);
+        // Player character image
+        x = (gamePanel.screenWidth / 2) - gamePanel.tileSize;
+        y += gamePanel.tileSize * 2;
+        graphics2D.drawImage(gamePanel.player.down1, x, y, gamePanel.tileSize * 2, gamePanel.tileSize * 2, null);
 
-            // Player character image
-            x = (gamePanel.screenWidth / 2) - gamePanel.tileSize;
-            y += gamePanel.tileSize * 2;
-            graphics2D.drawImage(gamePanel.player.down1, x, y, gamePanel.tileSize * 2, gamePanel.tileSize * 2, null);
+        // Menu
+        graphics2D.setFont(graphics2D.getFont().deriveFont(Font.BOLD, 48F));
 
-            // Menu
-            graphics2D.setFont(graphics2D.getFont().deriveFont(Font.BOLD, 48F));
+        text = "New Game";
+        x = getXforCenteredText(text);
+        y += gamePanel.tileSize * 4;
+        graphics2D.drawString(text, x, y);
+        if (commandNumber == 0)
+            graphics2D.drawString(">", x - gamePanel.tileSize, y);
 
-            text = "New Game";
-            x = getXforCenteredText(text);
-            y += gamePanel.tileSize * 4;
-            graphics2D.drawString(text, x, y);
-            if (commandNumber == 0)
-                graphics2D.drawString(">", x - gamePanel.tileSize, y);
+        text = "Load Game";
+        x = getXforCenteredText(text);
+        y += gamePanel.tileSize;
+        graphics2D.drawString(text, x, y);
+        if (commandNumber == 1)
+            graphics2D.drawString(">", x - gamePanel.tileSize, y);
 
-            text = "Load Game";
-            x = getXforCenteredText(text);
-            y += gamePanel.tileSize;
-            graphics2D.drawString(text, x, y);
-            if (commandNumber == 1)
-                graphics2D.drawString(">", x - gamePanel.tileSize, y);
-
-            text = "Quit";
-            x = getXforCenteredText(text);
-            y += gamePanel.tileSize;
-            graphics2D.drawString(text, x, y);
-            if (commandNumber == 2)
-                graphics2D.drawString(">", x - gamePanel.tileSize, y);
-        }
-
-        // Second title screen
-        else if (titleScreenState == TitleScreenState.second) {
-
-            // Class selection screen
-            graphics2D.setColor(Color.white);
-            graphics2D.setFont(graphics2D.getFont().deriveFont(Font.BOLD, 42F));
-
-            String text = "Select your class!";
-            int x = getXforCenteredText(text);
-            int y = gamePanel.tileSize * 3;
-            graphics2D.drawString(text, x, y);
-
-            text = "Fighter";
-            x = getXforCenteredText(text);
-            y += gamePanel.tileSize * 3;
-            graphics2D.drawString(text, x, y);
-            if (commandNumber == 0)
-                graphics2D.drawString(">", x - gamePanel.tileSize, y);
-
-            text = "Thief";
-            x = getXforCenteredText(text);
-            y += gamePanel.tileSize;
-            graphics2D.drawString(text, x, y);
-            if (commandNumber == 1)
-                graphics2D.drawString(">", x - gamePanel.tileSize, y);
-
-            text = "Sorcerer";
-            x = getXforCenteredText(text);
-            y += gamePanel.tileSize;
-            graphics2D.drawString(text, x, y);
-            if (commandNumber == 2)
-                graphics2D.drawString(">", x - gamePanel.tileSize, y);
-
-            text = "Back";
-            x = getXforCenteredText(text);
-            y += gamePanel.tileSize * 2;
-            graphics2D.drawString(text, x, y);
-            if (commandNumber == 3)
-                graphics2D.drawString(">", x - gamePanel.tileSize, y);
-        }
+        text = "Quit";
+        x = getXforCenteredText(text);
+        y += gamePanel.tileSize;
+        graphics2D.drawString(text, x, y);
+        if (commandNumber == 2)
+            graphics2D.drawString(">", x - gamePanel.tileSize, y);
     }
 
     private void drawPauseScreen() {
@@ -379,7 +328,7 @@ public class UI {
     private void drawInventory() {
 
         // Frame
-        int frameX = gamePanel.tileSize * 9;
+        int frameX = gamePanel.tileSize * 12;
         int frameY = gamePanel.tileSize;
         int frameWidth = gamePanel.tileSize * 6;
         int frameHeight = gamePanel.tileSize * 5;

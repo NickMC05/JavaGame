@@ -7,6 +7,7 @@ import tile_interactive.InteractiveTile;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -18,7 +19,7 @@ public class GamePanel extends JPanel implements Runnable {
     final int scale = 3;
 
     public final int tileSize = originalTileSize * scale;
-    public final int maxScreenColumns = 16;
+    public final int maxScreenColumns = 20;
     public final int maxScreenRows = 12;
     public final int screenWidth = tileSize * maxScreenColumns;    // 768 pixels
     public final int screenHeight = tileSize * maxScreenRows;      // 576 pixels
@@ -26,6 +27,12 @@ public class GamePanel extends JPanel implements Runnable {
     // World settings
     public final int maxWorldColumns = 50;
     public final int maxWorldRows = 50;
+
+    // Full screen
+    int screenWidth2 = screenWidth;
+    int screenHeight2 = screenHeight;
+    BufferedImage temporaryScreen;
+    Graphics2D graphics2D;
 
     // FPS
     int FPS = 60;
@@ -77,6 +84,11 @@ public class GamePanel extends JPanel implements Runnable {
         assetSetter.setNPC();
         assetSetter.setMonster();
         assetSetter.setInteractiveTile();
+
+        temporaryScreen = new BufferedImage(screenWidth, screenHeight, BufferedImage.TYPE_INT_ARGB);
+        graphics2D = (Graphics2D) temporaryScreen.getGraphics();
+
+        setFullScreen();
     }
 
     public void startGameThread() {
@@ -84,6 +96,18 @@ public class GamePanel extends JPanel implements Runnable {
         // Run game thread
         gameThread = new Thread(this);
         gameThread.start();
+    }
+
+    public void setFullScreen() {
+
+        // Get local screen device
+        GraphicsEnvironment graphicsEnvironment = GraphicsEnvironment.getLocalGraphicsEnvironment();
+        GraphicsDevice graphicsDevice = graphicsEnvironment.getDefaultScreenDevice();
+        graphicsDevice.setFullScreenWindow(Main.window);
+
+        // Get full screen width and height
+        screenWidth2 = Main.window.getWidth();
+        screenHeight2 = Main.window.getHeight();
     }
 
     @Override
@@ -104,11 +128,9 @@ public class GamePanel extends JPanel implements Runnable {
             lastTime = currentTime;
 
             if (delta >= 1) {
-
-                // Update character positions
                 update();
-                repaint();
-
+                drawToTemporaryScreen();
+                drawToScreen();
                 delta--;
             }
 
@@ -172,11 +194,7 @@ public class GamePanel extends JPanel implements Runnable {
         }
     }
 
-    // Draw a component
-    public void paintComponent(Graphics graphics) {
-
-        super.paintComponent(graphics);
-        Graphics2D graphics2D = (Graphics2D) graphics;
+    public void drawToTemporaryScreen() {
 
         // [DEBUG]
         long drawStart = 0;
@@ -270,8 +288,13 @@ public class GamePanel extends JPanel implements Runnable {
             // [DEBUG] Draw time
             graphics2D.drawString("Draw Time:" + passed, x, y);
         }
+    }
 
-        graphics2D.dispose();
+    public void drawToScreen() {
+
+        Graphics graphics = getGraphics();
+        graphics.drawImage(temporaryScreen, 0, 0, screenWidth2, screenHeight2, null);
+        graphics.dispose();
     }
 
     public void playMusic(int index) {

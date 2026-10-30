@@ -33,62 +33,25 @@ public class KeyHandler implements KeyListener {
 
     public void titleState(KeyEvent e) {
 
-        switch (gamePanel.ui.titleScreenState) {
+        switch (e.getKeyCode()) {
 
-            case first -> {
-                switch (e.getKeyCode()) {
-
-                    case KeyEvent.VK_W -> {
-                        gamePanel.ui.commandNumber--;
-                        if (gamePanel.ui.commandNumber < 0)
-                            gamePanel.ui.commandNumber = 2;
-                    }
-
-                    case KeyEvent.VK_S -> {
-                        gamePanel.ui.commandNumber++;
-                        if (gamePanel.ui.commandNumber > 2)
-                            gamePanel.ui.commandNumber = 0;
-                    }
-
-                    case KeyEvent.VK_ENTER -> {
-                        if (gamePanel.ui.commandNumber == 0)
-                            gamePanel.ui.titleScreenState = UI.TitleScreenState.second;
-                        else if (gamePanel.ui.commandNumber == 2)
-                            System.exit(0);
-                    }
-                }
+            case KeyEvent.VK_W -> {
+                gamePanel.ui.commandNumber--;
+                if (gamePanel.ui.commandNumber < 0)
+                    gamePanel.ui.commandNumber = 2;
             }
 
-            case second -> {
-                switch (e.getKeyCode()) {
+            case KeyEvent.VK_S -> {
+                gamePanel.ui.commandNumber++;
+                if (gamePanel.ui.commandNumber > 2)
+                    gamePanel.ui.commandNumber = 0;
+            }
 
-                    case KeyEvent.VK_W -> {
-                        gamePanel.ui.commandNumber--;
-                        if (gamePanel.ui.commandNumber < 0)
-                            gamePanel.ui.commandNumber = 3;
-                    }
-
-                    case KeyEvent.VK_S -> {
-                        gamePanel.ui.commandNumber++;
-                        if (gamePanel.ui.commandNumber > 3)
-                            gamePanel.ui.commandNumber = 0;
-                    }
-
-                    case KeyEvent.VK_ENTER -> {
-                        if (gamePanel.ui.commandNumber == 0) {
-                            System.out.println("Do some fighter specific stuff!");
-                            gamePanel.gameState = GamePanel.GameState.play;
-                        } else if (gamePanel.ui.commandNumber == 1) {
-                            System.out.println("Do some thief specific stuff!");
-                            gamePanel.gameState = GamePanel.GameState.play;
-                        } else if (gamePanel.ui.commandNumber == 2) {
-                            System.out.println("Do some sorcerer specific stuff!");
-                            gamePanel.gameState = GamePanel.GameState.play;
-                        } else if (gamePanel.ui.commandNumber == 3) {
-                            gamePanel.ui.titleScreenState = UI.TitleScreenState.first;
-                        }
-                    }
-                }
+            case KeyEvent.VK_ENTER -> {
+                if (gamePanel.ui.commandNumber == 0)
+                    gamePanel.gameState = GamePanel.GameState.play;
+                else if (gamePanel.ui.commandNumber == 2)
+                    System.exit(0);
             }
         }
     }
@@ -117,7 +80,7 @@ public class KeyHandler implements KeyListener {
 
             // [DEBUG]
             case KeyEvent.VK_T -> showDebugText = !showDebugText;
-            case KeyEvent.VK_R -> gamePanel.tileManager.loadMap("/maps/world02.txt");
+            case KeyEvent.VK_R -> gamePanel.tileManager.loadMap("/maps/worldV2.txt");
         }
     }
 

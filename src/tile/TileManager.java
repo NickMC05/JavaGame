@@ -26,7 +26,7 @@ public class TileManager {
         mapTileNumber = new int[gamePanel.maxWorldColumns][gamePanel.maxWorldRows];
 
         getTileImage();
-        loadMap("/maps/world02.txt");
+        loadMap("/maps/worldV3.txt");
     }
 
     private void getTileImage() {
@@ -76,6 +76,7 @@ public class TileManager {
         setup(39, "earth", false);
         setup(40, "wall", true);
         setup(41, "tree", true);
+        setup(42, "tree", true); // Unknown
     }
 
     private void setup(int index, String imageName, boolean collision) {
