@@ -9,6 +9,7 @@ public class OBJECT_Shield_Wood extends Entity {
 
         super(gamePanel);
 
+        type = Type.shield;
         name = "Wood Shield";
         down1 = setup("/objects/shield_wood", gamePanel.tileSize, gamePanel.tileSize);
         defenseValue = 1;

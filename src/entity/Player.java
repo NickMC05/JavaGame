@@ -38,9 +38,6 @@ public class Player extends Entity {
         solidAreaDefaultX = solidArea.x;
         solidAreaDefaultY = solidArea.y;
 
-        attackArea.width = 36;
-        attackArea.height = 36;
-
         setDefaultValues();
         getPlayerImage();
         getPlayerAttackImage();
@@ -77,9 +74,16 @@ public class Player extends Entity {
         inventory.add(new OBJECT_Key(gamePanel));
     }
 
-    public int getAttack() { return attack = strength * currentWeapon.attackValue; }
+    public int getAttack() {
 
-    public int getDefense() { return defense = dexterity * currentShield.defenseValue; }
+        attackArea = currentWeapon.attackArea;
+        return attack = strength * currentWeapon.attackValue;
+    }
+
+    public int getDefense() {
+
+        return defense = dexterity * currentShield.defenseValue;
+    }
 
     public void getPlayerImage() {
 
@@ -95,14 +99,26 @@ public class Player extends Entity {
 
     public void getPlayerAttackImage() {
 
-        attackUp1 = setup("/player/boy_attack_up_1", gamePanel.tileSize, gamePanel.tileSize*2);
-        attackUp2 = setup("/player/boy_attack_up_2", gamePanel.tileSize, gamePanel.tileSize*2);
-        attackDown1 = setup("/player/boy_attack_down_1", gamePanel.tileSize, gamePanel.tileSize*2);
-        attackDown2 = setup("/player/boy_attack_down_2", gamePanel.tileSize, gamePanel.tileSize*2);
-        attackLeft1 = setup("/player/boy_attack_left_1", gamePanel.tileSize*2, gamePanel.tileSize);
-        attackLeft2 = setup("/player/boy_attack_left_2", gamePanel.tileSize*2, gamePanel.tileSize);
-        attackRight1 = setup("/player/boy_attack_right_1", gamePanel.tileSize*2, gamePanel.tileSize);
-        attackRight2 = setup("/player/boy_attack_right_2", gamePanel.tileSize*2, gamePanel.tileSize);
+        if (currentWeapon.type == Type.sword) {
+            attackUp1 = setup("/player/boy_attack_up_1", gamePanel.tileSize, gamePanel.tileSize * 2);
+            attackUp2 = setup("/player/boy_attack_up_2", gamePanel.tileSize, gamePanel.tileSize * 2);
+            attackDown1 = setup("/player/boy_attack_down_1", gamePanel.tileSize, gamePanel.tileSize * 2);
+            attackDown2 = setup("/player/boy_attack_down_2", gamePanel.tileSize, gamePanel.tileSize * 2);
+            attackLeft1 = setup("/player/boy_attack_left_1", gamePanel.tileSize * 2, gamePanel.tileSize);
+            attackLeft2 = setup("/player/boy_attack_left_2", gamePanel.tileSize * 2, gamePanel.tileSize);
+            attackRight1 = setup("/player/boy_attack_right_1", gamePanel.tileSize * 2, gamePanel.tileSize);
+            attackRight2 = setup("/player/boy_attack_right_2", gamePanel.tileSize * 2, gamePanel.tileSize);
+        }
+        else if (currentWeapon.type == Type.axe) {
+            attackUp1 = setup("/player/boy_axe_up_1", gamePanel.tileSize, gamePanel.tileSize * 2);
+            attackUp2 = setup("/player/boy_axe_up_2", gamePanel.tileSize, gamePanel.tileSize * 2);
+            attackDown1 = setup("/player/boy_axe_down_1", gamePanel.tileSize, gamePanel.tileSize * 2);
+            attackDown2 = setup("/player/boy_axe_down_2", gamePanel.tileSize, gamePanel.tileSize * 2);
+            attackLeft1 = setup("/player/boy_axe_left_1", gamePanel.tileSize * 2, gamePanel.tileSize);
+            attackLeft2 = setup("/player/boy_axe_left_2", gamePanel.tileSize * 2, gamePanel.tileSize);
+            attackRight1 = setup("/player/boy_axe_right_1", gamePanel.tileSize * 2, gamePanel.tileSize);
+            attackRight2 = setup("/player/boy_axe_right_2", gamePanel.tileSize * 2, gamePanel.tileSize);
+        }
     }
 
     public void update() {
@@ -265,10 +281,19 @@ public class Player extends Entity {
 
         if (index != 999) {
 
-            // Object interaction (not in use)
-                // String objectName = gamePanel.object[index].name;
-                // switch (objectName) {
-                //    case "...":
+            String text;
+
+            if (inventory.size() != maxInventorySize) {
+                inventory.add(gamePanel.object[index]);
+                gamePanel.playSoundEffect(1);
+                text = "Got a " + gamePanel.object[index].name;
+            }
+            else {
+                text = "You cannot carry anymore!";
+            }
+
+            gamePanel.ui.addMessage(text);
+            gamePanel.object[index] = null;
         }
     }
 
@@ -346,6 +371,30 @@ public class Player extends Entity {
             gamePanel.playSoundEffect(8);
             gamePanel.gameState = GamePanel.GameState.dialogue;
             gamePanel.ui.currentDialogue = "You are level " + level + " now!\nYou feel stronger!";
+        }
+    }
+
+    public void selectItem() {
+
+        int itemIndex = gamePanel.ui.getItemIndexOnSlot();
+
+        if (itemIndex < inventory.size()) {
+
+            Entity selectedItem = inventory.get(itemIndex);
+
+            if (selectedItem.type == Type.sword || selectedItem.type == Type.axe) {
+                currentWeapon = selectedItem;
+                attack = getAttack();
+                getPlayerAttackImage();
+            }
+            else if (selectedItem.type == Type.shield) {
+                currentShield = selectedItem;
+                defense = getDefense();
+            }
+            else if (selectedItem.type == Type.consumable) {
+                selectedItem.use(this);
+                inventory.remove(itemIndex);
+            }
         }
     }
 

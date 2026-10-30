@@ -160,6 +160,9 @@ public class KeyHandler implements KeyListener {
                 gamePanel.playSoundEffect(9);
             }
         }
+        if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+            gamePanel.player.selectItem();
+        }
     }
 
     @Override

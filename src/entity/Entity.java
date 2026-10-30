@@ -46,7 +46,6 @@ public class Entity {
     int hpBarCounter = 0;
 
     // Character attributes
-    public Type type;
     public String name;
     public int speed;
     public int maxLife;
@@ -71,8 +70,13 @@ public class Entity {
     public enum Type {
         player,
         npc,
-        monster
+        monster,
+        sword,
+        axe,
+        shield,
+        consumable
     }
+    public Type type;
 
     public Entity(GamePanel gamePanel) {
 
@@ -100,6 +104,8 @@ public class Entity {
             case "right" -> direction = "left";
         }
     }
+
+    public void use(Entity entity) {}
 
     public void update() {
 

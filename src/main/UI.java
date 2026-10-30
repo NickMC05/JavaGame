@@ -367,9 +367,21 @@ public class UI {
 
         // Draw player's items
         for (int i = 0; i < gamePanel.player.inventory.size(); i++) {
+
+            // Equip cursor
+            if (gamePanel.player.inventory.get(i) == gamePanel.player.currentWeapon ||
+                gamePanel.player.inventory.get(i) == gamePanel.player.currentShield) {
+
+                graphics2D.setColor(new Color(240, 190, 90));
+                graphics2D.fillRoundRect(slotX, slotY, gamePanel.tileSize, gamePanel.tileSize, 10, 10);
+            }
+
             graphics2D.drawImage(gamePanel.player.inventory.get(i).down1, slotX, slotY, null);
+
             slotX += slotSize;
+
             if (i == 4 || i == 9 || i == 14) {
+
                 slotX = slotXstart;
                 slotY += slotSize;
             }
@@ -391,20 +403,25 @@ public class UI {
         int descriptionFrameY = frameY + frameHeight;
         int descriptionFrameWidth = frameWidth;
         int descriptionFrameHeight = gamePanel.tileSize * 3;
-        drawSubWindow(descriptionFrameX, descriptionFrameY, descriptionFrameWidth, descriptionFrameHeight);
 
         // Draw description
         int textX = descriptionFrameX + 20;
         int textY = descriptionFrameY + gamePanel.tileSize;
         graphics2D.setFont(graphics2D.getFont().deriveFont(28F));
-        int itemIndex = slotColumn + (slotRow * 5);
+
+        int itemIndex = getItemIndexOnSlot();
         if (itemIndex< gamePanel.player.inventory.size()) {
+
+            drawSubWindow(descriptionFrameX, descriptionFrameY, descriptionFrameWidth, descriptionFrameHeight);
+
             for (String line: gamePanel.player.inventory.get(itemIndex).description.split("\n")) {
                 graphics2D.drawString(line, textX, textY);
                 textY += 32;
             }
         }
     }
+
+    public int getItemIndexOnSlot() { return slotColumn + (slotRow * 5); }
 
     private void drawSubWindow(int x, int y, int width, int height) {
 

@@ -1,0 +1,20 @@
+package object;
+
+import entity.Entity;
+import main.GamePanel;
+
+public class OBJECT_Axe extends Entity {
+
+    public OBJECT_Axe(GamePanel gamePanel) {
+
+        super(gamePanel);
+
+        type = Type.axe;
+        name = "Woodcutter's Axe";
+        down1 = setup("/objects/axe", gamePanel.tileSize, gamePanel.tileSize);
+        attackValue = 2;
+        attackArea.width = 30;
+        attackArea.height = 30;
+        description = "[" + name + "]\nA bit rusty but still\ncan cut some trees.";
+    }
+}
