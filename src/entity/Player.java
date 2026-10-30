@@ -2,25 +2,24 @@ package entity;
 
 import main.GamePanel;
 import main.KeyHandler;
+import object.OBJECT_Key;
 import object.OBJECT_Shield_Wood;
 import object.OBJECT_Sword_Normal;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.util.ArrayList;
 
 public class Player extends Entity {
 
     KeyHandler keyHandler;
-
     public final int screenX;
     public final int screenY;
-
     int standCounter = 0;
-    int pixelCounter = 0;
-
     public boolean attackCancelled = false;
-
     boolean moving = false;
+    public ArrayList<Entity> inventory = new ArrayList<>();
+    public final int maxInventorySize = 20;
 
     public Player(GamePanel gamePanel, KeyHandler keyHandler) {
 
@@ -45,6 +44,7 @@ public class Player extends Entity {
         setDefaultValues();
         getPlayerImage();
         getPlayerAttackImage();
+        setItems();
     }
 
     public void setDefaultValues() {
@@ -68,6 +68,13 @@ public class Player extends Entity {
         currentShield = new OBJECT_Shield_Wood(gamePanel);
         attack = getAttack();
         defense = getDefense();
+    }
+
+    public void setItems() {
+
+        inventory.add(currentWeapon);
+        inventory.add(currentShield);
+        inventory.add(new OBJECT_Key(gamePanel));
     }
 
     public int getAttack() { return attack = strength * currentWeapon.attackValue; }

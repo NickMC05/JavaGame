@@ -65,6 +65,7 @@ public class Entity {
     // Item attributes
     public int attackValue;
     public int defenseValue;
+    public String description = "";
 
     // Entity type
     public enum Type {

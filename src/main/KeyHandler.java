@@ -134,6 +134,32 @@ public class KeyHandler implements KeyListener {
 
         if (e.getKeyCode() == KeyEvent.VK_C)
             gamePanel.gameState = GamePanel.GameState.play;
+
+        // Slot cursor
+        if (e.getKeyCode() == KeyEvent.VK_W) {
+            if (gamePanel.ui.slotRow != 0) {
+                gamePanel.ui.slotRow--;
+                gamePanel.playSoundEffect(9);
+            }
+        }
+        if (e.getKeyCode() == KeyEvent.VK_S) {
+            if (gamePanel.ui.slotRow != 3) {
+                gamePanel.ui.slotRow++;
+                gamePanel.playSoundEffect(9);
+            }
+        }
+        if (e.getKeyCode() == KeyEvent.VK_A) {
+            if (gamePanel.ui.slotColumn != 0) {
+                gamePanel.ui.slotColumn--;
+                gamePanel.playSoundEffect(9);
+            }
+        }
+        if (e.getKeyCode() == KeyEvent.VK_D) {
+            if (gamePanel.ui.slotColumn != 4) {
+                gamePanel.ui.slotColumn++;
+                gamePanel.playSoundEffect(9);
+            }
+        }
     }
 
     @Override

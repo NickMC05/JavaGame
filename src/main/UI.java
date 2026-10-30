@@ -17,6 +17,8 @@ public class UI {
     ArrayList<Integer> messageCounter = new ArrayList<>();
     public String currentDialogue = "";
     public int commandNumber = 0;
+    public int slotColumn = 0;
+    public int slotRow = 0;
 
     enum TitleScreenState {
         first,
@@ -59,7 +61,10 @@ public class UI {
             }
             case pause -> drawPauseScreen();
             case dialogue -> drawDialogueScreen();
-            case character -> drawCharacterScreen();
+            case character -> {
+                drawCharacterScreen();
+                drawInventory();
+            }
         }
     }
 
@@ -342,6 +347,63 @@ public class UI {
         textY += gamePanel.tileSize;
 
         graphics2D.drawImage(gamePanel.player.currentShield.down1, tailX-gamePanel.tileSize, textY-15, null);
+    }
+
+    private void drawInventory() {
+
+        // Frame
+        int frameX = gamePanel.tileSize * 9;
+        int frameY = gamePanel.tileSize;
+        int frameWidth = gamePanel.tileSize * 6;
+        int frameHeight = gamePanel.tileSize * 5;
+        drawSubWindow(frameX, frameY, frameWidth, frameHeight);
+
+        // Slot
+        final int slotXstart = frameX + 20;
+        final int slotYstart = frameY + 20;
+        int slotX = slotXstart;
+        int slotY = slotYstart;
+        int slotSize = gamePanel.tileSize + 3;
+
+        // Draw player's items
+        for (int i = 0; i < gamePanel.player.inventory.size(); i++) {
+            graphics2D.drawImage(gamePanel.player.inventory.get(i).down1, slotX, slotY, null);
+            slotX += slotSize;
+            if (i == 4 || i == 9 || i == 14) {
+                slotX = slotXstart;
+                slotY += slotSize;
+            }
+        }
+
+        // Cursor
+        int cursorX = slotXstart + (slotSize * slotColumn);
+        int cursorY = slotYstart + (slotSize * slotRow);
+        int cursorWidth = gamePanel.tileSize;
+        int cursorHeight = gamePanel.tileSize;
+
+        // Draw cursor
+        graphics2D.setColor(Color.white);
+        graphics2D.setStroke(new BasicStroke(3));
+        graphics2D.drawRoundRect(cursorX, cursorY, cursorWidth, cursorHeight, 10, 10);
+
+        // Description frame
+        int descriptionFrameX = frameX;
+        int descriptionFrameY = frameY + frameHeight;
+        int descriptionFrameWidth = frameWidth;
+        int descriptionFrameHeight = gamePanel.tileSize * 3;
+        drawSubWindow(descriptionFrameX, descriptionFrameY, descriptionFrameWidth, descriptionFrameHeight);
+
+        // Draw description
+        int textX = descriptionFrameX + 20;
+        int textY = descriptionFrameY + gamePanel.tileSize;
+        graphics2D.setFont(graphics2D.getFont().deriveFont(28F));
+        int itemIndex = slotColumn + (slotRow * 5);
+        if (itemIndex< gamePanel.player.inventory.size()) {
+            for (String line: gamePanel.player.inventory.get(itemIndex).description.split("\n")) {
+                graphics2D.drawString(line, textX, textY);
+                textY += 32;
+            }
+        }
     }
 
     private void drawSubWindow(int x, int y, int width, int height) {
