@@ -3,8 +3,9 @@ package entity;
 import main.GamePanel;
 import main.KeyHandler;
 import object.projectiles.OBJECT_Fireball;
-import object.OBJECT_Key;
+import object.item.OBJECT_Key;
 import object.shields.OBJECT_Shield_Wood;
+import object.weapons.OBJECT_Axe;
 import object.weapons.OBJECT_Sword_Normal;
 
 import java.awt.*;
@@ -63,7 +64,8 @@ public class Player extends Entity {
         exp = 0;
         nextLevelExp = 5;
         coin = 0;
-        currentWeapon = new OBJECT_Sword_Normal(gamePanel);
+        // currentWeapon = new OBJECT_Sword_Normal(gamePanel);
+        currentWeapon = new OBJECT_Axe(gamePanel);
         currentShield = new OBJECT_Shield_Wood(gamePanel);
         projectile = new OBJECT_Fireball(gamePanel);
         attack = getAttack();
@@ -154,6 +156,9 @@ public class Player extends Entity {
             // Check monster collision
             int monsterIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.monster);
             contactMonster(monsterIndex);
+
+            // Check interactive tile collision
+            gamePanel.collisionChecker.checkEntity(this, gamePanel.interactiveTile);
 
             gamePanel.eventHandler.checkEvent();
 
@@ -272,6 +277,9 @@ public class Player extends Entity {
             int monsterIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.monster);
             damageMonster(monsterIndex, attack);
 
+            int interactiveTileIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.interactiveTile);
+            damageInteractiveTile(interactiveTileIndex);
+
             // After checking collision, restore the original data
             worldX = currentWorldX;
             worldY = currentWorldY;
@@ -371,6 +379,21 @@ public class Player extends Entity {
                     checkLevelUp();
                 }
             }
+        }
+    }
+
+    public void damageInteractiveTile(int index) {
+
+        if (index != 999 && gamePanel.interactiveTile[index].destructible
+                && gamePanel.interactiveTile[index].isCorrectItem(this)
+                && !gamePanel.interactiveTile[index].invincible) {
+
+            gamePanel.interactiveTile[index].playSoundEffect();
+            gamePanel.interactiveTile[index].life--;
+            gamePanel.interactiveTile[index].invincible = true;
+
+            if (gamePanel.interactiveTile[index].life <= 0)
+                gamePanel.interactiveTile[index] = gamePanel.interactiveTile[index].getDestroyedForm();
         }
     }
 

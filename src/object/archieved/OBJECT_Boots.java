@@ -1,4 +1,4 @@
-package object;
+package object.archieved;
 
 import entity.Entity;
 import main.GamePanel;

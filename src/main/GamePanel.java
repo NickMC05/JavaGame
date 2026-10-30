@@ -3,6 +3,7 @@ package main;
 import entity.Entity;
 import entity.Player;
 import tile.TileManager;
+import tile_interactive.InteractiveTile;
 
 import javax.swing.*;
 import java.awt.*;
@@ -45,6 +46,7 @@ public class GamePanel extends JPanel implements Runnable {
     public Entity object[] = new Entity[10];
     public Entity npc[] = new Entity[10];
     public Entity monster[] = new Entity[20];
+    public InteractiveTile interactiveTile[] = new InteractiveTile[50];
     public ArrayList<Entity> projectileList = new ArrayList<>();
     ArrayList<Entity> entityList = new ArrayList<>();
 
@@ -73,6 +75,7 @@ public class GamePanel extends JPanel implements Runnable {
         assetSetter.setObject();
         assetSetter.setNPC();
         assetSetter.setMonster();
+        assetSetter.setInteractiveTile();
     }
 
     public void startGameThread() {
@@ -149,6 +152,12 @@ public class GamePanel extends JPanel implements Runnable {
                         projectileList.remove(i);
                 }
             }
+
+            // Interactive tile
+            for (int i = 0; i < interactiveTile.length; i++) {
+                if (interactiveTile[i] != null)
+                    interactiveTile[i].update();
+            }
         }
     }
 
@@ -173,6 +182,12 @@ public class GamePanel extends JPanel implements Runnable {
 
             // Tile
             tileManager.draw(graphics2D);
+
+            // Interactive tile
+            for (int i = 0; i < interactiveTile.length; i++) {
+                if (interactiveTile[i] != null)
+                    interactiveTile[i].draw(graphics2D);
+            }
 
             // Add entities to the list
             entityList.add(player);

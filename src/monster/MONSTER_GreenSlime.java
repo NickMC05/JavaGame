@@ -2,9 +2,9 @@ package monster;
 
 import entity.Entity;
 import main.GamePanel;
-import object.OBJECT_Coin_Bronze;
-import object.OBJECT_Heart;
-import object.OBJECT_ManaCrystal;
+import object.pickupOnly.OBJECT_Coin_Bronze;
+import object.pickupOnly.OBJECT_Heart;
+import object.pickupOnly.OBJECT_ManaCrystal;
 import object.projectiles.OBJECT_Rock;
 
 import java.util.Random;

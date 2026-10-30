@@ -2,10 +2,13 @@ package main;
 
 import entity.NPC_OldMan;
 import monster.MONSTER_GreenSlime;
-import object.*;
 import object.consumable.OBJECT_Potion_Red;
+import object.pickupOnly.OBJECT_Coin_Bronze;
+import object.pickupOnly.OBJECT_Heart;
+import object.pickupOnly.OBJECT_ManaCrystal;
 import object.shields.OBJECT_Shield_Blue;
 import object.weapons.OBJECT_Axe;
+import tile_interactive.INTERACTIVETILE_DryTree;
 
 public class AssetSetter {
 
@@ -84,5 +87,29 @@ public class AssetSetter {
         gamePanel.monster[index] = new MONSTER_GreenSlime(gamePanel);
         gamePanel.monster[index].worldX = gamePanel.tileSize * 23;
         gamePanel.monster[index].worldY = gamePanel.tileSize * 38;
+    }
+
+    public void setInteractiveTile() {
+
+        int index = 0;
+        gamePanel.interactiveTile[index] = new INTERACTIVETILE_DryTree(gamePanel, 27, 12);
+        index++;
+
+        gamePanel.interactiveTile[index] = new INTERACTIVETILE_DryTree(gamePanel, 28, 12);
+        index++;
+
+        gamePanel.interactiveTile[index] = new INTERACTIVETILE_DryTree(gamePanel, 29, 12);
+        index++;
+
+        gamePanel.interactiveTile[index] = new INTERACTIVETILE_DryTree(gamePanel, 30, 12);
+        index++;
+
+        gamePanel.interactiveTile[index] = new INTERACTIVETILE_DryTree(gamePanel, 31, 12);
+        index++;
+
+        gamePanel.interactiveTile[index] = new INTERACTIVETILE_DryTree(gamePanel, 32, 12);
+        index++;
+
+        gamePanel.interactiveTile[index] = new INTERACTIVETILE_DryTree(gamePanel, 33, 12);
     }
 }

@@ -137,6 +137,7 @@ public class Entity {
         gamePanel.collisionChecker.checkObject(this, false);
         gamePanel.collisionChecker.checkEntity(this, gamePanel.npc);
         gamePanel.collisionChecker.checkEntity(this, gamePanel.monster);
+        gamePanel.collisionChecker.checkEntity(this, gamePanel.interactiveTile);
         boolean contactPlayer = gamePanel.collisionChecker.checkPlayer(this);
 
         // Give damage to player if applicable

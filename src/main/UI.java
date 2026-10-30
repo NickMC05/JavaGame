@@ -1,8 +1,8 @@
 package main;
 
 import entity.Entity;
-import object.OBJECT_Heart;
-import object.OBJECT_ManaCrystal;
+import object.pickupOnly.OBJECT_Heart;
+import object.pickupOnly.OBJECT_ManaCrystal;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;

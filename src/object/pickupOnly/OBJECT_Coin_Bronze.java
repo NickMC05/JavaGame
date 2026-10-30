@@ -1,4 +1,4 @@
-package object;
+package object.pickupOnly;
 
 import entity.Entity;
 import main.GamePanel;
