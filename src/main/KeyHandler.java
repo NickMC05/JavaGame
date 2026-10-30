@@ -6,7 +6,7 @@ import java.awt.event.KeyListener;
 public class KeyHandler implements KeyListener {
 
     GamePanel gamePanel;
-    public boolean upPressed, downPressed, leftPressed, rightPressed, enterPressed;
+    public boolean upPressed, downPressed, leftPressed, rightPressed, enterPressed, shotKeyPressed;
 
     boolean showDebugText = false;
 
@@ -109,6 +109,9 @@ public class KeyHandler implements KeyListener {
             // Dialogue / attack
             case KeyEvent.VK_ENTER -> enterPressed = true;
 
+            // Shot projectile
+            case KeyEvent.VK_F -> shotKeyPressed = true;
+
             // Character
             case KeyEvent.VK_C -> gamePanel.gameState = GamePanel.GameState.character;
 
@@ -174,6 +177,7 @@ public class KeyHandler implements KeyListener {
             case KeyEvent.VK_S -> downPressed = false;
             case KeyEvent.VK_A -> leftPressed = false;
             case KeyEvent.VK_D -> rightPressed = false;
+            case KeyEvent.VK_F -> shotKeyPressed = false;
         }
     }
 }

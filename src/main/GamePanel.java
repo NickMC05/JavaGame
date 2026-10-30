@@ -45,6 +45,7 @@ public class GamePanel extends JPanel implements Runnable {
     public Entity object[] = new Entity[10];
     public Entity npc[] = new Entity[10];
     public Entity monster[] = new Entity[20];
+    public ArrayList<Entity> projectileList = new ArrayList<>();
     ArrayList<Entity> entityList = new ArrayList<>();
 
     // Game state
@@ -89,7 +90,6 @@ public class GamePanel extends JPanel implements Runnable {
         long lastTime = System.nanoTime();
         long currentTime;
         long timer = 0;
-        int drawCount = 0;
 
         // Game loop
         while (gameThread != null) {
@@ -106,15 +106,11 @@ public class GamePanel extends JPanel implements Runnable {
                 repaint();
 
                 delta--;
-                drawCount++;
             }
 
             // Display FPS on log
-            if (timer >= 1000000000) {
-
-                drawCount = 0;
+            if (timer >= 1000000000)
                 timer = 0;
-            }
         }
     }
 
@@ -138,6 +134,16 @@ public class GamePanel extends JPanel implements Runnable {
                         monster[i].update();
                     else if (!monster[i].alive)
                         monster[i] = null;
+                }
+            }
+
+            // Projectile
+            for (int i = 0; i < projectileList.size(); i++) {
+                if (projectileList.get(i) != null) {
+                    if (projectileList.get(i).alive)
+                        projectileList.get(i).update();
+                    else if (!projectileList.get(i).alive)
+                        projectileList.remove(i);
                 }
             }
         }
@@ -179,6 +185,10 @@ public class GamePanel extends JPanel implements Runnable {
             for (int i = 0; i < monster.length; i++) {
                 if (monster[i] != null)
                     entityList.add(monster[i]);
+            }
+            for (int i = 0; i < projectileList.size(); i++) {
+                if (projectileList.get(i) != null)
+                    entityList.add(projectileList.get(i));
             }
 
             // Sort

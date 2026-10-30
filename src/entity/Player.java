@@ -2,6 +2,7 @@ package entity;
 
 import main.GamePanel;
 import main.KeyHandler;
+import object.OBJECT_Fireball;
 import object.OBJECT_Key;
 import object.OBJECT_Shield_Wood;
 import object.OBJECT_Sword_Normal;
@@ -17,7 +18,6 @@ public class Player extends Entity {
     public final int screenY;
     int standCounter = 0;
     public boolean attackCancelled = false;
-    boolean moving = false;
     public ArrayList<Entity> inventory = new ArrayList<>();
     public final int maxInventorySize = 20;
 
@@ -63,6 +63,7 @@ public class Player extends Entity {
         coin = 0;
         currentWeapon = new OBJECT_Sword_Normal(gamePanel);
         currentShield = new OBJECT_Shield_Wood(gamePanel);
+        projectile = new OBJECT_Fireball(gamePanel);
         attack = getAttack();
         defense = getDefense();
     }
@@ -121,65 +122,43 @@ public class Player extends Entity {
         }
     }
 
+
     public void update() {
 
-        if (!moving) {
-
-            // Player attack
-            if (attacking) {
-                attacking();
-            }
-            // Update player facing direction and position
-            else if (keyHandler.upPressed || keyHandler.downPressed || keyHandler.leftPressed || keyHandler.rightPressed || keyHandler.enterPressed) {
-
-                if      (keyHandler.upPressed)    direction = "up";
-                else if (keyHandler.downPressed)  direction = "down";
-                else if (keyHandler.leftPressed)  direction = "left";
-                else if (keyHandler.rightPressed) direction = "right";
-
-                moving = true;
-
-                // Check tile collision
-                collisionOn = false;
-                gamePanel.collisionChecker.checkTile(this);
-
-                // Check object collision
-                int objectIndex = gamePanel.collisionChecker.checkObject(this, true);
-                pickUpObject(objectIndex);
-
-                // Check NPC collision
-                int npcIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.npc);
-                interactNPC(npcIndex);
-
-                // Check monster collision
-                int monsterIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.monster);
-                contactMonster(monsterIndex);
-
-                // Check event
-                gamePanel.eventHandler.checkEvent();
-            }
-            // Idle
-            else {
-                standCounter++;
-                if (standCounter == 20) {
-                    spriteNumber = 1;
-                    standCounter = 0;
-                }
-            }
-
-            // Invincible timer
-            if (invincible) {
-                invincibleCounter++;
-                if (invincibleCounter > 60) {
-                    invincible = false;
-                    invincibleCounter = 0;
-                }
-            }
+        // Player attack
+        if (attacking) {
+            attacking();
         }
+        // Player input
+        else if (keyHandler.upPressed || keyHandler.downPressed ||
+                keyHandler.leftPressed || keyHandler.rightPressed ||
+                keyHandler.enterPressed) {
 
-        if (moving) {
+            // Update facing direction
+            if      (keyHandler.upPressed)    direction = "up";
+            else if (keyHandler.downPressed)  direction = "down";
+            else if (keyHandler.leftPressed)  direction = "left";
+            else if (keyHandler.rightPressed) direction = "right";
 
-            // If no collision, player can move
+            // Check collision
+            collisionOn = false;
+            gamePanel.collisionChecker.checkTile(this);
+
+            // Check object collision
+            int objectIndex = gamePanel.collisionChecker.checkObject(this, true);
+            pickUpObject(objectIndex);
+
+            // Check NPC collision
+            int npcIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.npc);
+            interactNPC(npcIndex);
+
+            // Check monster collision
+            int monsterIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.monster);
+            contactMonster(monsterIndex);
+
+            gamePanel.eventHandler.checkEvent();
+
+            // Move player
             if (!collisionOn && !keyHandler.enterPressed) {
                 switch (direction) {
                     case "up"    -> worldY -= speed;
@@ -189,6 +168,7 @@ public class Player extends Entity {
                 }
             }
 
+            // Attack
             if (keyHandler.enterPressed && !attackCancelled) {
                 gamePanel.playSoundEffect(7);
                 attacking = true;
@@ -198,25 +178,45 @@ public class Player extends Entity {
             attackCancelled = false;
             keyHandler.enterPressed = false;
 
-            // Switch the sprite for animation
+            // Movement animation
             spriteCounter++;
-            if (spriteCounter > 12) {
-                // TODO: refactor the hardcoded statements and magic number
-                if (spriteNumber == 1)
-                    spriteNumber = 2;
-                else if (spriteNumber == 2)
-                    spriteNumber = 1;
 
+            if (spriteCounter > 12) {
+                spriteNumber = (spriteNumber == 1) ? 2 : 1;
                 spriteCounter = 0;
             }
+        }
+        // Idle animation
+        else {
+            standCounter++;
 
-            // Tile/Grid based movement (not in use)
-                // pixelCounter += speed;
-                // if (pixelCounter == 48) {
-                //     moving = false;
-                //     pixelCounter = 0;
-                // }
-            moving = false;
+            if (standCounter == 20) {
+                spriteNumber = 1;
+                standCounter = 0;
+            }
+        }
+
+        // Shoot projectile
+        if (gamePanel.keyHandler.shotKeyPressed && !projectile.alive && shotAvailableCounter == 30) {
+
+            // Set default coordinates, direction, and user
+            projectile.set(worldX, worldY, direction, true, this);
+
+            // Add to the list
+            gamePanel.projectileList.add(projectile);
+
+            shotAvailableCounter = 0;
+            gamePanel.playSoundEffect(10);
+        }
+
+        // Invincibility timer
+        if (invincible && ++invincibleCounter > 60) {
+            invincible = false;
+            invincibleCounter = 0;
+        }
+
+        if (shotAvailableCounter < 30) {
+            shotAvailableCounter++;
         }
     }
 
@@ -262,7 +262,7 @@ public class Player extends Entity {
 
             // Check monster collision with the updated worldX, worldY, solidArea
             int monsterIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.monster);
-            damageMonster(monsterIndex);
+            damageMonster(monsterIndex, attack);
 
             // After checking collision, restore the original data
             worldX = currentWorldX;
@@ -314,7 +314,7 @@ public class Player extends Entity {
 
         if (index != 999) {
 
-            if (!invincible) {
+            if (!invincible && !gamePanel.monster[index].dying) {
 
                 gamePanel.playSoundEffect(6);
 
@@ -326,7 +326,7 @@ public class Player extends Entity {
         }
     }
 
-    public void damageMonster(int index) {
+    public void damageMonster(int index, int attack) {
 
         if (index != 999) {
 
