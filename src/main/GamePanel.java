@@ -30,7 +30,7 @@ public class GamePanel extends JPanel implements Runnable {
     int FPS = 60;
 
     // System
-    TileManager tileManager = new TileManager(this);
+    public TileManager tileManager = new TileManager(this);
     public KeyHandler keyHandler = new KeyHandler(this);
     Sound music = new Sound();
     Sound soundEffect = new Sound();
@@ -150,9 +150,9 @@ public class GamePanel extends JPanel implements Runnable {
         super.paintComponent(graphics);
         Graphics2D graphics2D = (Graphics2D) graphics;
 
-        // Debug
+        // [DEBUG]
         long drawStart = 0;
-        if (keyHandler.checkDrawTime)
+        if (keyHandler.showDebugText)
             drawStart = System.nanoTime();
 
         // Title screen
@@ -202,13 +202,31 @@ public class GamePanel extends JPanel implements Runnable {
             ui.draw(graphics2D);
         }
 
-        // Debug
-        if (keyHandler.checkDrawTime) {
+        // [DEBUG] Debug panel
+        if (keyHandler.showDebugText) {
+
             long drawEnd = System.nanoTime();
             long passed = drawEnd - drawStart;
+
+            graphics2D.setFont(new Font("Arial", Font.PLAIN, 20));
             graphics2D.setColor(Color.white);
-            graphics2D.drawString("Draw Time: " + passed, 10, 400);
-            System.out.println("Draw Time: " + passed);
+
+            int x = 10;
+            int y = 400;
+            int lineHeight = 20;
+
+            // [DEBUG] Character position
+            graphics2D.drawString("WorldX:" + player.worldX, x, y);
+            y += lineHeight;
+            graphics2D.drawString("WorldY:" + player.worldY, x, y);
+            y += lineHeight;
+            graphics2D.drawString("Column:" + (player.worldX+player.solidArea.x)/tileSize, x, y);
+            y += lineHeight;
+            graphics2D.drawString("Row:" + (player.worldY+player.solidArea.y)/tileSize, x, y);
+            y += lineHeight;
+
+            // [DEBUG] Draw time
+            graphics2D.drawString("Draw Time:" + passed, x, y);
         }
 
         graphics2D.dispose();

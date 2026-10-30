@@ -94,7 +94,7 @@ public class TileManager {
         }
     }
 
-    private void loadMap(String filePath) {
+    public void loadMap(String filePath) {
 
         // Loads the tile map from a text file into the world map array
         try (BufferedReader bufferedReader = new BufferedReader(

@@ -405,39 +405,5 @@ public class Player extends Entity {
 
         // Reset alpha
         changeAlpha(graphics2D, 1f);
-
-        // [DEBUG] Display collision area
-            // graphics2D.setColor(Color.red);
-            // graphics2D.drawRect(screenX + solidArea.x, screenY + solidArea.y, solidArea.width, solidArea.height);
-
-        // [DEBUG] Invincible timer
-            // graphics2D.setFont(new Font("Arial", Font.PLAIN, 26));
-            // graphics2D.setColor(Color.white);
-            // graphics2D.drawString("Invincible:"+invincibleCounter, 10, 400);
-
-        // [DEBUG] AttackArea
-            // tempScreenX = screenX + solidArea.x;
-            // tempScreenY = screenY + solidArea.y;
-            // switch(direction) {
-            //     case "up":
-            //         tempScreenY = screenY + solidArea.y - attackArea.height;
-            //         tempScreenX = screenX + solidArea.x + (solidArea.width - attackArea.width) / 2;
-            //         break;
-            //     case "down":
-            //         tempScreenY = screenY + solidArea.y + solidArea.height;
-            //         tempScreenX = screenX + solidArea.x + (solidArea.width - attackArea.width) / 2;
-            //         break;
-            //     case "left":
-            //         tempScreenX = screenX + solidArea.x - attackArea.width;
-            //         tempScreenY = screenY + solidArea.y + (solidArea.height - attackArea.height) / 2;
-            //         break;
-            //     case "right":
-            //         tempScreenX = screenX + solidArea.x + solidArea.width;
-            //         tempScreenY = screenY + solidArea.y + (solidArea.height - attackArea.height) / 2;
-            //         break;
-            // }
-            // graphics2D.setColor(Color.red);
-            // graphics2D.setStroke(new BasicStroke(1));
-            // graphics2D.drawRect(tempScreenX, tempScreenY, attackArea.width, attackArea.height);
     }
 }

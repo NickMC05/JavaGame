@@ -8,8 +8,7 @@ public class KeyHandler implements KeyListener {
     GamePanel gamePanel;
     public boolean upPressed, downPressed, leftPressed, rightPressed, enterPressed;
 
-    // Debug
-    boolean checkDrawTime = false;
+    boolean showDebugText = false;
 
     public KeyHandler(GamePanel gamePanel) {
 
@@ -113,8 +112,9 @@ public class KeyHandler implements KeyListener {
             // Character
             case KeyEvent.VK_C -> gamePanel.gameState = GamePanel.GameState.character;
 
-            // Debug
-            case KeyEvent.VK_T -> checkDrawTime = !checkDrawTime;
+            // [DEBUG]
+            case KeyEvent.VK_T -> showDebugText = !showDebugText;
+            case KeyEvent.VK_R -> gamePanel.tileManager.loadMap("/maps/world02.txt");
         }
     }
 
