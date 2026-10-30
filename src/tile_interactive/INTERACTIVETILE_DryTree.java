@@ -3,6 +3,8 @@ package tile_interactive;
 import entity.Entity;
 import main.GamePanel;
 
+import java.awt.*;
+
 public class INTERACTIVETILE_DryTree extends InteractiveTile {
 
     GamePanel gamePanel;
@@ -31,12 +33,26 @@ public class INTERACTIVETILE_DryTree extends InteractiveTile {
     }
 
     public void playSoundEffect() {
-
         gamePanel.playSoundEffect(11);
     }
 
     public InteractiveTile getDestroyedForm() {
-
         return new INTERACTIVETILE_Trunk(gamePanel, worldX/gamePanel.tileSize, worldY/gamePanel.tileSize);
+    }
+
+    public Color getParticleColor() {
+        return new Color(65, 50, 30);
+    }
+
+    public int getParticleSize() {
+        return 6;
+    }
+
+    public int getParticleSpeed() {
+        return 1;
+    }
+
+    public int getParticleMaxLife() {
+        return 20;
     }
 }

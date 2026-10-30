@@ -123,7 +123,6 @@ public class Player extends Entity {
         }
     }
 
-
     public void update() {
 
         // Player attack
@@ -391,6 +390,8 @@ public class Player extends Entity {
             gamePanel.interactiveTile[index].playSoundEffect();
             gamePanel.interactiveTile[index].life--;
             gamePanel.interactiveTile[index].invincible = true;
+
+            generateParticle(gamePanel.interactiveTile[index], gamePanel.interactiveTile[index]);
 
             if (gamePanel.interactiveTile[index].life <= 0)
                 gamePanel.interactiveTile[index] = gamePanel.interactiveTile[index].getDestroyedForm();
