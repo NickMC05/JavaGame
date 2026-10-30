@@ -1,4 +1,4 @@
-package object;
+package object.weapons;
 
 import entity.Entity;
 import main.GamePanel;

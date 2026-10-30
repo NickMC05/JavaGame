@@ -125,12 +125,8 @@ public class Entity {
         boolean contactPlayer = gamePanel.collisionChecker.checkPlayer(this);
 
         // Give damage to player if applicable
-        if (this.type == Type.monster && contactPlayer && !gamePanel.player.invincible) {
-            gamePanel.playSoundEffect(6);
-            int damage = Math.max(0, attack - gamePanel.player.defense);
-            gamePanel.player.life -= damage;
-            gamePanel.player.invincible = true;
-        }
+        if (this.type == Type.monster && contactPlayer && !gamePanel.player.invincible)
+            damagePlayer(attack);
 
         // If no collision, player can move
         if (!collisionOn) {
@@ -162,6 +158,20 @@ public class Entity {
                 invincibleCounter = 0;
             }
         }
+
+        // Projectile cooldown
+        if (shotAvailableCounter < 30)
+            shotAvailableCounter++;
+    }
+
+    public void damagePlayer(int attack) {
+
+        gamePanel.playSoundEffect(6);
+
+        int damage = Math.max(0, attack - gamePanel.player.defense);
+        gamePanel.player.life -= damage;
+
+        gamePanel.player.invincible = true;
     }
 
     public void draw(Graphics2D graphics2D) {

@@ -2,10 +2,10 @@ package entity;
 
 import main.GamePanel;
 import main.KeyHandler;
-import object.OBJECT_Fireball;
+import object.projectiles.OBJECT_Fireball;
 import object.OBJECT_Key;
-import object.OBJECT_Shield_Wood;
-import object.OBJECT_Sword_Normal;
+import object.shields.OBJECT_Shield_Wood;
+import object.weapons.OBJECT_Sword_Normal;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -56,6 +56,8 @@ public class Player extends Entity {
         level = 1;
         maxLife = 6;
         life = maxLife;
+        maxMana = 4;
+        mana = maxMana;
         strength = 1;
         dexterity = 1;
         exp = 0;
@@ -197,10 +199,14 @@ public class Player extends Entity {
         }
 
         // Shoot projectile
-        if (gamePanel.keyHandler.shotKeyPressed && !projectile.alive && shotAvailableCounter == 30) {
+        if (gamePanel.keyHandler.shotKeyPressed && !projectile.alive
+                && shotAvailableCounter == 30 && projectile.haveResource(this)) {
 
             // Set default coordinates, direction, and user
             projectile.set(worldX, worldY, direction, true, this);
+
+            // Subtract the cost (Mana, etc.)
+            projectile.subtractResource(this);
 
             // Add to the list
             gamePanel.projectileList.add(projectile);

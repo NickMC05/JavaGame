@@ -3,6 +3,9 @@ package main;
 import entity.NPC_OldMan;
 import monster.MONSTER_GreenSlime;
 import object.*;
+import object.consumable.OBJECT_Potion_Red;
+import object.shields.OBJECT_Shield_Blue;
+import object.weapons.OBJECT_Axe;
 
 public class AssetSetter {
 

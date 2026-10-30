@@ -1,5 +1,6 @@
-package object;
+package object.projectiles;
 
+import entity.Entity;
 import entity.Projectile;
 import main.GamePanel;
 

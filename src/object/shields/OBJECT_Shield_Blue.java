@@ -1,4 +1,4 @@
-package object;
+package object.shields;
 
 import entity.Entity;
 import main.GamePanel;

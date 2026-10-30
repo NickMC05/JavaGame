@@ -32,7 +32,11 @@ public class Projectile extends Entity {
             }
         }
         else {
-
+            boolean contactPlayer = gamePanel.collisionChecker.checkPlayer(this);
+            if (!gamePanel.player.invincible && contactPlayer) {
+                damagePlayer(attack);
+                alive = false;
+            }
         }
 
         // Movement
@@ -56,4 +60,8 @@ public class Projectile extends Entity {
             spriteCounter = 0;
         }
     }
+
+    public boolean haveResource(Entity user) { return user.mana >= useCost; }
+
+    public void subtractResource(Entity user) { user.mana -= useCost; }
 }

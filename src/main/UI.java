@@ -2,6 +2,7 @@ package main;
 
 import entity.Entity;
 import object.OBJECT_Heart;
+import object.OBJECT_ManaCrystal;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -12,7 +13,7 @@ public class UI {
     GamePanel gamePanel;
     Graphics2D graphics2D;
     Font arial_40, arial_80Bold;
-    BufferedImage heart_full, heart_half, heart_blank;
+    BufferedImage heart_full, heart_half, heart_blank, crystal_full, crystal_blank;
     ArrayList<String> message = new ArrayList<>();
     ArrayList<Integer> messageCounter = new ArrayList<>();
     public String currentDialogue = "";
@@ -38,6 +39,9 @@ public class UI {
         heart_full = heart.image;
         heart_half = heart.image2;
         heart_blank = heart.image3;
+        Entity crystal = new OBJECT_ManaCrystal(gamePanel);
+        crystal_full = crystal.image;
+        crystal_blank = crystal.image2;
     }
 
     public void addMessage(String text) {
@@ -76,26 +80,42 @@ public class UI {
 
         // Draw blank life
         while (i < gamePanel.player.maxLife/2) {
-
             graphics2D.drawImage(heart_blank, x, y, null);
             i++;
             x += gamePanel.tileSize;
         }
 
-        // Reset
+        // Draw current life
         x = gamePanel.tileSize / 2;
         y = gamePanel.tileSize / 2;
         i = 0;
-
-        // Draw current life
         while (i < gamePanel.player.life) {
-
             graphics2D.drawImage(heart_half, x, y, null);
             i++;
             if (i < gamePanel.player.life)
                 graphics2D.drawImage(heart_full, x, y, null);
             i++;
             x += gamePanel.tileSize;
+        }
+
+        // Draw blank mana
+        x = (gamePanel.tileSize / 2) - 5;
+        y = (int) (gamePanel.tileSize * 1.5);
+        i = 0;
+        while (i < gamePanel.player.maxMana) {
+            graphics2D.drawImage(crystal_blank, x, y, null);
+            i++;
+            x += 35;
+        }
+
+        // Draw mana
+        x = (gamePanel.tileSize / 2) - 5;
+        y = (int) (gamePanel.tileSize * 1.5);
+        i = 0;
+        while (i < gamePanel.player.mana) {
+            graphics2D.drawImage(crystal_full, x, y, null);
+            i++;
+            x += 35;
         }
     }
 
@@ -275,6 +295,8 @@ public class UI {
         textY += lineHeight;
         graphics2D.drawString("Life", textX, textY);
         textY += lineHeight;
+        graphics2D.drawString("Mana", textX, textY);
+        textY += lineHeight;
         graphics2D.drawString("Strength", textX, textY);
         textY += lineHeight;
         graphics2D.drawString("Dexterity", textX, textY);
@@ -288,7 +310,7 @@ public class UI {
         graphics2D.drawString("Next Level", textX, textY);
         textY += lineHeight;
         graphics2D.drawString("Coin", textX, textY);
-        textY += lineHeight + 20;
+        textY += lineHeight + 10;
         graphics2D.drawString("Weapon", textX, textY);
         textY += lineHeight + 15;
         graphics2D.drawString("Shield", textX, textY);
@@ -304,6 +326,11 @@ public class UI {
         textY += lineHeight;
 
         value = String.valueOf(gamePanel.player.life + "/" + gamePanel.player.maxLife);
+        textX = getXforAlignToRightText(value, tailX);
+        graphics2D.drawString(value, textX, textY);
+        textY += lineHeight;
+
+        value = String.valueOf(gamePanel.player.mana + "/" + gamePanel.player.maxMana);
         textX = getXforAlignToRightText(value, tailX);
         graphics2D.drawString(value, textX, textY);
         textY += lineHeight;
@@ -343,10 +370,10 @@ public class UI {
         graphics2D.drawString(value, textX, textY);
         textY += lineHeight;
 
-        graphics2D.drawImage(gamePanel.player.currentWeapon.down1, tailX-gamePanel.tileSize, textY-15, null);
+        graphics2D.drawImage(gamePanel.player.currentWeapon.down1, tailX-gamePanel.tileSize, textY-24, null);
         textY += gamePanel.tileSize;
 
-        graphics2D.drawImage(gamePanel.player.currentShield.down1, tailX-gamePanel.tileSize, textY-15, null);
+        graphics2D.drawImage(gamePanel.player.currentShield.down1, tailX-gamePanel.tileSize, textY-24, null);
     }
 
     private void drawInventory() {
