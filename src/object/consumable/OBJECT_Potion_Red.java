@@ -6,7 +6,6 @@ import main.GamePanel;
 public class OBJECT_Potion_Red extends Entity {
 
     GamePanel gamePanel;
-    int value = 5;
 
     public OBJECT_Potion_Red(GamePanel gamePanel) {
 
@@ -16,6 +15,7 @@ public class OBJECT_Potion_Red extends Entity {
 
         type = Type.consumable;
         name = "Red Potion";
+        value = 5;
         down1 = setup("/objects/potion_red", gamePanel.tileSize, gamePanel.tileSize);
         description = "[" + name + "]\nHeals your life by " + value + ".";
     }
@@ -26,9 +26,6 @@ public class OBJECT_Potion_Red extends Entity {
         gamePanel.ui.currentDialogue = "You drink the " + name + "!\nYour life has been recovered by " + value + ".";
 
         entity.life += value;
-
-        if (entity.life > entity.maxLife)
-            entity.life = entity.maxLife;
 
         gamePanel.playSoundEffect(2);
     }

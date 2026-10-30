@@ -2,6 +2,9 @@ package monster;
 
 import entity.Entity;
 import main.GamePanel;
+import object.OBJECT_Coin_Bronze;
+import object.OBJECT_Heart;
+import object.OBJECT_ManaCrystal;
 import object.projectiles.OBJECT_Rock;
 
 import java.util.Random;
@@ -78,5 +81,18 @@ public class MONSTER_GreenSlime extends Entity {
 
         actionLockCounter = 0;
         direction = gamePanel.player.direction;
+    }
+
+    public void checkDrop() {
+
+        // Cast a die
+        int i = new Random().nextInt(4);
+
+        // Set the monster drop
+        switch (i) {
+            case 0, 1 -> dropItem(new OBJECT_Coin_Bronze(gamePanel));
+            case 2    -> dropItem(new OBJECT_Heart(gamePanel));
+            case 3    -> dropItem(new OBJECT_ManaCrystal(gamePanel));
+        }
     }
 }

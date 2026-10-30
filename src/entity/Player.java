@@ -83,10 +83,7 @@ public class Player extends Entity {
         return attack = strength * currentWeapon.attackValue;
     }
 
-    public int getDefense() {
-
-        return defense = dexterity * currentShield.defenseValue;
-    }
+    public int getDefense() { return defense = dexterity * currentShield.defenseValue; }
 
     public void getPlayerImage() {
 
@@ -221,9 +218,14 @@ public class Player extends Entity {
             invincibleCounter = 0;
         }
 
-        if (shotAvailableCounter < 30) {
+        if (shotAvailableCounter < 30)
             shotAvailableCounter++;
-        }
+
+        if (life > maxLife)
+            life = maxLife;
+
+        if (mana > maxMana)
+            mana = maxMana;
     }
 
     public void attacking() {
@@ -287,19 +289,29 @@ public class Player extends Entity {
 
         if (index != 999) {
 
-            String text;
+            // Pickup only items
+            if (gamePanel.object[index].type == Type.pickupOnly) {
 
-            if (inventory.size() != maxInventorySize) {
-                inventory.add(gamePanel.object[index]);
-                gamePanel.playSoundEffect(1);
-                text = "Got a " + gamePanel.object[index].name;
+                gamePanel.object[index].use(this);
+                gamePanel.object[index] = null;
             }
+
+            // Inventory items
             else {
-                text = "You cannot carry anymore!";
-            }
 
-            gamePanel.ui.addMessage(text);
-            gamePanel.object[index] = null;
+                String text;
+
+                if (inventory.size() != maxInventorySize) {
+                    inventory.add(gamePanel.object[index]);
+                    gamePanel.playSoundEffect(1);
+                    text = "Got a " + gamePanel.object[index].name;
+                } else {
+                    text = "You cannot carry anymore!";
+                }
+
+                gamePanel.ui.addMessage(text);
+                gamePanel.object[index] = null;
+            }
         }
     }
 

@@ -12,8 +12,18 @@ public class OBJECT_ManaCrystal extends Entity {
         super(gamePanel);
         this.gamePanel = gamePanel;
 
+        type = Type.pickupOnly;
         name = "Mana Crystal";
+        value = 1;
+        down1 = setup("/objects/manacrystal_full", gamePanel.tileSize, gamePanel.tileSize);
         image = setup("/objects/manacrystal_full", gamePanel.tileSize, gamePanel.tileSize);
         image2 = setup("/objects/manacrystal_blank", gamePanel.tileSize, gamePanel.tileSize);
+    }
+
+    public void use(Entity entity) {
+
+        gamePanel.playSoundEffect(2);
+        gamePanel.ui.addMessage("Mana +" + value);
+        entity.mana += value;
     }
 }

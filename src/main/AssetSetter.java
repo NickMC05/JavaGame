@@ -20,17 +20,17 @@ public class AssetSetter {
 
         int index = 0;
 
-        gamePanel.object[index] = new OBJECT_Key(gamePanel);
+        gamePanel.object[index] = new OBJECT_Coin_Bronze(gamePanel);
         gamePanel.object[index].worldX = gamePanel.tileSize * 25;
         gamePanel.object[index].worldY = gamePanel.tileSize * 23;
         index++;
 
-        gamePanel.object[index] = new OBJECT_Key(gamePanel);
+        gamePanel.object[index] = new OBJECT_Coin_Bronze(gamePanel);
         gamePanel.object[index].worldX = gamePanel.tileSize * 21;
         gamePanel.object[index].worldY = gamePanel.tileSize * 19;
         index++;
 
-        gamePanel.object[index] = new OBJECT_Key(gamePanel);
+        gamePanel.object[index] = new OBJECT_Coin_Bronze(gamePanel);
         gamePanel.object[index].worldX = gamePanel.tileSize * 26;
         gamePanel.object[index].worldY = gamePanel.tileSize * 21;
         index++;
@@ -48,6 +48,16 @@ public class AssetSetter {
         gamePanel.object[index] = new OBJECT_Potion_Red(gamePanel);
         gamePanel.object[index].worldX = gamePanel.tileSize * 22;
         gamePanel.object[index].worldY = gamePanel.tileSize * 27;
+        index++;
+
+        gamePanel.object[index] = new OBJECT_Heart(gamePanel);
+        gamePanel.object[index].worldX = gamePanel.tileSize * 22;
+        gamePanel.object[index].worldY = gamePanel.tileSize * 29;
+        index++;
+
+        gamePanel.object[index] = new OBJECT_ManaCrystal(gamePanel);
+        gamePanel.object[index].worldX = gamePanel.tileSize * 22;
+        gamePanel.object[index].worldY = gamePanel.tileSize * 31;
     }
 
     public void setNPC() {

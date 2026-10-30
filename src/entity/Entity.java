@@ -66,6 +66,7 @@ public class Entity {
     public Projectile projectile;
 
     // Item attributes
+    public int value;
     public int attackValue;
     public int defenseValue;
     public String description = "";
@@ -79,7 +80,8 @@ public class Entity {
         sword,
         axe,
         shield,
-        consumable
+        consumable,
+        pickupOnly
     }
     public Type type;
 
@@ -112,6 +114,19 @@ public class Entity {
 
     public void use(Entity entity) {}
 
+    public void checkDrop() {}
+
+    public void dropItem(Entity droppedItem) {
+
+        for (int i = 0; i < gamePanel.object.length; i++) {
+            if (gamePanel.object[i] == null) {
+                gamePanel.object[i] = droppedItem;
+                gamePanel.object[i].worldX = worldX;
+                gamePanel.object[i].worldY = worldY;
+                break;
+            }
+        }
+    }
     public void update() {
 
         setAction();
@@ -223,7 +238,7 @@ public class Entity {
             if (dying)
                 dyingAnimation(graphics2D);
 
-            graphics2D.drawImage(image, screenX, screenY, gamePanel.tileSize, gamePanel.tileSize, null);
+            graphics2D.drawImage(image, screenX, screenY, null);
 
             // Reset alpha
             changeAlpha(graphics2D, 1f);
