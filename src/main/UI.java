@@ -507,6 +507,8 @@ public class UI {
         graphics2D.drawRect(textX, textY, 120, 24);
         volumeWidth = 24 * gamePanel.soundEffect.volumeScale;
         graphics2D.fillRect(textX, textY, volumeWidth, 24);
+
+        gamePanel.config.saveConfig();
     }
 
     public void options_fullScreenNotification(int frameX, int frameY) {
