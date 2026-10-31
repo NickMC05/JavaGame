@@ -65,6 +65,7 @@ public class UI {
                 drawInventory();
             }
             case options -> drawOptionsScreen();
+            case gameOver -> drawGameOverScreen();
         }
     }
 
@@ -421,7 +422,45 @@ public class UI {
         gamePanel.keyHandler.enterPressed = false;
     }
 
-    public void options_top(int frameX, int frameY) {
+    private void drawGameOverScreen() {
+
+        graphics2D.setColor(new Color(0, 0, 0, 150));
+        graphics2D.fillRect(0, 0, gamePanel.screenWidth, gamePanel.screenHeight);
+
+        int x;
+        int y;
+        String text;
+        graphics2D.setFont(graphics2D.getFont().deriveFont(Font.BOLD, 110F));
+
+        text = "GAME OVER";
+        // Shadow
+        graphics2D.setColor(Color.black);
+        x = getXforCenteredText(text);
+        y = gamePanel.tileSize * 4;
+        graphics2D.drawString(text, x, y);
+        // Main
+        graphics2D.setColor(Color.white);
+        graphics2D.drawString(text, x-4, y-4);
+
+        // Retry
+        graphics2D.setFont(graphics2D.getFont().deriveFont(50F));
+        text = "Retry";
+        x = getXforCenteredText(text);
+        y += gamePanel.tileSize * 4;
+        graphics2D.drawString(text, x, y);
+        if (commandNumber == 0)
+            graphics2D.drawString(">", x-40, y);
+
+        // Back to the title screen
+        text = "Quit";
+        x = getXforCenteredText(text);
+        y += 55;
+        graphics2D.drawString(text, x, y);
+        if (commandNumber == 1)
+            graphics2D.drawString(">", x-40, y);
+    }
+
+    private void options_top(int frameX, int frameY) {
 
         int textX;
         int textY;
@@ -511,7 +550,7 @@ public class UI {
         gamePanel.config.saveConfig();
     }
 
-    public void options_fullScreenNotification(int frameX, int frameY) {
+    private void options_fullScreenNotification(int frameX, int frameY) {
 
         int textX = frameX + gamePanel.tileSize;
         int textY = frameY + gamePanel.tileSize * 3;
@@ -533,7 +572,7 @@ public class UI {
         }
     }
 
-    public void options_control(int frameX, int frameY) {
+    private void options_control(int frameX, int frameY) {
 
         int textX;
         int textY;
@@ -585,7 +624,7 @@ public class UI {
         }
     }
 
-    public void options_endGameConfirmation(int frameX, int frameY) {
+    private void options_endGameConfirmation(int frameX, int frameY) {
 
         int textX = frameX + gamePanel.tileSize;
         int textY = frameY + gamePanel.tileSize * 3;

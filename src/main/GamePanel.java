@@ -67,7 +67,8 @@ public class GamePanel extends JPanel implements Runnable {
         pause,
         dialogue,
         character,
-        options
+        options,
+        gameOver
     }
     public GameState gameState = GameState.title;
 
@@ -100,6 +101,24 @@ public class GamePanel extends JPanel implements Runnable {
         // Run game thread
         gameThread = new Thread(this);
         gameThread.start();
+    }
+
+    public void retry() {
+
+        player.setDefaultPositions();
+        player.restoreLifeAndMan();
+        assetSetter.setNPC();
+        assetSetter.setMonster();
+    }
+
+    public void restart() {
+
+        player.setDefaultValues();
+        player.setItems();
+        assetSetter.setObject();
+        assetSetter.setNPC();
+        assetSetter.setMonster();
+        assetSetter.setInteractiveTile();
     }
 
     public void setFullScreen() {

@@ -72,8 +72,23 @@ public class Player extends Entity {
         defense = getDefense();
     }
 
+    public void setDefaultPositions() {
+
+        worldX = gamePanel.tileSize * 23;
+        worldY = gamePanel.tileSize * 21;
+        direction = "down";
+    }
+
+    public void restoreLifeAndMan() {
+
+        life = maxLife;
+        mana = maxMana;
+        invincible = false;
+    }
+
     public void setItems() {
 
+        inventory.clear();
         inventory.add(currentWeapon);
         inventory.add(currentShield);
         inventory.add(new OBJECT_Key(gamePanel));
@@ -230,6 +245,11 @@ public class Player extends Entity {
 
         if (mana > maxMana)
             mana = maxMana;
+
+        if (life <= 0) {
+            gamePanel.gameState = GamePanel.GameState.gameOver;
+            gamePanel.playSoundEffect(12);
+        }
     }
 
     public void attacking() {
