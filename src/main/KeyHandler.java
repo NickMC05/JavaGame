@@ -28,6 +28,7 @@ public class KeyHandler implements KeyListener {
             case pause -> pauseState(e);
             case dialogue -> dialogueState(e);
             case character -> characterState(e);
+            case options -> optionsState(e);
         }
     }
 
@@ -48,8 +49,10 @@ public class KeyHandler implements KeyListener {
             }
 
             case KeyEvent.VK_ENTER -> {
-                if (gamePanel.ui.commandNumber == 0)
+                if (gamePanel.ui.commandNumber == 0) {
                     gamePanel.gameState = GamePanel.GameState.play;
+                    gamePanel.playMusic(0);
+                }
                 else if (gamePanel.ui.commandNumber == 2)
                     System.exit(0);
             }
@@ -67,7 +70,7 @@ public class KeyHandler implements KeyListener {
             case KeyEvent.VK_D -> rightPressed = true;
 
             // Pause
-            case KeyEvent.VK_ESCAPE -> gamePanel.gameState = GamePanel.GameState.pause;
+            case KeyEvent.VK_P -> gamePanel.gameState = GamePanel.GameState.pause;
 
             // Dialogue / attack
             case KeyEvent.VK_ENTER -> enterPressed = true;
@@ -78,6 +81,9 @@ public class KeyHandler implements KeyListener {
             // Character
             case KeyEvent.VK_C -> gamePanel.gameState = GamePanel.GameState.character;
 
+            // Options
+            case KeyEvent.VK_ESCAPE -> gamePanel.gameState = GamePanel.GameState.options;
+
             // [DEBUG]
             case KeyEvent.VK_T -> showDebugText = !showDebugText;
             case KeyEvent.VK_R -> gamePanel.tileManager.loadMap("/maps/worldV2.txt");
@@ -86,7 +92,7 @@ public class KeyHandler implements KeyListener {
 
     public void pauseState(KeyEvent e) {
 
-        if (e.getKeyCode() == KeyEvent.VK_ESCAPE)
+        if (e.getKeyCode() == KeyEvent.VK_P)
             gamePanel.gameState = GamePanel.GameState.play;
     }
 
@@ -128,6 +134,63 @@ public class KeyHandler implements KeyListener {
         }
         if (e.getKeyCode() == KeyEvent.VK_ENTER) {
             gamePanel.player.selectItem();
+        }
+    }
+
+    public void optionsState(KeyEvent e) {
+
+        int maxCommandNumber = switch (gamePanel.ui.subState) {
+            case 0  -> 5;
+            case 3  -> 1;
+            default -> 0;
+        };
+
+        switch (e.getKeyCode()) {
+
+            case KeyEvent.VK_ESCAPE -> gamePanel.gameState = GamePanel.GameState.play;
+            case KeyEvent.VK_ENTER -> enterPressed = true;
+
+            case KeyEvent.VK_W -> {
+                gamePanel.ui.commandNumber--;
+                gamePanel.playSoundEffect(9);
+                if (gamePanel.ui.commandNumber < 0)
+                    gamePanel.ui.commandNumber = maxCommandNumber;
+            }
+
+            case KeyEvent.VK_S -> {
+                gamePanel.ui.commandNumber++;
+                gamePanel.playSoundEffect(9);
+                if (gamePanel.ui.commandNumber > maxCommandNumber)
+                    gamePanel.ui.commandNumber = 0;
+            }
+
+            case KeyEvent.VK_A -> {
+                if (gamePanel.ui.subState == 0) {
+                    if (gamePanel.ui.commandNumber == 1 && gamePanel.music.volumeScale > 0) {
+                        gamePanel.music.volumeScale--;
+                        gamePanel.music.checkVolume();
+                        gamePanel.playSoundEffect(9);
+                    }
+                    else if (gamePanel.ui.commandNumber == 2 && gamePanel.soundEffect.volumeScale > 0) {
+                        gamePanel.soundEffect.volumeScale--;
+                        gamePanel.playSoundEffect(9);
+                    }
+                }
+            }
+
+            case KeyEvent.VK_D -> {
+                if (gamePanel.ui.subState == 0) {
+                    if (gamePanel.ui.commandNumber == 1 && gamePanel.music.volumeScale < 5) {
+                        gamePanel.music.volumeScale++;
+                        gamePanel.music.checkVolume();
+                        gamePanel.playSoundEffect(9);
+                    }
+                    else if (gamePanel.ui.commandNumber == 2 && gamePanel.soundEffect.volumeScale < 5) {
+                        gamePanel.soundEffect.volumeScale++;
+                        gamePanel.playSoundEffect(9);
+                    }
+                }
+            }
         }
     }
 

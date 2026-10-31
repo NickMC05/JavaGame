@@ -33,6 +33,7 @@ public class GamePanel extends JPanel implements Runnable {
     int screenHeight2 = screenHeight;
     BufferedImage temporaryScreen;
     Graphics2D graphics2D;
+    public boolean fullScreenOn = false;
 
     // FPS
     int FPS = 60;
@@ -64,7 +65,8 @@ public class GamePanel extends JPanel implements Runnable {
         play,
         pause,
         dialogue,
-        character
+        character,
+        options
     }
     public GameState gameState = GameState.title;
 

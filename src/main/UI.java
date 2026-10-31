@@ -20,6 +20,7 @@ public class UI {
     public int commandNumber = 0;
     public int slotColumn = 0;
     public int slotRow = 0;
+    int subState = 0;
 
     public UI(GamePanel gamePanel) {
 
@@ -63,6 +64,7 @@ public class UI {
                 drawCharacterScreen();
                 drawInventory();
             }
+            case options -> drawOptionsScreen();
         }
     }
 
@@ -393,6 +395,229 @@ public class UI {
             for (String line: gamePanel.player.inventory.get(itemIndex).description.split("\n")) {
                 graphics2D.drawString(line, textX, textY);
                 textY += 32;
+            }
+        }
+    }
+
+    private void drawOptionsScreen() {
+
+        graphics2D.setColor(Color.white);
+        graphics2D.setFont(graphics2D.getFont().deriveFont(32F));
+
+        // Sub window
+        int frameX = gamePanel.tileSize * 6;
+        int frameY =  gamePanel.tileSize;
+        int frameWidth = gamePanel.tileSize * 8;
+        int frameHeight = gamePanel.tileSize * 10;
+        drawSubWindow(frameX, frameY, frameWidth, frameHeight);
+
+        switch (subState) {
+            case 0 -> options_top(frameX, frameY);
+            case 1 -> options_fullScreenNotification(frameX, frameY);
+            case 2 -> options_control(frameX, frameY);
+            case 3 -> options_endGameConfirmation(frameX, frameY);
+        }
+
+        gamePanel.keyHandler.enterPressed = false;
+    }
+
+    public void options_top(int frameX, int frameY) {
+
+        int textX;
+        int textY;
+
+        // Title
+        String text = "Options";
+        textX = getXforCenteredText(text);
+        textY = frameY + gamePanel.tileSize;
+        graphics2D.drawString(text, textX, textY);
+
+        // Full screen on/off
+        textX = frameX + gamePanel.tileSize;
+        textY += gamePanel.tileSize * 2;
+        graphics2D.drawString("Full Screen", textX, textY);
+        if (commandNumber == 0) {
+            graphics2D.drawString(">", textX - 25, textY);
+            if (gamePanel.keyHandler.enterPressed) {
+                gamePanel.fullScreenOn = !gamePanel.fullScreenOn;
+                subState = 1;
+            }
+        }
+
+        // Music
+        textY += gamePanel.tileSize;
+        graphics2D.drawString("Music", textX, textY);
+        if (commandNumber == 1)
+            graphics2D.drawString(">", textX-25, textY);
+
+        // Sound Effect
+        textY += gamePanel.tileSize;
+        graphics2D.drawString("SFX", textX, textY);
+        if (commandNumber == 2)
+            graphics2D.drawString(">", textX-25, textY);
+
+        // Control
+        textY += gamePanel.tileSize;
+        graphics2D.drawString("Control", textX, textY);
+        if (commandNumber == 3) {
+            graphics2D.drawString(">", textX - 25, textY);
+            if (gamePanel.keyHandler.enterPressed) {
+                subState = 2;
+            }
+        }
+
+        // End Game
+        textY += gamePanel.tileSize;
+        graphics2D.drawString("End Game", textX, textY);
+        if (commandNumber == 4) {
+            graphics2D.drawString(">", textX - 25, textY);
+            if (gamePanel.keyHandler.enterPressed) {
+                subState = 3;
+                commandNumber = 0;
+            }
+        }
+
+        // Back
+        textY += gamePanel.tileSize * 2;
+        graphics2D.drawString("Back", textX, textY);
+        if (commandNumber == 5) {
+            graphics2D.drawString(">", textX - 25, textY);
+            if (gamePanel.keyHandler.enterPressed) {
+                gamePanel.gameState = GamePanel.GameState.play;
+                commandNumber = 0;
+            }
+        }
+
+        // Full screen check box
+        textX = frameX + (int) (gamePanel.tileSize * 4.5);
+        textY = frameY + gamePanel.tileSize * 2 + 24;
+        graphics2D.setStroke(new BasicStroke(3));
+        graphics2D.drawRect(textX, textY, 24, 24);
+        if (gamePanel.fullScreenOn)
+            graphics2D.fillRect(textX, textY, 24, 24);
+
+        // Music volume
+        textY += gamePanel.tileSize;
+        graphics2D.drawRect(textX, textY, 120, 24);
+        int volumeWidth = 24 * gamePanel.music.volumeScale;
+        graphics2D.fillRect(textX, textY, volumeWidth, 24);
+
+        // Sound effect volume
+        textY += gamePanel.tileSize;
+        graphics2D.drawRect(textX, textY, 120, 24);
+        volumeWidth = 24 * gamePanel.soundEffect.volumeScale;
+        graphics2D.fillRect(textX, textY, volumeWidth, 24);
+    }
+
+    public void options_fullScreenNotification(int frameX, int frameY) {
+
+        int textX = frameX + gamePanel.tileSize;
+        int textY = frameY + gamePanel.tileSize * 3;
+
+        currentDialogue = "The change will take\neffect after restarting\nthe game.";
+
+        for (String line: currentDialogue.split("\n")) {
+            graphics2D.drawString(line, textX, textY);
+            textY += 40;
+        }
+
+        // Back
+        textY = frameY + gamePanel.tileSize * 9;
+        graphics2D.drawString("Back", textX, textY);
+        if (commandNumber == 0) {
+            graphics2D.drawString(">", textX - 25, textY);
+            if (gamePanel.keyHandler.enterPressed)
+                subState = 0;
+        }
+    }
+
+    public void options_control(int frameX, int frameY) {
+
+        int textX;
+        int textY;
+
+        // Title
+        String text = "Control";
+        textX = getXforCenteredText(text);
+        textY = frameY + gamePanel.tileSize;
+        graphics2D.drawString(text, textX, textY);
+
+        textX = frameX + gamePanel.tileSize;
+        textY += gamePanel.tileSize;
+
+        graphics2D.drawString("Move", textX, textY);
+        textY += gamePanel.tileSize;
+        graphics2D.drawString("Confirm/Attack", textX, textY);
+        textY += gamePanel.tileSize;
+        graphics2D.drawString("Shoot/Cast", textX, textY);
+        textY += gamePanel.tileSize;
+        graphics2D.drawString("Character Screen", textX, textY);
+        textY += gamePanel.tileSize;
+        graphics2D.drawString("Pause", textX, textY);
+        textY += gamePanel.tileSize;
+        graphics2D.drawString("Options", textX, textY);
+
+        textX = frameX + gamePanel.tileSize * 6;
+        textY = frameY + gamePanel.tileSize * 2;
+        graphics2D.drawString("WASD", textX, textY);
+        textY += gamePanel.tileSize;
+        graphics2D.drawString("ENTER", textX, textY);
+        textY += gamePanel.tileSize;
+        graphics2D.drawString("F", textX, textY);
+        textY += gamePanel.tileSize;
+        graphics2D.drawString("C", textX, textY);
+        textY += gamePanel.tileSize;
+        graphics2D.drawString("P", textX, textY);
+        textY += gamePanel.tileSize;
+        graphics2D.drawString("ESC", textX, textY);
+
+        // Back
+        textX =  frameX + gamePanel.tileSize;
+        textY =  frameX + gamePanel.tileSize * 9;
+        if (commandNumber == 0) {
+            graphics2D.drawString(">", textX - 25, textY);
+            if (gamePanel.keyHandler.enterPressed) {
+                subState = 0;
+                commandNumber = 3;
+            }
+        }
+    }
+
+    public void options_endGameConfirmation(int frameX, int frameY) {
+
+        int textX = frameX + gamePanel.tileSize;
+        int textY = frameY + gamePanel.tileSize * 3;
+
+        currentDialogue = "Quit the game and\nreturn to the title screen?";
+
+        for (String line: currentDialogue.split("\n")) {
+            graphics2D.drawString(line, textX, textY);
+            textY += 40;
+        }
+
+        // Yes
+        String text = "Yes";
+        textX = getXforCenteredText(text);
+        textY += gamePanel.tileSize * 3;
+        graphics2D.drawString(text, textX, textY);
+        if (commandNumber == 0) {
+            graphics2D.drawString(">", textX - 25, textY);
+            if (gamePanel.keyHandler.enterPressed) {
+                subState = 0;
+                gamePanel.gameState = GamePanel.GameState.title;
+            }
+        }
+
+        // No
+        text = "No";
+        textX = getXforCenteredText(text);
+        textY += gamePanel.tileSize;
+        graphics2D.drawString(text, textX, textY);
+        if (commandNumber == 1) {
+            graphics2D.drawString(">", textX - 25, textY);
+            if (gamePanel.keyHandler.enterPressed) {
+                subState = 0;
+                commandNumber = 4;
             }
         }
     }
