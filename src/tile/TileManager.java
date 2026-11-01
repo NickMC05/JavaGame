@@ -136,5 +136,16 @@ public class TileManager {
 
                     graphics2D.drawImage(tile[tileNumber].image, screenX, screenY, gamePanel.tileSize, gamePanel.tileSize, null);
             }
-        }}
+        }
+
+        // [DEBUG] Draw pathfinding path
+        graphics2D.setColor(new Color(255, 0, 0, 70));
+        for (int i = 0; i < gamePanel.pathFinder.pathList.size(); i++) {
+            int worldX = gamePanel.pathFinder.pathList.get(i).column * gamePanel.tileSize;
+            int worldY = gamePanel.pathFinder.pathList.get(i).row * gamePanel.tileSize;
+            int screenX = worldX - gamePanel.player.worldX + gamePanel.player.screenX;
+            int screenY = worldY - gamePanel.player.worldY + gamePanel.player.screenY;
+            graphics2D.fillRect(screenX, screenY, gamePanel.tileSize, gamePanel.tileSize);
+        }
+    }
 }

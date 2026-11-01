@@ -45,22 +45,37 @@ public class NPC_OldMan extends Entity {
 
     public void setAction() {
 
-        // Random move
-        actionLockCounter++;
-        if (actionLockCounter == 120) {
+        if (onPath) {
 
-            Random random = new Random();
-            int number = random.nextInt(4);
+            int goalColumn = (gamePanel.player.worldX + gamePanel.player.solidArea.x) / gamePanel.tileSize;
+            int goalRow = (gamePanel.player.worldY + gamePanel.player.solidArea.y) / gamePanel.tileSize;
 
-            switch (number) {
-                case 0 -> direction = "up";
-                case 1 -> direction = "down";
-                case 2 -> direction = "left";
-                case 3 -> direction = "right";
+            searchPath(goalColumn, goalRow);
+        }
+        else {
+
+            // Random move
+            actionLockCounter++;
+            if (actionLockCounter == 120) {
+
+                Random random = new Random();
+                int number = random.nextInt(4);
+
+                switch (number) {
+                    case 0 -> direction = "up";
+                    case 1 -> direction = "down";
+                    case 2 -> direction = "left";
+                    case 3 -> direction = "right";
+                }
+                actionLockCounter = 0;
             }
-            actionLockCounter = 0;
         }
     }
 
-    public void speak() { super.speak(); }
+    public void speak() {
+
+        super.speak();
+
+        onPath = true;
+    }
 }

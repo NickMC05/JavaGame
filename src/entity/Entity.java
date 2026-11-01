@@ -38,6 +38,7 @@ public class Entity {
     public boolean alive = true;
     public boolean dying = false;
     boolean hpBarOn = false;
+    public boolean onPath = false;
 
     // Counter
     public int spriteCounter = 0;
@@ -157,11 +158,8 @@ public class Entity {
         gamePanel.particleList.add(particle4);
     }
 
-    public void update() {
+    public void checkCollision() {
 
-        setAction();
-
-        // Collision check
         collisionOn = false;
         gamePanel.collisionChecker.checkTile(this);
         gamePanel.collisionChecker.checkObject(this, false);
@@ -173,6 +171,12 @@ public class Entity {
         // Give damage to player if applicable
         if (this.type == Type.monster && contactPlayer && !gamePanel.player.invincible)
             damagePlayer(attack);
+    }
+
+    public void update() {
+
+        setAction();
+        checkCollision();
 
         // If no collision, player can move
         if (!collisionOn) {
@@ -313,5 +317,78 @@ public class Entity {
         }
 
         return image;
+    }
+
+    public void searchPath(int goalCol, int goalRow) {
+
+        int startCol = (worldX + solidArea.x) / gamePanel.tileSize;
+        int startRow = (worldY + solidArea.y) / gamePanel.tileSize;
+
+        gamePanel.pathFinder.setNodes(startCol, startRow, goalCol, goalRow);
+
+        if (gamePanel.pathFinder.search()) {
+
+            // Next worldX and worldY
+            int nextX = gamePanel.pathFinder.pathList.get(0).column * gamePanel.tileSize;
+            int nextY = gamePanel.pathFinder.pathList.get(0).row * gamePanel.tileSize;
+
+            // Entity solid area position
+            int entityLeftX = worldX + solidArea.x;
+            int entityRightX = worldX + solidArea.x + solidArea.width;
+            int entityTopY = worldY + solidArea.y;
+            int entityBottomY = worldY + solidArea.y + solidArea.height;
+
+            if (entityTopY > nextY && entityLeftX >= nextX && entityRightX < nextX + gamePanel.tileSize) {
+                direction = "up";
+            }
+            else if (entityTopY < nextY && entityLeftX >= nextX && entityRightX < nextX + gamePanel.tileSize) {
+                direction = "down";
+            }
+            else if (entityTopY >= nextY && entityBottomY < nextY + gamePanel.tileSize) {
+                // Left or right
+                if (entityLeftX > nextX)
+                    direction = "left";
+                else if (entityLeftX < nextX)
+                    direction = "right";
+            }
+            else if (entityTopY > nextY && entityLeftX > nextX) {
+                // Up or left
+                direction = "up";
+                checkCollision();
+
+                if (collisionOn)
+                    direction = "left";
+            }
+            else if (entityTopY > nextY && entityLeftX < nextX) {
+                // Up or right
+                direction = "up";
+                checkCollision();
+
+                if (collisionOn)
+                    direction = "right";
+            }
+            else if (entityTopY < nextY && entityLeftX > nextX) {
+                // Down or left
+                direction = "down";
+                checkCollision();
+
+                if (collisionOn)
+                    direction = "left";
+            }
+            else if (entityTopY < nextY && entityLeftX < nextX) {
+                // Down or right
+                direction = "down";
+                checkCollision();
+
+                if (collisionOn)
+                    direction = "right";
+            }
+
+            // If reach the goal, stop the reach
+                // int nextColumn = gamePanel.pathFinder.pathList.get(0).column;
+                // int nextRow = gamePanel.pathFinder.pathList.get(0).row;
+                // if (nextColumn == goalCol && nextRow == goalRow)
+                //     onPath = false;
+        }
     }
 }

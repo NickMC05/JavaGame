@@ -47,11 +47,9 @@ public class Player extends Entity {
     public void setDefaultValues() {
 
         // Player's starting position and states
-        // worldX = gamePanel.tileSize * 23;
-        // worldY = gamePanel.tileSize * 21;
-        worldX = gamePanel.tileSize * 12;
-        worldY = gamePanel.tileSize * 12;
-        gamePanel.currentMap = 1;
+        worldX = gamePanel.tileSize * 23;
+        worldY = gamePanel.tileSize * 21;
+        gamePanel.currentMap = 0;
         speed = 4;
         direction = "down";
 

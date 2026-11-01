@@ -51,36 +51,69 @@ public class MONSTER_GreenSlime extends Entity {
         right2 = setup("/monster/greenslime_down_2", gamePanel.tileSize, gamePanel.tileSize);
     }
 
-    public void setAction() {
+    public void update() {
 
-        // Random move
-        actionLockCounter++;
-        if (actionLockCounter == 120) {
+        super.update();
 
-            Random random = new Random();
-            int number = random.nextInt(4);
+        int xDistance = Math.abs(worldX - gamePanel.player.worldX);
+        int yDistance = Math.abs(worldY - gamePanel.player.worldY);
+        int tileDistance = (xDistance + yDistance) / gamePanel.tileSize;
 
-            switch (number) {
-                case 0 -> direction = "up";
-                case 1 -> direction = "down";
-                case 2 -> direction = "left";
-                case 3 -> direction = "right";
+        // Decide whether to chase player or not
+        if (!onPath && tileDistance < 5) {
+            int i = new Random().nextInt(2);
+            switch (i) {
+                case 0 -> onPath = false;
+                case 1 -> onPath = true;
             }
-            actionLockCounter = 0;
         }
 
-        int i = new Random().nextInt(100) + 1;
-        if (i > 99 && !projectile.alive && shotAvailableCounter == 30) {
-            projectile.set(worldX, worldY, direction, true, this);
-            gamePanel.projectileList.add(projectile);
-            shotAvailableCounter = 0;
+        // Stop chasing if player is too far
+        if (onPath && tileDistance > 20)
+            onPath = false;
+    }
+
+    public void setAction() {
+
+        if (onPath) {
+
+            int goalColumn = (gamePanel.player.worldX + gamePanel.player.solidArea.x) / gamePanel.tileSize;
+            int goalRow = (gamePanel.player.worldY + gamePanel.player.solidArea.y) / gamePanel.tileSize;
+
+            searchPath(goalColumn, goalRow);
+
+            // Shoot projectile
+            int i = new Random().nextInt(100) + 1;
+            if (i > 98 && !projectile.alive && shotAvailableCounter == 30) {
+                projectile.set(worldX, worldY, direction, true, this);
+                gamePanel.projectileList.add(projectile);
+                shotAvailableCounter = 0;
+            }
+        }
+        else {
+
+            // Random move
+            actionLockCounter++;
+            if (actionLockCounter == 120) {
+
+                Random random = new Random();
+                int number = random.nextInt(4);
+
+                switch (number) {
+                    case 0 -> direction = "up";
+                    case 1 -> direction = "down";
+                    case 2 -> direction = "left";
+                    case 3 -> direction = "right";
+                }
+                actionLockCounter = 0;
+            }
         }
     }
 
     public void damageReaction() {
 
         actionLockCounter = 0;
-        direction = gamePanel.player.direction;
+        onPath = true;
     }
 
     public void checkDrop() {
