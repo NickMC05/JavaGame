@@ -21,6 +21,7 @@ public class UI {
     public int slotColumn = 0;
     public int slotRow = 0;
     int subState = 0;
+    int counter = 0;
 
     public UI(GamePanel gamePanel) {
 
@@ -66,6 +67,7 @@ public class UI {
             }
             case options -> drawOptionsScreen();
             case gameOver -> drawGameOverScreen();
+            case transition -> drawTransition();
         }
     }
 
@@ -458,6 +460,23 @@ public class UI {
         graphics2D.drawString(text, x, y);
         if (commandNumber == 1)
             graphics2D.drawString(">", x-40, y);
+    }
+
+    private void drawTransition() {
+
+        counter++;
+        graphics2D.setColor(new Color(0, 0, 0, counter * 5));
+        graphics2D.fillRect(0, 0, gamePanel.screenWidth, gamePanel.screenHeight);
+
+        if (counter == 50) {
+            counter = 0;
+            gamePanel.gameState = GamePanel.GameState.play;
+            gamePanel.currentMap = gamePanel.eventHandler.temporaryMap;
+            gamePanel.player.worldX = gamePanel.tileSize * gamePanel.eventHandler.temporaryColumn;
+            gamePanel.player.worldY = gamePanel.tileSize * gamePanel.eventHandler.temporaryRow;
+            gamePanel.eventHandler.previousEventX = gamePanel.player.worldX;
+            gamePanel.eventHandler.previousEventY = gamePanel.player.worldY;
+        }
     }
 
     private void options_top(int frameX, int frameY) {

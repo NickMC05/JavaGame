@@ -9,6 +9,7 @@ public class EventHandler {
 
     int previousEventX, previousEventY;
     boolean canTouchEvent = true;
+    int temporaryMap, temporaryColumn, temporaryRow;
 
     public EventHandler(GamePanel gamePanel) {
 
@@ -132,11 +133,10 @@ public class EventHandler {
 
     private void teleport(int map, int column, int row) {
 
-        gamePanel.currentMap = map;
-        gamePanel.player.worldX = gamePanel.tileSize * column;
-        gamePanel.player.worldY = gamePanel.tileSize * row;
-        previousEventX = gamePanel.player.worldX;
-        previousEventY = gamePanel.player.worldY;
+        gamePanel.gameState = GamePanel.GameState.transition;
+        temporaryMap = map;
+        temporaryColumn = column;
+        temporaryRow = row;
         canTouchEvent = false;
         gamePanel.playSoundEffect(13);
     }
