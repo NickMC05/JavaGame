@@ -21,7 +21,8 @@ public class MONSTER_GreenSlime extends Entity {
 
         type = Type.monster;
         name = "Green Slime";
-        speed = 1;
+        defaultSpeed = 1;
+        speed = defaultSpeed;
         maxLife = 4;
         life = maxLife;
         attack = 5;
@@ -86,7 +87,12 @@ public class MONSTER_GreenSlime extends Entity {
             int i = new Random().nextInt(100) + 1;
             if (i > 98 && !projectile.alive && shotAvailableCounter == 30) {
                 projectile.set(worldX, worldY, direction, true, this);
-                gamePanel.projectileList.add(projectile);
+                for (int ii = 0; ii < gamePanel.projectile[1].length; ii++) {
+                    if (gamePanel.projectile[gamePanel.currentMap][ii] == null) {
+                        gamePanel.projectile[gamePanel.currentMap][ii] = projectile;
+                        break;
+                    }
+                }
                 shotAvailableCounter = 0;
             }
         }

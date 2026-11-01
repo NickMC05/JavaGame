@@ -49,8 +49,8 @@ public class Player extends Entity {
         // Player's starting position and states
         worldX = gamePanel.tileSize * 23;
         worldY = gamePanel.tileSize * 21;
-        gamePanel.currentMap = 0;
-        speed = 4;
+        defaultSpeed = 4;
+        speed = defaultSpeed;
         direction = "down";
 
         // Player status
@@ -224,8 +224,13 @@ public class Player extends Entity {
             // Subtract the cost (Mana, etc.)
             projectile.subtractResource(this);
 
-            // Add to the list
-            gamePanel.projectileList.add(projectile);
+            // Check vacancy
+            for (int i = 0; i < gamePanel.projectile[1].length; i++) {
+                if (gamePanel.projectile[gamePanel.currentMap][i] == null) {
+                    gamePanel.projectile[gamePanel.currentMap][i] = projectile;
+                    break;
+                }
+            }
 
             shotAvailableCounter = 0;
             gamePanel.playSoundEffect(10);
@@ -296,10 +301,13 @@ public class Player extends Entity {
 
             // Check monster collision with the updated worldX, worldY, solidArea
             int monsterIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.monster);
-            damageMonster(monsterIndex, attack);
+            damageMonster(monsterIndex, attack, currentWeapon.knockBackPower);
 
             int interactiveTileIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.interactiveTile);
             damageInteractiveTile(interactiveTileIndex);
+
+            int projectileIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.projectile);
+            damageProjectile(projectileIndex);
 
             // After checking collision, restore the original data
             worldX = currentWorldX;
@@ -373,13 +381,16 @@ public class Player extends Entity {
         }
     }
 
-    public void damageMonster(int index, int attack) {
+    public void damageMonster(int index, int attack, int knockBackPower) {
 
         if (index != 999) {
 
             if (!gamePanel.monster[gamePanel.currentMap][index].invincible) {
 
                 gamePanel.playSoundEffect(5);
+
+                if (knockBackPower > 0)
+                    knockBack(gamePanel.monster[gamePanel.currentMap][index], knockBackPower);
 
                 int damage = Math.max(0, attack - gamePanel.monster[gamePanel.currentMap][index].defense);
                 gamePanel.monster[gamePanel.currentMap][index].life -= damage;
@@ -403,6 +414,13 @@ public class Player extends Entity {
         }
     }
 
+    public void knockBack(Entity entity, int knockBackPower) {
+
+        entity.direction = direction;
+        entity.speed += knockBackPower;
+        entity.knockBack = true;
+    }
+
     public void damageInteractiveTile(int index) {
 
         if (index != 999 && gamePanel.interactiveTile[gamePanel.currentMap][index].destructible
@@ -417,6 +435,16 @@ public class Player extends Entity {
 
             if (gamePanel.interactiveTile[gamePanel.currentMap][index].life <= 0)
                 gamePanel.interactiveTile[gamePanel.currentMap][index] = gamePanel.interactiveTile[gamePanel.currentMap][index].getDestroyedForm();
+        }
+    }
+
+    private void damageProjectile(int index) {
+
+        if (index != 999) {
+
+            Entity projectile = gamePanel.projectile[gamePanel.currentMap][index];
+            projectile.alive = false;
+            generateParticle(projectile, projectile);
         }
     }
 

@@ -60,7 +60,7 @@ public class GamePanel extends JPanel implements Runnable {
     public Entity npc[][] = new Entity[maxMap][10];
     public Entity monster[][] = new Entity[maxMap][20];
     public InteractiveTile interactiveTile[][] = new InteractiveTile[maxMap][50];
-    public ArrayList<Entity> projectileList = new ArrayList<>();
+    public Entity projectile[][] = new Entity[maxMap][20];
     public ArrayList<Entity> particleList = new ArrayList<>();
     ArrayList<Entity> entityList = new ArrayList<>();
 
@@ -196,12 +196,12 @@ public class GamePanel extends JPanel implements Runnable {
             }
 
             // Projectile
-            for (int i = 0; i < projectileList.size(); i++) {
-                if (projectileList.get(i) != null) {
-                    if (projectileList.get(i).alive)
-                        projectileList.get(i).update();
-                    else if (!projectileList.get(i).alive)
-                        projectileList.remove(i);
+            for (int i = 0; i < projectile[1].length; i++) {
+                if (projectile[currentMap][i] != null) {
+                    if (projectile[currentMap][i].alive)
+                        projectile[currentMap][i].update();
+                    else if (!projectile[currentMap][i].alive)
+                        projectile[currentMap][i] = null;
                 }
             }
 
@@ -262,9 +262,9 @@ public class GamePanel extends JPanel implements Runnable {
                 if (monster[currentMap][i] != null)
                     entityList.add(monster[currentMap][i]);
             }
-            for (int i = 0; i < projectileList.size(); i++) {
-                if (projectileList.get(i) != null)
-                    entityList.add(projectileList.get(i));
+            for (int i = 0; i < projectile[1].length; i++) {
+                if (projectile[currentMap][i] != null)
+                    entityList.add(projectile[currentMap][i]);
             }
             for (int i = 0; i < particleList.size(); i++) {
                 if (particleList.get(i) != null)

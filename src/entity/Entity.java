@@ -39,6 +39,7 @@ public class Entity {
     public boolean dying = false;
     boolean hpBarOn = false;
     public boolean onPath = false;
+    public boolean knockBack = false;
 
     // Counter
     public int spriteCounter = 0;
@@ -47,9 +48,11 @@ public class Entity {
     public int shotAvailableCounter = 0;
     int dyingCounter = 0;
     int hpBarCounter = 0;
+    int knockBackCounter = 0;
 
     // Character attributes
     public String name;
+    public int defaultSpeed;
     public int speed;
     public int maxLife;
     public int life;
@@ -76,6 +79,7 @@ public class Entity {
     public String description = "";
     public int useCost;
     public int price;
+    public int knockBackPower = 0;
 
     // Entity type
     public enum Type {
@@ -175,16 +179,49 @@ public class Entity {
 
     public void update() {
 
-        setAction();
-        checkCollision();
+        if (knockBack) {
 
-        // If no collision, player can move
-        if (!collisionOn) {
-            switch (direction) {
-                case "up"    -> worldY -= speed;
-                case "down"  -> worldY += speed;
-                case "left"  -> worldX -= speed;
-                case "right" -> worldX += speed;
+            checkCollision();
+
+            if (collisionOn) {
+
+                knockBackCounter = 0;
+                knockBack = false;
+                speed = defaultSpeed;
+            }
+            else {
+
+                switch (gamePanel.player.direction) {
+
+                    case "up"    -> worldY -= speed;
+                    case "down"  -> worldY += speed;
+                    case "left"  -> worldX -= speed;
+                    case "right" -> worldX += speed;
+                }
+
+                knockBackCounter++;
+
+                if (knockBackCounter == 10) {
+
+                    knockBackCounter = 0;
+                    knockBack = false;
+                    speed = defaultSpeed;
+                }
+            }
+        }
+        else {
+
+            setAction();
+            checkCollision();
+
+            // If no collision, player can move
+            if (!collisionOn) {
+                switch (direction) {
+                    case "up"    -> worldY -= speed;
+                    case "down"  -> worldY += speed;
+                    case "left"  -> worldX -= speed;
+                    case "right" -> worldX += speed;
+                }
             }
         }
 
