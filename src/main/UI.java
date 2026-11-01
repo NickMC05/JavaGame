@@ -613,8 +613,9 @@ public class UI {
         graphics2D.drawString("ESC", textX, textY);
 
         // Back
-        textX =  frameX + gamePanel.tileSize;
-        textY =  frameX + gamePanel.tileSize * 9;
+        textX = frameX + gamePanel.tileSize;
+        textY = frameY + gamePanel.tileSize * 9;
+        graphics2D.drawString("Back", textX, textY);
         if (commandNumber == 0) {
             graphics2D.drawString(">", textX - 25, textY);
             if (gamePanel.keyHandler.enterPressed) {

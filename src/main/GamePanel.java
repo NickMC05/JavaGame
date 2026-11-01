@@ -27,6 +27,8 @@ public class GamePanel extends JPanel implements Runnable {
     // World settings
     public final int maxWorldColumns = 50;
     public final int maxWorldRows = 50;
+    public final int maxMap = 10;
+    public int currentMap = 0;
 
     // Full screen
     int screenWidth2 = screenWidth;
@@ -52,10 +54,10 @@ public class GamePanel extends JPanel implements Runnable {
 
     // Entity and object
     public Player player = new Player(this, keyHandler);
-    public Entity object[] = new Entity[10];
-    public Entity npc[] = new Entity[10];
-    public Entity monster[] = new Entity[20];
-    public InteractiveTile interactiveTile[] = new InteractiveTile[50];
+    public Entity object[][] = new Entity[maxMap][10];
+    public Entity npc[][] = new Entity[maxMap][10];
+    public Entity monster[][] = new Entity[maxMap][20];
+    public InteractiveTile interactiveTile[][] = new InteractiveTile[maxMap][50];
     public ArrayList<Entity> projectileList = new ArrayList<>();
     public ArrayList<Entity> particleList = new ArrayList<>();
     ArrayList<Entity> entityList = new ArrayList<>();
@@ -171,20 +173,20 @@ public class GamePanel extends JPanel implements Runnable {
             player.update();
 
             // NPC
-            for (int i = 0; i < npc.length; i++) {
-                if (npc[i] != null)
-                    npc[i].update();
+            for (int i = 0; i < npc[1].length; i++) {
+                if (npc[currentMap][i] != null)
+                    npc[currentMap][i].update();
             }
 
             // Monster
-            for (int i = 0; i < monster.length; i++) {
-                if (monster[i] != null) {
-                    if (monster[i].alive && !monster[i].dying) {
-                        monster[i].update();
+            for (int i = 0; i < monster[1].length; i++) {
+                if (monster[currentMap][i] != null) {
+                    if (monster[currentMap][i].alive && !monster[currentMap][i].dying) {
+                        monster[currentMap][i].update();
                     }
-                    else if (!monster[i].alive) {
-                        monster[i].checkDrop();
-                        monster[i] = null;
+                    else if (!monster[currentMap][i].alive) {
+                        monster[currentMap][i].checkDrop();
+                        monster[currentMap][i] = null;
                     }
                 }
             }
@@ -210,9 +212,9 @@ public class GamePanel extends JPanel implements Runnable {
             }
 
             // Interactive tile
-            for (int i = 0; i < interactiveTile.length; i++) {
-                if (interactiveTile[i] != null)
-                    interactiveTile[i].update();
+            for (int i = 0; i < interactiveTile[1].length; i++) {
+                if (interactiveTile[currentMap][i] != null)
+                    interactiveTile[currentMap][i].update();
             }
         }
     }
@@ -236,25 +238,25 @@ public class GamePanel extends JPanel implements Runnable {
             tileManager.draw(graphics2D);
 
             // Interactive tile
-            for (int i = 0; i < interactiveTile.length; i++) {
-                if (interactiveTile[i] != null)
-                    interactiveTile[i].draw(graphics2D);
+            for (int i = 0; i < interactiveTile[1].length; i++) {
+                if (interactiveTile[currentMap][i] != null)
+                    interactiveTile[currentMap][i].draw(graphics2D);
             }
 
             // Add entities to the list
             entityList.add(player);
 
-            for (int i = 0; i < npc.length; i++) {
-                if (npc[i] != null)
-                    entityList.add(npc[i]);
+            for (int i = 0; i < npc[1].length; i++) {
+                if (npc[currentMap][i] != null)
+                    entityList.add(npc[currentMap][i]);
             }
-            for (int i = 0; i < object.length; i++) {
-                if (object[i] != null)
-                    entityList.add(object[i]);
+            for (int i = 0; i < object[1].length; i++) {
+                if (object[currentMap][i] != null)
+                    entityList.add(object[currentMap][i]);
             }
-            for (int i = 0; i < monster.length; i++) {
-                if (monster[i] != null)
-                    entityList.add(monster[i]);
+            for (int i = 0; i < monster[1].length; i++) {
+                if (monster[currentMap][i] != null)
+                    entityList.add(monster[currentMap][i]);
             }
             for (int i = 0; i < projectileList.size(); i++) {
                 if (projectileList.get(i) != null)

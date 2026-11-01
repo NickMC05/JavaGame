@@ -15,7 +15,7 @@ public class TileManager {
 
     GamePanel gamePanel;
     public Tile[] tile;
-    public int mapTileNumber[][];
+    public int mapTileNumber[][][];
 
     public TileManager(GamePanel gamePanel) {
 
@@ -23,10 +23,11 @@ public class TileManager {
 
         // TODO: remove magic number (number of types for tile)
         tile = new Tile[50];
-        mapTileNumber = new int[gamePanel.maxWorldColumns][gamePanel.maxWorldRows];
+        mapTileNumber = new int[gamePanel.maxMap][gamePanel.maxWorldColumns][gamePanel.maxWorldRows];
 
         getTileImage();
-        loadMap("/maps/worldV3.txt");
+        loadMap("/maps/worldV3.txt", 0);
+        loadMap("/maps/interiorV1.txt", 1);
     }
 
     private void getTileImage() {
@@ -76,7 +77,9 @@ public class TileManager {
         setup(39, "earth", false);
         setup(40, "wall", true);
         setup(41, "tree", true);
-        setup(42, "tree", true); // Unknown
+        setup(42, "hut", false);
+        setup(43, "floor01", false);
+        setup(44, "table01", true);
     }
 
     private void setup(int index, String imageName, boolean collision) {
@@ -95,7 +98,7 @@ public class TileManager {
         }
     }
 
-    public void loadMap(String filePath) {
+    public void loadMap(String filePath, int map) {
 
         // Loads the tile map from a text file into the world map array
         try (BufferedReader bufferedReader = new BufferedReader(
@@ -105,7 +108,7 @@ public class TileManager {
                 String[] numbers = bufferedReader.readLine().split(" ");
 
                 for (int column = 0; column < gamePanel.maxWorldColumns; column++)
-                    mapTileNumber[column][row] = Integer.parseInt(numbers[column]);
+                    mapTileNumber[map][column][row] = Integer.parseInt(numbers[column]);
             }
 
         } catch (Exception e) {
@@ -119,7 +122,7 @@ public class TileManager {
             for (int column = 0; column < gamePanel.maxWorldColumns; column++) {
 
                 // Calculates the tile's world position and its corresponding screen position relative to the player
-                int tileNumber = mapTileNumber[column][row];
+                int tileNumber = mapTileNumber[gamePanel.currentMap][column][row];
                 int worldX = column * gamePanel.tileSize;
                 int worldY = row * gamePanel.tileSize;
                 int screenX = worldX - gamePanel.player.worldX + gamePanel.player.screenX;

@@ -248,6 +248,8 @@ public class Player extends Entity {
 
         if (life <= 0) {
             gamePanel.gameState = GamePanel.GameState.gameOver;
+            gamePanel.ui.commandNumber = -1;
+            gamePanel.stopMusic();
             gamePanel.playSoundEffect(12);
         }
     }
@@ -317,10 +319,10 @@ public class Player extends Entity {
         if (index != 999) {
 
             // Pickup only items
-            if (gamePanel.object[index].type == Type.pickupOnly) {
+            if (gamePanel.object[gamePanel.currentMap][index].type == Type.pickupOnly) {
 
-                gamePanel.object[index].use(this);
-                gamePanel.object[index] = null;
+                gamePanel.object[gamePanel.currentMap][index].use(this);
+                gamePanel.object[gamePanel.currentMap][index] = null;
             }
 
             // Inventory items
@@ -329,15 +331,15 @@ public class Player extends Entity {
                 String text;
 
                 if (inventory.size() != maxInventorySize) {
-                    inventory.add(gamePanel.object[index]);
+                    inventory.add(gamePanel.object[gamePanel.currentMap][index]);
                     gamePanel.playSoundEffect(1);
-                    text = "Got a " + gamePanel.object[index].name;
+                    text = "Got a " + gamePanel.object[gamePanel.currentMap][index].name;
                 } else {
                     text = "You cannot carry anymore!";
                 }
 
                 gamePanel.ui.addMessage(text);
-                gamePanel.object[index] = null;
+                gamePanel.object[gamePanel.currentMap][index] = null;
             }
         }
     }
@@ -350,7 +352,7 @@ public class Player extends Entity {
             if (index != 999) {
                 attackCancelled = true;
                 gamePanel.gameState = GamePanel.GameState.dialogue;
-                gamePanel.npc[index].speak();
+                gamePanel.npc[gamePanel.currentMap][index].speak();
             }
         }
     }
@@ -359,11 +361,11 @@ public class Player extends Entity {
 
         if (index != 999) {
 
-            if (!invincible && !gamePanel.monster[index].dying) {
+            if (!invincible && !gamePanel.monster[gamePanel.currentMap][index].dying) {
 
                 gamePanel.playSoundEffect(6);
 
-                int damage = Math.max(0, gamePanel.monster[index].attack - defense);
+                int damage = Math.max(0, gamePanel.monster[gamePanel.currentMap][index].attack - defense);
                 life -= damage;
 
                 invincible = true;
@@ -375,25 +377,25 @@ public class Player extends Entity {
 
         if (index != 999) {
 
-            if (!gamePanel.monster[index].invincible) {
+            if (!gamePanel.monster[gamePanel.currentMap][index].invincible) {
 
                 gamePanel.playSoundEffect(5);
 
-                int damage = Math.max(0, attack - gamePanel.monster[index].defense);
-                gamePanel.monster[index].life -= damage;
+                int damage = Math.max(0, attack - gamePanel.monster[gamePanel.currentMap][index].defense);
+                gamePanel.monster[gamePanel.currentMap][index].life -= damage;
 
                 gamePanel.ui.addMessage(damage + " damage!");
 
-                gamePanel.monster[index].invincible = true;
-                gamePanel.monster[index].damageReaction();
+                gamePanel.monster[gamePanel.currentMap][index].invincible = true;
+                gamePanel.monster[gamePanel.currentMap][index].damageReaction();
 
-                if (gamePanel.monster[index].life <= 0) {
+                if (gamePanel.monster[gamePanel.currentMap][index].life <= 0) {
 
-                    gamePanel.monster[index].dying = true;
-                    gamePanel.ui.addMessage("Killed the " + gamePanel.monster[index].name + "!");
+                    gamePanel.monster[gamePanel.currentMap][index].dying = true;
+                    gamePanel.ui.addMessage("Killed the " + gamePanel.monster[gamePanel.currentMap][index].name + "!");
 
-                    exp += gamePanel.monster[index].exp;
-                    gamePanel.ui.addMessage("Exp " + gamePanel.monster[index].exp + "!");
+                    exp += gamePanel.monster[gamePanel.currentMap][index].exp;
+                    gamePanel.ui.addMessage("Exp " + gamePanel.monster[gamePanel.currentMap][index].exp + "!");
 
                     checkLevelUp();
                 }
@@ -403,18 +405,18 @@ public class Player extends Entity {
 
     public void damageInteractiveTile(int index) {
 
-        if (index != 999 && gamePanel.interactiveTile[index].destructible
-                && gamePanel.interactiveTile[index].isCorrectItem(this)
-                && !gamePanel.interactiveTile[index].invincible) {
+        if (index != 999 && gamePanel.interactiveTile[gamePanel.currentMap][index].destructible
+                && gamePanel.interactiveTile[gamePanel.currentMap][index].isCorrectItem(this)
+                && !gamePanel.interactiveTile[gamePanel.currentMap][index].invincible) {
 
-            gamePanel.interactiveTile[index].playSoundEffect();
-            gamePanel.interactiveTile[index].life--;
-            gamePanel.interactiveTile[index].invincible = true;
+            gamePanel.interactiveTile[gamePanel.currentMap][index].playSoundEffect();
+            gamePanel.interactiveTile[gamePanel.currentMap][index].life--;
+            gamePanel.interactiveTile[gamePanel.currentMap][index].invincible = true;
 
-            generateParticle(gamePanel.interactiveTile[index], gamePanel.interactiveTile[index]);
+            generateParticle(gamePanel.interactiveTile[gamePanel.currentMap][index], gamePanel.interactiveTile[gamePanel.currentMap][index]);
 
-            if (gamePanel.interactiveTile[index].life <= 0)
-                gamePanel.interactiveTile[index] = gamePanel.interactiveTile[index].getDestroyedForm();
+            if (gamePanel.interactiveTile[gamePanel.currentMap][index].life <= 0)
+                gamePanel.interactiveTile[gamePanel.currentMap][index] = gamePanel.interactiveTile[gamePanel.currentMap][index].getDestroyedForm();
         }
     }
 

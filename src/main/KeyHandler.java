@@ -87,7 +87,12 @@ public class KeyHandler implements KeyListener {
 
             // [DEBUG]
             case KeyEvent.VK_T -> showDebugText = !showDebugText;
-            case KeyEvent.VK_R -> gamePanel.tileManager.loadMap("/maps/worldV2.txt");
+            case KeyEvent.VK_R -> {
+                switch (gamePanel.currentMap) {
+                    case 0 -> gamePanel.tileManager.loadMap("/maps/worldV3.txt", 0);
+                    case 1 -> gamePanel.tileManager.loadMap("/maps/interiorV1.txt", 0);
+                }
+            }
         }
     }
 
@@ -219,6 +224,7 @@ public class KeyHandler implements KeyListener {
                 if (gamePanel.ui.commandNumber == 0) {
                     gamePanel.gameState = GamePanel.GameState.play;
                     gamePanel.retry();
+                    gamePanel.playMusic(0);
                 }
                 else if (gamePanel.ui.commandNumber == 1) {
                     gamePanel.gameState = GamePanel.GameState.title;

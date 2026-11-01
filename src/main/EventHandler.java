@@ -5,7 +5,7 @@ import java.awt.*;
 public class EventHandler {
 
     GamePanel gamePanel;
-    EventRectangle eventRectangle[][];
+    EventRectangle eventRectangle[][][];
 
     int previousEventX, previousEventY;
     boolean canTouchEvent = true;
@@ -14,25 +14,30 @@ public class EventHandler {
 
         this.gamePanel = gamePanel;
 
-        eventRectangle = new EventRectangle[gamePanel.maxWorldColumns][gamePanel.maxWorldRows];
+        eventRectangle = new EventRectangle[gamePanel.maxMap][gamePanel.maxWorldColumns][gamePanel.maxWorldRows];
 
+        int map = 0;
         int column = 0;
         int row = 0;
-        while (column < gamePanel.maxWorldColumns && row < gamePanel.maxWorldRows) {
+        while (map < gamePanel.maxMap && column < gamePanel.maxWorldColumns && row < gamePanel.maxWorldRows) {
 
             // Event triggerer rectangle size
-            eventRectangle[column][row] = new EventRectangle();
-            eventRectangle[column][row].x = 20;
-            eventRectangle[column][row].y = 20;
-            eventRectangle[column][row].width = 8;
-            eventRectangle[column][row].height = 8;
-            eventRectangle[column][row].eventRectangleDefaultX = eventRectangle[column][row].x;
-            eventRectangle[column][row].eventRectangleDefaultY = eventRectangle[column][row].y;
+            eventRectangle[map][column][row] = new EventRectangle();
+            eventRectangle[map][column][row].x = 20;
+            eventRectangle[map][column][row].y = 20;
+            eventRectangle[map][column][row].width = 8;
+            eventRectangle[map][column][row].height = 8;
+            eventRectangle[map][column][row].eventRectangleDefaultX = eventRectangle[map][column][row].x;
+            eventRectangle[map][column][row].eventRectangleDefaultY = eventRectangle[map][column][row].y;
 
             column++;
             if (column == gamePanel.maxWorldColumns) {
                 column = 0;
                 row++;
+                if (row == gamePanel.maxWorldRows) {
+                    row = 0;
+                    map++;
+                }
             }
         }
     }
@@ -50,48 +55,55 @@ public class EventHandler {
         if (canTouchEvent) {
 
             // Pit
-            if (hit(27, 16, "right")) damagePit(27, 16, GamePanel.GameState.dialogue);
-            if (hit(23, 19, "any"))   damagePit(27, 16, GamePanel.GameState.dialogue);
+            if (hit(0, 27, 16, "right"))    damagePit(GamePanel.GameState.dialogue);
+            else if (hit(0, 23, 19, "any")) damagePit(GamePanel.GameState.dialogue);
 
             // Healing pool
-            if (hit(23, 12, "up"))    healingPool(23, 12, GamePanel.GameState.dialogue);
+            else if (hit(0, 23, 12, "up"))  healingPool(GamePanel.GameState.dialogue);
+
+            // Map transition
+            else if (hit(0, 10, 39, "any")) teleport(1, 12, 13);
+            else if (hit(1, 12, 13, "any")) teleport(0, 10, 39);
         }
     }
 
-    public boolean hit(int column, int row, String requiredDirection) {
+    private boolean hit(int map, int column, int row, String requiredDirection) {
 
         boolean hit = false;
 
-        // Get player's current solidArea position
-        gamePanel.player.solidArea.x = gamePanel.player.worldX + gamePanel.player.solidArea.x;
-        gamePanel.player.solidArea.y = gamePanel.player.worldY + gamePanel.player.solidArea.y;
+        if (map == gamePanel.currentMap) {
 
-        // Get event rectangle's solidArea position
-        eventRectangle[column][row].x = column * gamePanel.tileSize + eventRectangle[column][row].x;
-        eventRectangle[column][row].y = row * gamePanel.tileSize + eventRectangle[column][row].y;
+            // Get player's current solidArea position
+            gamePanel.player.solidArea.x = gamePanel.player.worldX + gamePanel.player.solidArea.x;
+            gamePanel.player.solidArea.y = gamePanel.player.worldY + gamePanel.player.solidArea.y;
 
-        // Check collision
-        if (gamePanel.player.solidArea.intersects(eventRectangle[column][row]) && !eventRectangle[column][row].eventDone) {
+            // Get event rectangle's solidArea position
+            eventRectangle[map][column][row].x = column * gamePanel.tileSize + eventRectangle[map][column][row].x;
+            eventRectangle[map][column][row].y = row * gamePanel.tileSize + eventRectangle[map][column][row].y;
 
-            if (gamePanel.player.direction.equals(requiredDirection) || requiredDirection.equals("any")) {
+            // Check collision
+            if (gamePanel.player.solidArea.intersects(eventRectangle[map][column][row]) && !eventRectangle[map][column][row].eventDone) {
 
-                hit = true;
+                if (gamePanel.player.direction.equals(requiredDirection) || requiredDirection.equals("any")) {
 
-                previousEventX = gamePanel.player.worldX;
-                previousEventY = gamePanel.player.worldY;
+                    hit = true;
+
+                    previousEventX = gamePanel.player.worldX;
+                    previousEventY = gamePanel.player.worldY;
+                }
             }
+
+            gamePanel.player.solidArea.x = gamePanel.player.solidAreaDefaultX;
+            gamePanel.player.solidArea.y = gamePanel.player.solidAreaDefaultY;
+
+            eventRectangle[map][column][row].x = eventRectangle[map][column][row].eventRectangleDefaultX;
+            eventRectangle[map][column][row].y = eventRectangle[map][column][row].eventRectangleDefaultY;
         }
-
-        gamePanel.player.solidArea.x = gamePanel.player.solidAreaDefaultX;
-        gamePanel.player.solidArea.y = gamePanel.player.solidAreaDefaultY;
-
-        eventRectangle[column][row].x = eventRectangle[column][row].eventRectangleDefaultX;
-        eventRectangle[column][row].y = eventRectangle[column][row].eventRectangleDefaultY;
 
         return hit;
     }
 
-    public void damagePit(int column, int row, GamePanel.GameState gameState) {
+    private void damagePit(GamePanel.GameState gameState) {
 
         gamePanel.gameState = gameState;
         gamePanel.playSoundEffect(6);
@@ -104,7 +116,7 @@ public class EventHandler {
         canTouchEvent = false;
     }
 
-    public void healingPool(int column, int row, GamePanel.GameState gameState) {
+    private void healingPool(GamePanel.GameState gameState) {
 
         if (gamePanel.keyHandler.enterPressed) {
 
@@ -116,5 +128,16 @@ public class EventHandler {
             gamePanel.player.mana = gamePanel.player.maxMana;
             gamePanel.assetSetter.setMonster();
         }
+    }
+
+    private void teleport(int map, int column, int row) {
+
+        gamePanel.currentMap = map;
+        gamePanel.player.worldX = gamePanel.tileSize * column;
+        gamePanel.player.worldY = gamePanel.tileSize * row;
+        previousEventX = gamePanel.player.worldX;
+        previousEventY = gamePanel.player.worldY;
+        canTouchEvent = false;
+        gamePanel.playSoundEffect(13);
     }
 }
