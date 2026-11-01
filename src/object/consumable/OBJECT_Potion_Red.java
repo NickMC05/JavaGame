@@ -21,7 +21,7 @@ public class OBJECT_Potion_Red extends Entity {
         price = 25;
     }
 
-    public void use(Entity entity) {
+    public boolean use(Entity entity) {
 
         gamePanel.gameState = GamePanel.GameState.dialogue;
         gamePanel.ui.currentDialogue = "You drink the " + name + "!\nYour life has been recovered by " + value + ".";
@@ -29,5 +29,7 @@ public class OBJECT_Potion_Red extends Entity {
         entity.life += value;
 
         gamePanel.playSoundEffect(2);
+
+        return true;
     }
 }

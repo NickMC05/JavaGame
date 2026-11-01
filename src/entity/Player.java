@@ -65,7 +65,7 @@ public class Player extends Entity {
         nextLevelExp = 5;
         coin = 350;
         // currentWeapon = new OBJECT_Sword_Normal(gamePanel);
-        currentWeapon = new OBJECT_Axe(gamePanel);
+        currentWeapon = new OBJECT_Sword_Normal(gamePanel);
         currentShield = new OBJECT_Shield_Wood(gamePanel);
         projectile = new OBJECT_Fireball(gamePanel);
         attack = getAttack();
@@ -91,6 +91,7 @@ public class Player extends Entity {
         inventory.clear();
         inventory.add(currentWeapon);
         inventory.add(currentShield);
+        inventory.add(new OBJECT_Axe(gamePanel));
         inventory.add(new OBJECT_Key(gamePanel));
     }
 
@@ -331,10 +332,17 @@ public class Player extends Entity {
 
                 gamePanel.object[gamePanel.currentMap][index].use(this);
                 gamePanel.object[gamePanel.currentMap][index] = null;
-            }
+
+            // Obstacle
+            } else if (gamePanel.object[gamePanel.currentMap][index].type == Type.obstacle) {
+
+                if (keyHandler.enterPressed) {
+                    attackCancelled = true;
+                    gamePanel.object[gamePanel.currentMap][index].interact();
+                }
 
             // Inventory items
-            else {
+            } else {
 
                 String text;
 
@@ -484,8 +492,8 @@ public class Player extends Entity {
                 defense = getDefense();
             }
             else if (selectedItem.type == Type.consumable) {
-                selectedItem.use(this);
-                inventory.remove(itemIndex);
+                 if (selectedItem.use(this))
+                    inventory.remove(itemIndex);
             }
         }
     }

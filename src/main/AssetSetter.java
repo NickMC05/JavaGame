@@ -4,6 +4,9 @@ import entity.NPC_Merchant;
 import entity.NPC_OldMan;
 import monster.MONSTER_GreenSlime;
 import object.consumable.OBJECT_Potion_Red;
+import object.item.OBJECT_Key;
+import object.obstacle.OBJECT_Chest;
+import object.obstacle.OBJECT_Door;
 import object.pickupOnly.OBJECT_Coin_Bronze;
 import object.pickupOnly.OBJECT_Heart;
 import object.pickupOnly.OBJECT_ManaCrystal;
@@ -63,6 +66,21 @@ public class AssetSetter {
         gamePanel.object[mapNumber][index] = new OBJECT_ManaCrystal(gamePanel);
         gamePanel.object[mapNumber][index].worldX = gamePanel.tileSize * 22;
         gamePanel.object[mapNumber][index].worldY = gamePanel.tileSize * 31;
+        index++;
+
+        gamePanel.object[mapNumber][index] = new OBJECT_Door(gamePanel);
+        gamePanel.object[mapNumber][index].worldX = gamePanel.tileSize * 14;
+        gamePanel.object[mapNumber][index].worldY = gamePanel.tileSize * 28;
+        index++;
+
+        gamePanel.object[mapNumber][index] = new OBJECT_Door(gamePanel);
+        gamePanel.object[mapNumber][index].worldX = gamePanel.tileSize * 12;
+        gamePanel.object[mapNumber][index].worldY = gamePanel.tileSize * 12;
+        index++;
+
+        gamePanel.object[mapNumber][index] = new OBJECT_Chest(gamePanel, new OBJECT_Key(gamePanel));
+        gamePanel.object[mapNumber][index].worldX = gamePanel.tileSize * 30;
+        gamePanel.object[mapNumber][index].worldY = gamePanel.tileSize * 29;
     }
 
     public void setNPC() {

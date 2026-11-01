@@ -17,10 +17,12 @@ public class OBJECT_Coin_Bronze extends Entity {
         down1 = setup("/objects/coin_bronze", gamePanel.tileSize, gamePanel.tileSize);
     }
 
-    public void use(Entity entity) {
+    public boolean use(Entity entity) {
 
         gamePanel.playSoundEffect(1);
         gamePanel.ui.addMessage("Coin +" + value);
         gamePanel.player.coin += value;
+
+        return true;
     }
 }

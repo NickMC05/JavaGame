@@ -56,7 +56,7 @@ public class GamePanel extends JPanel implements Runnable {
 
     // Entity and object
     public Player player = new Player(this, keyHandler);
-    public Entity object[][] = new Entity[maxMap][10];
+    public Entity object[][] = new Entity[maxMap][20];
     public Entity npc[][] = new Entity[maxMap][10];
     public Entity monster[][] = new Entity[maxMap][20];
     public InteractiveTile interactiveTile[][] = new InteractiveTile[maxMap][50];

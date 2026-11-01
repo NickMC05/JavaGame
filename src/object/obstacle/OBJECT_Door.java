@@ -1,14 +1,18 @@
-package object.archieved;
+package object.obstacle;
 
 import entity.Entity;
 import main.GamePanel;
 
 public class OBJECT_Door extends Entity {
 
+    GamePanel gamePanel;
+
     public OBJECT_Door(GamePanel gamePanel) {
 
         super(gamePanel);
+        this.gamePanel = gamePanel;
 
+        type = Type.obstacle;
         name = "Door";
         down1 = setup("/objects/door", gamePanel.tileSize, gamePanel.tileSize);
         collision = true;
@@ -19,5 +23,12 @@ public class OBJECT_Door extends Entity {
         solidArea.height = 32;
         solidAreaDefaultX = solidArea.x;
         solidAreaDefaultY = solidArea.y;
+    }
+
+    @Override
+    public void interact() {
+
+        gamePanel.gameState = GamePanel.GameState.dialogue;
+        gamePanel.ui.currentDialogue = "You need a key to open this.";
     }
 }

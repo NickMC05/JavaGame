@@ -90,14 +90,24 @@ public class Entity {
         axe,
         shield,
         consumable,
-        pickupOnly
+        pickupOnly,
+        obstacle
     }
     public Type type;
 
-    public Entity(GamePanel gamePanel) {
+    public Entity(GamePanel gamePanel) { this.gamePanel = gamePanel; }
 
-        this.gamePanel = gamePanel;
-    }
+    public int getLeftX() { return worldX + solidArea.x; }
+
+    public int getRightX() { return worldX + solidArea.x + solidArea.width; }
+
+    public int getTopY() { return worldY + solidArea.y; }
+
+    public int getBottomY() { return worldY + solidArea.y + solidArea.height; }
+
+    public int getColumn() { return (worldX + solidArea.x) / gamePanel.tileSize; }
+
+    public int getRow() { return (worldY + solidArea.y) / gamePanel.tileSize; }
 
     public void setAction() {}
 
@@ -121,7 +131,9 @@ public class Entity {
         }
     }
 
-    public void use(Entity entity) {}
+    public void interact() {}
+
+    public boolean use(Entity entity) { return false; }
 
     public void checkDrop() {}
 
@@ -427,5 +439,39 @@ public class Entity {
                 // if (nextColumn == goalCol && nextRow == goalRow)
                 //     onPath = false;
         }
+    }
+
+    public int getDetected(Entity user, Entity target[][], String targetName) {
+
+        int index = 999;
+
+        // Check the surrounding object
+        int nextWorldX = user.getLeftX();
+        int nextWorldY = user.getTopY();
+
+        switch (user.direction) {
+
+            case "up"    -> nextWorldY = user.getTopY() - user.speed;
+            case "down"  -> nextWorldY = user.getBottomY() + user.speed;
+            case "left"  -> nextWorldX = user.getLeftX() - user.speed;
+            case "right" -> nextWorldX = user.getRightX() + user.speed;
+        }
+
+        int column = nextWorldX / gamePanel.tileSize;
+        int row = nextWorldY / gamePanel.tileSize;
+
+        for (int i = 0; i < target[1].length; i++) {
+
+            if (target[gamePanel.currentMap][i] != null &&
+                target[gamePanel.currentMap][i].getColumn() == column &&
+                target[gamePanel.currentMap][i].getRow() == row &&
+                target[gamePanel.currentMap][i].name.equals(targetName)) {
+
+                index = i;
+                break;
+            }
+        }
+
+        return index;
     }
 }
