@@ -14,5 +14,6 @@ public class OBJECT_Shield_Blue extends Entity {
         down1 = setup("/objects/shield_blue", gamePanel.tileSize, gamePanel.tileSize);
         defenseValue = 2;
         description = "[" + name + "]\nA shiny blue shield.";
+        price = 250;
     }
 }

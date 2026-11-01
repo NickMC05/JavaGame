@@ -14,5 +14,6 @@ public class OBJECT_Shield_Wood extends Entity {
         down1 = setup("/objects/shield_wood", gamePanel.tileSize, gamePanel.tileSize);
         defenseValue = 1;
         description = "[" + name + "]\nMade by wood.";
+        price = 35;
     }
 }

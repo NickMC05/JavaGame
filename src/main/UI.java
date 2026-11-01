@@ -1,6 +1,7 @@
 package main;
 
 import entity.Entity;
+import object.pickupOnly.OBJECT_Coin_Bronze;
 import object.pickupOnly.OBJECT_Heart;
 import object.pickupOnly.OBJECT_ManaCrystal;
 
@@ -13,15 +14,18 @@ public class UI {
     GamePanel gamePanel;
     Graphics2D graphics2D;
     Font arial_40, arial_80Bold;
-    BufferedImage heart_full, heart_half, heart_blank, crystal_full, crystal_blank;
+    BufferedImage heart_full, heart_half, heart_blank, crystal_full, crystal_blank, coin;
     ArrayList<String> message = new ArrayList<>();
     ArrayList<Integer> messageCounter = new ArrayList<>();
     public String currentDialogue = "";
     public int commandNumber = 0;
-    public int slotColumn = 0;
-    public int slotRow = 0;
+    public int playerSlotColumn = 0;
+    public int playerSlotRow = 0;
+    public int npcSlotColumn = 0;
+    public int npcSlotRow = 0;
     int subState = 0;
     int counter = 0;
+    public Entity npc;
 
     public UI(GamePanel gamePanel) {
 
@@ -38,6 +42,8 @@ public class UI {
         Entity crystal = new OBJECT_ManaCrystal(gamePanel);
         crystal_full = crystal.image;
         crystal_blank = crystal.image2;
+        Entity bronzeCoin = new OBJECT_Coin_Bronze(gamePanel);
+        coin = bronzeCoin.down1;
     }
 
     public void addMessage(String text) {
@@ -63,11 +69,12 @@ public class UI {
             case dialogue -> drawDialogueScreen();
             case character -> {
                 drawCharacterScreen();
-                drawInventory();
+                drawInventory(gamePanel.player, true);
             }
             case options -> drawOptionsScreen();
             case gameOver -> drawGameOverScreen();
             case transition -> drawTransition();
+            case trade -> drawTradeScreen();
         }
     }
 
@@ -209,7 +216,7 @@ public class UI {
     private void drawDialogueScreen() {
 
         // Window
-        int x = gamePanel.tileSize * 2;
+        int x = gamePanel.tileSize * 3;
         int y = gamePanel.tileSize / 2;
         int width = gamePanel.screenWidth - (gamePanel.tileSize * 4);
         int height = gamePanel.tileSize * 4;
@@ -330,13 +337,35 @@ public class UI {
         graphics2D.drawImage(gamePanel.player.currentShield.down1, tailX-gamePanel.tileSize, textY-24, null);
     }
 
-    private void drawInventory() {
+    private void drawInventory(Entity entity, boolean cursor) {
+
+        int frameX = 0;
+        int frameY = 0;
+        int frameWidth = 0;
+        int frameHeight = 0;
+        int slotColumn = 0;
+        int slotRow = 0;
+
+        if (entity == gamePanel.player) {
+
+            frameX = gamePanel.tileSize * 12;
+            frameY = gamePanel.tileSize;
+            frameWidth = gamePanel.tileSize * 6;
+            frameHeight = gamePanel.tileSize * 5;
+            slotColumn = playerSlotColumn;
+            slotRow = playerSlotRow;
+        }
+        else {
+
+            frameX = gamePanel.tileSize * 2;
+            frameY = gamePanel.tileSize;
+            frameWidth = gamePanel.tileSize * 6;
+            frameHeight = gamePanel.tileSize * 5;
+            slotColumn = npcSlotColumn;
+            slotRow = npcSlotRow;
+        }
 
         // Frame
-        int frameX = gamePanel.tileSize * 12;
-        int frameY = gamePanel.tileSize;
-        int frameWidth = gamePanel.tileSize * 6;
-        int frameHeight = gamePanel.tileSize * 5;
         drawSubWindow(frameX, frameY, frameWidth, frameHeight);
 
         // Slot
@@ -347,17 +376,17 @@ public class UI {
         int slotSize = gamePanel.tileSize + 3;
 
         // Draw player's items
-        for (int i = 0; i < gamePanel.player.inventory.size(); i++) {
+        for (int i = 0; i < entity.inventory.size(); i++) {
 
             // Equip cursor
-            if (gamePanel.player.inventory.get(i) == gamePanel.player.currentWeapon ||
-                gamePanel.player.inventory.get(i) == gamePanel.player.currentShield) {
+            if (entity.inventory.get(i) == entity.currentWeapon ||
+                    entity.inventory.get(i) == entity.currentShield) {
 
                 graphics2D.setColor(new Color(240, 190, 90));
                 graphics2D.fillRoundRect(slotX, slotY, gamePanel.tileSize, gamePanel.tileSize, 10, 10);
             }
 
-            graphics2D.drawImage(gamePanel.player.inventory.get(i).down1, slotX, slotY, null);
+            graphics2D.drawImage(entity.inventory.get(i).down1, slotX, slotY, null);
 
             slotX += slotSize;
 
@@ -369,35 +398,38 @@ public class UI {
         }
 
         // Cursor
-        int cursorX = slotXstart + (slotSize * slotColumn);
-        int cursorY = slotYstart + (slotSize * slotRow);
-        int cursorWidth = gamePanel.tileSize;
-        int cursorHeight = gamePanel.tileSize;
+        if (cursor) {
 
-        // Draw cursor
-        graphics2D.setColor(Color.white);
-        graphics2D.setStroke(new BasicStroke(3));
-        graphics2D.drawRoundRect(cursorX, cursorY, cursorWidth, cursorHeight, 10, 10);
+            int cursorX = slotXstart + (slotSize * slotColumn);
+            int cursorY = slotYstart + (slotSize * slotRow);
+            int cursorWidth = gamePanel.tileSize;
+            int cursorHeight = gamePanel.tileSize;
 
-        // Description frame
-        int descriptionFrameX = frameX;
-        int descriptionFrameY = frameY + frameHeight;
-        int descriptionFrameWidth = frameWidth;
-        int descriptionFrameHeight = gamePanel.tileSize * 3;
+            // Draw cursor
+            graphics2D.setColor(Color.white);
+            graphics2D.setStroke(new BasicStroke(3));
+            graphics2D.drawRoundRect(cursorX, cursorY, cursorWidth, cursorHeight, 10, 10);
 
-        // Draw description
-        int textX = descriptionFrameX + 20;
-        int textY = descriptionFrameY + gamePanel.tileSize;
-        graphics2D.setFont(graphics2D.getFont().deriveFont(28F));
+            // Description frame
+            int descriptionFrameX = frameX;
+            int descriptionFrameY = frameY + frameHeight;
+            int descriptionFrameWidth = frameWidth;
+            int descriptionFrameHeight = gamePanel.tileSize * 3;
 
-        int itemIndex = getItemIndexOnSlot();
-        if (itemIndex< gamePanel.player.inventory.size()) {
+            // Draw description
+            int textX = descriptionFrameX + 20;
+            int textY = descriptionFrameY + gamePanel.tileSize;
+            graphics2D.setFont(graphics2D.getFont().deriveFont(28F));
 
-            drawSubWindow(descriptionFrameX, descriptionFrameY, descriptionFrameWidth, descriptionFrameHeight);
+            int itemIndex = getItemIndexOnSlot(slotColumn, slotRow);
+            if (itemIndex < entity.inventory.size()) {
 
-            for (String line: gamePanel.player.inventory.get(itemIndex).description.split("\n")) {
-                graphics2D.drawString(line, textX, textY);
-                textY += 32;
+                drawSubWindow(descriptionFrameX, descriptionFrameY, descriptionFrameWidth, descriptionFrameHeight);
+
+                for (String line : entity.inventory.get(itemIndex).description.split("\n")) {
+                    graphics2D.drawString(line, textX, textY);
+                    textY += 32;
+                }
             }
         }
     }
@@ -422,61 +454,6 @@ public class UI {
         }
 
         gamePanel.keyHandler.enterPressed = false;
-    }
-
-    private void drawGameOverScreen() {
-
-        graphics2D.setColor(new Color(0, 0, 0, 150));
-        graphics2D.fillRect(0, 0, gamePanel.screenWidth, gamePanel.screenHeight);
-
-        int x;
-        int y;
-        String text;
-        graphics2D.setFont(graphics2D.getFont().deriveFont(Font.BOLD, 110F));
-
-        text = "GAME OVER";
-        // Shadow
-        graphics2D.setColor(Color.black);
-        x = getXforCenteredText(text);
-        y = gamePanel.tileSize * 4;
-        graphics2D.drawString(text, x, y);
-        // Main
-        graphics2D.setColor(Color.white);
-        graphics2D.drawString(text, x-4, y-4);
-
-        // Retry
-        graphics2D.setFont(graphics2D.getFont().deriveFont(50F));
-        text = "Retry";
-        x = getXforCenteredText(text);
-        y += gamePanel.tileSize * 4;
-        graphics2D.drawString(text, x, y);
-        if (commandNumber == 0)
-            graphics2D.drawString(">", x-40, y);
-
-        // Back to the title screen
-        text = "Quit";
-        x = getXforCenteredText(text);
-        y += 55;
-        graphics2D.drawString(text, x, y);
-        if (commandNumber == 1)
-            graphics2D.drawString(">", x-40, y);
-    }
-
-    private void drawTransition() {
-
-        counter++;
-        graphics2D.setColor(new Color(0, 0, 0, counter * 5));
-        graphics2D.fillRect(0, 0, gamePanel.screenWidth, gamePanel.screenHeight);
-
-        if (counter == 50) {
-            counter = 0;
-            gamePanel.gameState = GamePanel.GameState.play;
-            gamePanel.currentMap = gamePanel.eventHandler.temporaryMap;
-            gamePanel.player.worldX = gamePanel.tileSize * gamePanel.eventHandler.temporaryColumn;
-            gamePanel.player.worldY = gamePanel.tileSize * gamePanel.eventHandler.temporaryRow;
-            gamePanel.eventHandler.previousEventX = gamePanel.player.worldX;
-            gamePanel.eventHandler.previousEventY = gamePanel.player.worldY;
-        }
     }
 
     private void options_top(int frameX, int frameY) {
@@ -683,7 +660,231 @@ public class UI {
         }
     }
 
-    public int getItemIndexOnSlot() { return slotColumn + (slotRow * 5); }
+    private void drawGameOverScreen() {
+
+        graphics2D.setColor(new Color(0, 0, 0, 150));
+        graphics2D.fillRect(0, 0, gamePanel.screenWidth, gamePanel.screenHeight);
+
+        int x;
+        int y;
+        String text;
+        graphics2D.setFont(graphics2D.getFont().deriveFont(Font.BOLD, 110F));
+
+        text = "GAME OVER";
+        // Shadow
+        graphics2D.setColor(Color.black);
+        x = getXforCenteredText(text);
+        y = gamePanel.tileSize * 4;
+        graphics2D.drawString(text, x, y);
+        // Main
+        graphics2D.setColor(Color.white);
+        graphics2D.drawString(text, x-4, y-4);
+
+        // Retry
+        graphics2D.setFont(graphics2D.getFont().deriveFont(50F));
+        text = "Retry";
+        x = getXforCenteredText(text);
+        y += gamePanel.tileSize * 4;
+        graphics2D.drawString(text, x, y);
+        if (commandNumber == 0)
+            graphics2D.drawString(">", x-40, y);
+
+        // Back to the title screen
+        text = "Quit";
+        x = getXforCenteredText(text);
+        y += 55;
+        graphics2D.drawString(text, x, y);
+        if (commandNumber == 1)
+            graphics2D.drawString(">", x-40, y);
+    }
+
+    private void drawTransition() {
+
+        counter++;
+        graphics2D.setColor(new Color(0, 0, 0, counter * 5));
+        graphics2D.fillRect(0, 0, gamePanel.screenWidth, gamePanel.screenHeight);
+
+        if (counter == 50) {
+            counter = 0;
+            gamePanel.gameState = GamePanel.GameState.play;
+            gamePanel.currentMap = gamePanel.eventHandler.temporaryMap;
+            gamePanel.player.worldX = gamePanel.tileSize * gamePanel.eventHandler.temporaryColumn;
+            gamePanel.player.worldY = gamePanel.tileSize * gamePanel.eventHandler.temporaryRow;
+            gamePanel.eventHandler.previousEventX = gamePanel.player.worldX;
+            gamePanel.eventHandler.previousEventY = gamePanel.player.worldY;
+        }
+    }
+
+    private void drawTradeScreen() {
+
+        switch (subState) {
+            case 0 -> trade_select();
+            case 1 -> trade_buy();
+            case 2 -> trade_sell();
+        }
+
+        gamePanel.keyHandler.enterPressed = false;
+    }
+
+    private void trade_select() {
+
+        drawDialogueScreen();
+
+        // Draw window
+        int x = gamePanel.tileSize * 15;
+        int y = gamePanel.tileSize * 4;
+        int width = gamePanel.tileSize * 3;
+        int height = (int) (gamePanel.tileSize * 3.5);
+        drawSubWindow(x, y, width, height);
+
+        // Draw texts
+        x += gamePanel.tileSize;
+        y += gamePanel.tileSize;
+        graphics2D.drawString("Buy", x, y);
+        if (commandNumber == 0) {
+            graphics2D.drawString(">", x - 24, y);
+            if (gamePanel.keyHandler.enterPressed)
+                subState = 1;
+        }
+
+        y += gamePanel.tileSize;
+        graphics2D.drawString("Sell", x, y);
+        if (commandNumber == 1) {
+            graphics2D.drawString(">", x - 24, y);
+            if (gamePanel.keyHandler.enterPressed)
+                subState = 2;
+        }
+
+        y += gamePanel.tileSize;
+        graphics2D.drawString("Leave", x, y);
+        if (commandNumber == 2) {
+            graphics2D.drawString(">", x - 24, y);
+            if (gamePanel.keyHandler.enterPressed) {
+                commandNumber = 0;
+                gamePanel.gameState = GamePanel.GameState.dialogue;
+                currentDialogue = "Cya!";
+            }
+        }
+    }
+
+    private void trade_buy() {
+
+        // Draw player inventory
+        drawInventory(gamePanel.player, false);
+        // Draw NPC inventory
+        drawInventory(npc, true);
+
+        // Draw hint window
+        int x = gamePanel.tileSize * 2;
+        int y = gamePanel.tileSize * 9;
+        int width = gamePanel.tileSize * 6;
+        int height = gamePanel.tileSize * 2;
+        drawSubWindow(x, y, width, height);
+        graphics2D.drawString("[ESC] Back", x+24, y+60);
+
+        // Draw player coin window
+        x = gamePanel.tileSize * 12;
+        y = gamePanel.tileSize * 9;
+        width = gamePanel.tileSize * 6;
+        height = gamePanel.tileSize * 2;
+        drawSubWindow(x, y, width, height);
+        graphics2D.drawString("Your coin: " + gamePanel.player.coin, x+24, y+60);
+
+        // Draw price window
+        int itemIndex = getItemIndexOnSlot(npcSlotColumn, npcSlotRow);
+        if (itemIndex < npc.inventory.size()) {
+
+            x = (int) (gamePanel.tileSize * 5.5);
+            y = (int) (gamePanel.tileSize * 5.5);
+            width = (int) (gamePanel.tileSize * 2.5);
+            height = gamePanel.tileSize;
+            drawSubWindow(x, y, width, height);
+            graphics2D.drawImage(coin, x+10, y+8, 32, 32, null);
+
+            String text = Integer.toString(npc.inventory.get(itemIndex).price);
+            x = getXforAlignToRightText(text, gamePanel.tileSize * 8 - 20);
+            graphics2D.drawString(text, x, y+32);
+
+            // Buy an item
+            if (gamePanel.keyHandler.enterPressed) {
+                if (npc.inventory.get(itemIndex).price > gamePanel.player.coin) {
+                    subState = 0;
+                    gamePanel.gameState = GamePanel.GameState.dialogue;
+                    currentDialogue = "You need more coin bro...";
+                    drawDialogueScreen();
+                }
+                else if (gamePanel.player.inventory.size() == gamePanel.player.maxInventorySize) {
+                    subState = 0;
+                    gamePanel.gameState = GamePanel.GameState.dialogue;
+                    currentDialogue = "You can't carry anymore...";
+                    drawDialogueScreen();
+                }
+                else {
+                    gamePanel.player.coin -= npc.inventory.get(itemIndex).price;
+                    gamePanel.player.inventory.add(npc.inventory.get(itemIndex));
+                }
+            }
+        }
+    }
+
+    private void trade_sell() {
+
+        // Draw player inventory
+        drawInventory(gamePanel.player, true);
+
+        // Draw hint window
+        int x = gamePanel.tileSize * 2;
+        int y = gamePanel.tileSize * 9;
+        int width = gamePanel.tileSize * 6;
+        int height = gamePanel.tileSize * 2;
+        drawSubWindow(x, y, width, height);
+        graphics2D.drawString("[ESC] Back", x+24, y+60);
+
+        // Draw player coin window
+        x = gamePanel.tileSize * 12;
+        y = gamePanel.tileSize * 9;
+        width = gamePanel.tileSize * 6;
+        height = gamePanel.tileSize * 2;
+        drawSubWindow(x, y, width, height);
+        graphics2D.drawString("Your coin: " + gamePanel.player.coin, x+24, y+60);
+
+        // Draw price window
+        int itemIndex = getItemIndexOnSlot(playerSlotColumn, playerSlotRow);
+        if (itemIndex < gamePanel.player.inventory.size()) {
+
+            x = (int) (gamePanel.tileSize * 15.5);
+            y = (int) (gamePanel.tileSize * 5.5);
+            width = (int) (gamePanel.tileSize * 2.5);
+            height = gamePanel.tileSize;
+            drawSubWindow(x, y, width, height);
+            graphics2D.drawImage(coin, x+10, y+8, 32, 32, null);
+
+            String text = Integer.toString(gamePanel.player.inventory.get(itemIndex).price / 2);
+            x = getXforAlignToRightText(text, gamePanel.tileSize * 18 - 20);
+            graphics2D.drawString(text, x, y+32);
+
+            // Sell an item
+            if (gamePanel.keyHandler.enterPressed) {
+                if (gamePanel.player.inventory.get(itemIndex) == gamePanel.player.currentWeapon ||
+                        gamePanel.player.inventory.get(itemIndex) == gamePanel.player.currentShield) {
+                    commandNumber = 0;
+                    subState = 0;
+                    gamePanel.gameState = GamePanel.GameState.dialogue;
+                    currentDialogue = "You can't sell equipped item...";
+                    drawDialogueScreen();
+                }
+                else {
+                    gamePanel.player.coin += gamePanel.player.inventory.get(itemIndex).price / 2;
+                    gamePanel.player.inventory.remove(itemIndex);
+                }
+            }
+        }
+    }
+
+    public int getItemIndexOnSlot(int slotColumn, int slotRow) {
+
+        return slotColumn + (slotRow * 5);
+    }
 
     private void drawSubWindow(int x, int y, int width, int height) {
 

@@ -16,5 +16,6 @@ public class OBJECT_Axe extends Entity {
         attackArea.width = 30;
         attackArea.height = 30;
         description = "[" + name + "]\nA bit rusty but still\ncan cut some trees.";
+        price = 75;
     }
 }

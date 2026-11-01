@@ -7,6 +7,7 @@ import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.util.ArrayList;
 
 public class Entity {
 
@@ -66,11 +67,14 @@ public class Entity {
     public Projectile projectile;
 
     // Item attributes
+    public ArrayList<Entity> inventory = new ArrayList<>();
+    public final int maxInventorySize = 20;
     public int value;
     public int attackValue;
     public int defenseValue;
     public String description = "";
     public int useCost;
+    public int price;
 
     // Entity type
     public enum Type {
@@ -182,7 +186,7 @@ public class Entity {
 
         // Switch the sprite for animation
         spriteCounter++;
-        if (spriteCounter > 12) {
+        if (spriteCounter > 24) {
             // TODO: refactor the hardcoded statements and magic number
             if (spriteNumber == 1)
                 spriteNumber = 2;

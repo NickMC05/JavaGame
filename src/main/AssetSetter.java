@@ -1,5 +1,6 @@
 package main;
 
+import entity.NPC_Merchant;
 import entity.NPC_OldMan;
 import monster.MONSTER_GreenSlime;
 import object.consumable.OBJECT_Potion_Red;
@@ -74,7 +75,7 @@ public class AssetSetter {
         gamePanel.npc[mapNumber][0].worldY = gamePanel.tileSize * 21;
 
         mapNumber = 1;
-        gamePanel.npc[mapNumber][0] = new NPC_OldMan(gamePanel);
+        gamePanel.npc[mapNumber][0] = new NPC_Merchant(gamePanel);
         gamePanel.npc[mapNumber][0].worldX = gamePanel.tileSize * 12;
         gamePanel.npc[mapNumber][0].worldY = gamePanel.tileSize * 7;
     }

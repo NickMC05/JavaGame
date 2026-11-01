@@ -30,6 +30,7 @@ public class KeyHandler implements KeyListener {
             case character -> characterState(e);
             case options -> optionsState(e);
             case gameOver -> gameOverState(e);
+            case trade -> tradeState(e);
         }
     }
 
@@ -113,34 +114,11 @@ public class KeyHandler implements KeyListener {
         if (e.getKeyCode() == KeyEvent.VK_C)
             gamePanel.gameState = GamePanel.GameState.play;
 
-        // Slot cursor
-        if (e.getKeyCode() == KeyEvent.VK_W) {
-            if (gamePanel.ui.slotRow != 0) {
-                gamePanel.ui.slotRow--;
-                gamePanel.playSoundEffect(9);
-            }
-        }
-        if (e.getKeyCode() == KeyEvent.VK_S) {
-            if (gamePanel.ui.slotRow != 3) {
-                gamePanel.ui.slotRow++;
-                gamePanel.playSoundEffect(9);
-            }
-        }
-        if (e.getKeyCode() == KeyEvent.VK_A) {
-            if (gamePanel.ui.slotColumn != 0) {
-                gamePanel.ui.slotColumn--;
-                gamePanel.playSoundEffect(9);
-            }
-        }
-        if (e.getKeyCode() == KeyEvent.VK_D) {
-            if (gamePanel.ui.slotColumn != 4) {
-                gamePanel.ui.slotColumn++;
-                gamePanel.playSoundEffect(9);
-            }
-        }
         if (e.getKeyCode() == KeyEvent.VK_ENTER) {
             gamePanel.player.selectItem();
         }
+
+        playerInventory(e);
     }
 
     private void optionsState(KeyEvent e) {
@@ -206,7 +184,6 @@ public class KeyHandler implements KeyListener {
 
             case KeyEvent.VK_W -> {
                 gamePanel.ui.commandNumber--;
-                gamePanel.playSoundEffect(9);
                 if (gamePanel.ui.commandNumber < 0)
                     gamePanel.ui.commandNumber = 1;
                 gamePanel.playSoundEffect(9);
@@ -214,7 +191,6 @@ public class KeyHandler implements KeyListener {
 
             case KeyEvent.VK_S -> {
                 gamePanel.ui.commandNumber++;
-                gamePanel.playSoundEffect(9);
                 if (gamePanel.ui.commandNumber > 1)
                     gamePanel.ui.commandNumber = 0;
                 gamePanel.playSoundEffect(9);
@@ -230,6 +206,102 @@ public class KeyHandler implements KeyListener {
                     gamePanel.gameState = GamePanel.GameState.title;
                     gamePanel.restart();
                 }
+            }
+        }
+    }
+
+    private void tradeState(KeyEvent e) {
+
+        if (gamePanel.ui.subState == 0) {
+
+            switch (e.getKeyCode()) {
+
+                case KeyEvent.VK_W -> {
+                    gamePanel.ui.commandNumber--;
+                    if (gamePanel.ui.commandNumber < 0)
+                        gamePanel.ui.commandNumber = 2;
+                    gamePanel.playSoundEffect(9);
+                }
+
+                case KeyEvent.VK_S -> {
+                    gamePanel.ui.commandNumber++;
+                    if (gamePanel.ui.commandNumber > 2)
+                        gamePanel.ui.commandNumber = 0;
+                    gamePanel.playSoundEffect(9);
+                }
+            }
+        }
+        else if (gamePanel.ui.subState == 1) {
+
+            npcInventory(e);
+
+            if (e.getKeyCode() == KeyEvent.VK_ESCAPE)
+                gamePanel.ui.subState = 0;
+        }
+        else if (gamePanel.ui.subState == 2) {
+
+            playerInventory(e);
+
+            if (e.getKeyCode() == KeyEvent.VK_ESCAPE)
+                gamePanel.ui.subState = 0;
+        }
+
+        if (e.getKeyCode() == KeyEvent.VK_ENTER)
+            enterPressed = true;
+    }
+
+    private void playerInventory(KeyEvent e) {
+
+        if (e.getKeyCode() == KeyEvent.VK_W) {
+            if (gamePanel.ui.playerSlotRow != 0) {
+                gamePanel.ui.playerSlotRow--;
+                gamePanel.playSoundEffect(9);
+            }
+        }
+        if (e.getKeyCode() == KeyEvent.VK_S) {
+            if (gamePanel.ui.playerSlotRow != 3) {
+                gamePanel.ui.playerSlotRow++;
+                gamePanel.playSoundEffect(9);
+            }
+        }
+        if (e.getKeyCode() == KeyEvent.VK_A) {
+            if (gamePanel.ui.playerSlotColumn != 0) {
+                gamePanel.ui.playerSlotColumn--;
+                gamePanel.playSoundEffect(9);
+            }
+        }
+        if (e.getKeyCode() == KeyEvent.VK_D) {
+            if (gamePanel.ui.playerSlotColumn != 4) {
+                gamePanel.ui.playerSlotColumn++;
+                gamePanel.playSoundEffect(9);
+            }
+        }
+    }
+
+    private void npcInventory(KeyEvent e) {
+
+        if (e.getKeyCode() == KeyEvent.VK_W) {
+            if (gamePanel.ui.npcSlotRow != 0) {
+                gamePanel.ui.npcSlotRow--;
+                gamePanel.playSoundEffect(9);
+            }
+        }
+        if (e.getKeyCode() == KeyEvent.VK_S) {
+            if (gamePanel.ui.npcSlotRow != 3) {
+                gamePanel.ui.npcSlotRow++;
+                gamePanel.playSoundEffect(9);
+            }
+        }
+        if (e.getKeyCode() == KeyEvent.VK_A) {
+            if (gamePanel.ui.npcSlotColumn != 0) {
+                gamePanel.ui.npcSlotColumn--;
+                gamePanel.playSoundEffect(9);
+            }
+        }
+        if (e.getKeyCode() == KeyEvent.VK_D) {
+            if (gamePanel.ui.npcSlotColumn != 4) {
+                gamePanel.ui.npcSlotColumn++;
+                gamePanel.playSoundEffect(9);
             }
         }
     }

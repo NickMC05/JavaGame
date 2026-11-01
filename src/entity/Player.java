@@ -19,7 +19,6 @@ public class Player extends Entity {
     public final int screenY;
     int standCounter = 0;
     public boolean attackCancelled = false;
-    public ArrayList<Entity> inventory = new ArrayList<>();
     public final int maxInventorySize = 20;
 
     public Player(GamePanel gamePanel, KeyHandler keyHandler) {
@@ -48,8 +47,11 @@ public class Player extends Entity {
     public void setDefaultValues() {
 
         // Player's starting position and states
-        worldX = gamePanel.tileSize * 23;
-        worldY = gamePanel.tileSize * 21;
+        // worldX = gamePanel.tileSize * 23;
+        // worldY = gamePanel.tileSize * 21;
+        worldX = gamePanel.tileSize * 12;
+        worldY = gamePanel.tileSize * 12;
+        gamePanel.currentMap = 1;
         speed = 4;
         direction = "down";
 
@@ -63,7 +65,7 @@ public class Player extends Entity {
         dexterity = 1;
         exp = 0;
         nextLevelExp = 5;
-        coin = 0;
+        coin = 350;
         // currentWeapon = new OBJECT_Sword_Normal(gamePanel);
         currentWeapon = new OBJECT_Axe(gamePanel);
         currentShield = new OBJECT_Shield_Wood(gamePanel);
@@ -440,7 +442,7 @@ public class Player extends Entity {
 
     public void selectItem() {
 
-        int itemIndex = gamePanel.ui.getItemIndexOnSlot();
+        int itemIndex = gamePanel.ui.getItemIndexOnSlot(gamePanel.ui.playerSlotColumn,  gamePanel.ui.playerSlotRow);
 
         if (itemIndex < inventory.size()) {
 

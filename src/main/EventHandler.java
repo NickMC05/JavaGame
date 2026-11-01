@@ -1,5 +1,7 @@
 package main;
 
+import entity.Entity;
+
 import java.awt.*;
 
 public class EventHandler {
@@ -65,6 +67,9 @@ public class EventHandler {
             // Map transition
             else if (hit(0, 10, 39, "any")) teleport(1, 12, 13);
             else if (hit(1, 12, 13, "any")) teleport(0, 10, 39);
+
+            // Merchant
+            else if (hit(1, 12, 9, "up"))   speak(gamePanel.npc[1][0]);
         }
     }
 
@@ -139,5 +144,14 @@ public class EventHandler {
         temporaryRow = row;
         canTouchEvent = false;
         gamePanel.playSoundEffect(13);
+    }
+
+    private void speak(Entity entity) {
+
+        if (gamePanel.keyHandler.enterPressed) {
+            gamePanel.gameState = GamePanel.GameState.dialogue;
+            gamePanel.player.attackCancelled = true;
+            entity.speak();
+        }
     }
 }
