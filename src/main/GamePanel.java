@@ -3,6 +3,7 @@ package main;
 import ai.PathFinder;
 import entity.Entity;
 import entity.Player;
+import environment.EnvironmentManager;
 import tile.TileManager;
 import tile_interactive.InteractiveTile;
 
@@ -52,6 +53,7 @@ public class GamePanel extends JPanel implements Runnable {
     public EventHandler eventHandler = new EventHandler(this);
     Config config = new Config(this);
     public PathFinder pathFinder = new PathFinder(this);
+    EnvironmentManager environmentManager = new EnvironmentManager(this);
     Thread gameThread;
 
     // Entity and object
@@ -94,6 +96,8 @@ public class GamePanel extends JPanel implements Runnable {
         assetSetter.setNPC();
         assetSetter.setMonster();
         assetSetter.setInteractiveTile();
+
+        environmentManager.setup();
 
         temporaryScreen = new BufferedImage(screenWidth, screenHeight, BufferedImage.TYPE_INT_ARGB);
         graphics2D = (Graphics2D) temporaryScreen.getGraphics();
@@ -286,6 +290,9 @@ public class GamePanel extends JPanel implements Runnable {
 
             // Empty entity list
             entityList.clear();
+
+            // Environment
+            environmentManager.draw(graphics2D);
 
             // UI
             ui.draw(graphics2D);
