@@ -1,6 +1,7 @@
 package main;
 
 import entity.Entity;
+import environment.Lighting;
 import object.pickupOnly.OBJECT_Coin_Bronze;
 import object.pickupOnly.OBJECT_Heart;
 import object.pickupOnly.OBJECT_ManaCrystal;
@@ -75,6 +76,7 @@ public class UI {
             case gameOver -> drawGameOverScreen();
             case transition -> drawTransition();
             case trade -> drawTradeScreen();
+            case sleep -> drawSleepScreen();
         }
     }
 
@@ -903,6 +905,34 @@ public class UI {
         }
     }
 
+    private void drawSleepScreen() {
+
+        counter++;
+
+        if (counter < 120) {
+
+            gamePanel.environmentManager.lighting.filterAlpha += 0.01f;
+
+            if (gamePanel.environmentManager.lighting.filterAlpha > 1f)
+                gamePanel.environmentManager.lighting.filterAlpha = 1f;
+        }
+        else {
+
+            gamePanel.environmentManager.lighting.filterAlpha -= 0.01f;
+
+            if (gamePanel.environmentManager.lighting.filterAlpha <= 0f) {
+
+                gamePanel.environmentManager.lighting.filterAlpha = 0f;
+                counter = 0;
+
+                gamePanel.environmentManager.lighting.dayState = Lighting.DayState.day;
+                gamePanel.environmentManager.lighting.dayCounter = 0;
+                gamePanel.gameState = GamePanel.GameState.play;
+                gamePanel.player.getPlayerImage();
+            }
+        }
+    }
+
     public int getItemIndexOnSlot(int slotColumn, int slotRow) {
 
         return slotColumn + (slotRow * 5);
@@ -921,14 +951,12 @@ public class UI {
     private int getXforCenteredText(String text) {
 
         int length = (int) graphics2D.getFontMetrics().getStringBounds(text, graphics2D).getWidth();
-        int x = (gamePanel.screenWidth / 2) - (length / 2);
-        return x;
+        return (gamePanel.screenWidth / 2) - (length / 2);
     }
 
     private int getXforAlignToRightText(String text, int tailX) {
 
         int length = (int) graphics2D.getFontMetrics().getStringBounds(text, graphics2D).getWidth();
-        int x = tailX - length;
-        return x;
+        return tailX - length;
     }
 }

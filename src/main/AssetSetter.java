@@ -4,6 +4,7 @@ import entity.NPC_Merchant;
 import entity.NPC_OldMan;
 import monster.MONSTER_GreenSlime;
 import object.consumable.OBJECT_Potion_Red;
+import object.consumable.OBJECT_Tent;
 import object.item.OBJECT_Key;
 import object.light.OBJECT_Lantern;
 import object.obstacle.OBJECT_Chest;
@@ -28,6 +29,11 @@ public class AssetSetter {
 
         int mapNumber = 0;
         int index = 0;
+
+        gamePanel.object[mapNumber][index] = new OBJECT_Tent(gamePanel);
+        gamePanel.object[mapNumber][index].worldX = gamePanel.tileSize * 15;
+        gamePanel.object[mapNumber][index].worldY = gamePanel.tileSize * 20;
+        index++;
 
         gamePanel.object[mapNumber][index] = new OBJECT_Lantern(gamePanel);
         gamePanel.object[mapNumber][index].worldX = gamePanel.tileSize * 18;

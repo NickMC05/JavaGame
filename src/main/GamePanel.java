@@ -76,7 +76,8 @@ public class GamePanel extends JPanel implements Runnable {
         options,
         gameOver,
         transition,
-        trade
+        trade,
+        sleep
     }
     public GameState gameState = GameState.title;
 
