@@ -31,6 +31,7 @@ public class KeyHandler implements KeyListener {
             case options -> optionsState(e);
             case gameOver -> gameOverState(e);
             case trade -> tradeState(e);
+            case map -> mapState(e);
         }
     }
 
@@ -85,6 +86,10 @@ public class KeyHandler implements KeyListener {
 
             // Options
             case KeyEvent.VK_ESCAPE -> gamePanel.gameState = GamePanel.GameState.options;
+
+            // Map
+            case KeyEvent.VK_M -> gamePanel.gameState = GamePanel.GameState.map;
+            case KeyEvent.VK_X -> gamePanel.map.miniMapOn = !gamePanel.map.miniMapOn;
 
             // [DEBUG]
             case KeyEvent.VK_T -> showDebugText = !showDebugText;
@@ -248,6 +253,12 @@ public class KeyHandler implements KeyListener {
 
         if (e.getKeyCode() == KeyEvent.VK_ENTER)
             enterPressed = true;
+    }
+
+    private void mapState(KeyEvent e) {
+
+        if (e.getKeyCode() == KeyEvent.VK_M)
+            gamePanel.gameState = GamePanel.GameState.play;
     }
 
     private void playerInventory(KeyEvent e) {

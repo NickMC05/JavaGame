@@ -4,6 +4,7 @@ import ai.PathFinder;
 import entity.Entity;
 import entity.Player;
 import environment.EnvironmentManager;
+import tile.Map;
 import tile.TileManager;
 import tile_interactive.InteractiveTile;
 
@@ -54,6 +55,7 @@ public class GamePanel extends JPanel implements Runnable {
     Config config = new Config(this);
     public PathFinder pathFinder = new PathFinder(this);
     EnvironmentManager environmentManager = new EnvironmentManager(this);
+    Map map = new Map(this);
     Thread gameThread;
 
     // Entity and object
@@ -77,7 +79,8 @@ public class GamePanel extends JPanel implements Runnable {
         gameOver,
         transition,
         trade,
-        sleep
+        sleep,
+        map
     }
     public GameState gameState = GameState.title;
 
@@ -243,6 +246,11 @@ public class GamePanel extends JPanel implements Runnable {
 
             ui.draw(graphics2D);
 
+        // Map screen
+        } else if (gameState == GameState.map) {
+
+            map.drawFullMapScreen(graphics2D);
+
         // Others
         } else {
 
@@ -297,6 +305,9 @@ public class GamePanel extends JPanel implements Runnable {
 
             // Environment
             environmentManager.draw(graphics2D);
+
+            // Minimap
+            map.drawMiniMap(graphics2D);
 
             // UI
             ui.draw(graphics2D);
