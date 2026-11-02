@@ -52,67 +52,26 @@ public class MONSTER_GreenSlime extends Entity {
         right2 = setup("/monster/greenslime_down_2", gamePanel.tileSize, gamePanel.tileSize);
     }
 
-    public void update() {
-
-        super.update();
-
-        int xDistance = Math.abs(worldX - gamePanel.player.worldX);
-        int yDistance = Math.abs(worldY - gamePanel.player.worldY);
-        int tileDistance = (xDistance + yDistance) / gamePanel.tileSize;
-
-        // Decide whether to chase player or not
-        if (!onPath && tileDistance < 5) {
-            int i = new Random().nextInt(2);
-            switch (i) {
-                case 0 -> onPath = false;
-                case 1 -> onPath = true;
-            }
-        }
-
-        // Stop chasing if player is too far
-        if (onPath && tileDistance > 20)
-            onPath = false;
-    }
-
     public void setAction() {
 
         if (onPath) {
 
-            int goalColumn = (gamePanel.player.worldX + gamePanel.player.solidArea.x) / gamePanel.tileSize;
-            int goalRow = (gamePanel.player.worldY + gamePanel.player.solidArea.y) / gamePanel.tileSize;
+            // Check if it stops chasing
+            checkStopChasingOrNot(gamePanel.player, 15, 100);
 
-            searchPath(goalColumn, goalRow);
+            // Search the direction to go
+            searchPath(getGoalColumn(gamePanel.player), getGoalRow(gamePanel.player));
 
             // Shoot projectile
-            int i = new Random().nextInt(100) + 1;
-            if (i > 98 && !projectile.alive && shotAvailableCounter == 30) {
-                projectile.set(worldX, worldY, direction, true, this);
-                for (int ii = 0; ii < gamePanel.projectile[1].length; ii++) {
-                    if (gamePanel.projectile[gamePanel.currentMap][ii] == null) {
-                        gamePanel.projectile[gamePanel.currentMap][ii] = projectile;
-                        break;
-                    }
-                }
-                shotAvailableCounter = 0;
-            }
+            checkShootOrNot(200, 30);
         }
         else {
 
-            // Random move
-            actionLockCounter++;
-            if (actionLockCounter == 120) {
+            // Check if it starts chasing
+            checkStartChasingOrNot(gamePanel.player,  5, 100);
 
-                Random random = new Random();
-                int number = random.nextInt(4);
-
-                switch (number) {
-                    case 0 -> direction = "up";
-                    case 1 -> direction = "down";
-                    case 2 -> direction = "left";
-                    case 3 -> direction = "right";
-                }
-                actionLockCounter = 0;
-            }
+            // Get a random direction
+            getRandomDirection();
         }
     }
 

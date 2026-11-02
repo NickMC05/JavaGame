@@ -8,6 +8,7 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Random;
 
 public class Entity {
 
@@ -113,6 +114,16 @@ public class Entity {
     public int getColumn() { return (worldX + solidArea.x) / gamePanel.tileSize; }
 
     public int getRow() { return (worldY + solidArea.y) / gamePanel.tileSize; }
+
+    public int getXdistance(Entity target) { return Math.abs(worldX - gamePanel.player.worldX); }
+
+    public int getYdistance(Entity target) { return Math.abs(worldY - gamePanel.player.worldY); }
+
+    public int getTileDistance(Entity target) { return (getXdistance(target) + getYdistance(target)) / gamePanel.tileSize; }
+
+    public int getGoalColumn(Entity target) { return (gamePanel.player.worldX + gamePanel.player.solidArea.x) / gamePanel.tileSize; }
+
+    public int getGoalRow(Entity target) { return (gamePanel.player.worldY + gamePanel.player.solidArea.y) / gamePanel.tileSize; }
 
     public void setAction() {}
 
@@ -266,6 +277,67 @@ public class Entity {
         // Projectile cooldown
         if (shotAvailableCounter < 30)
             shotAvailableCounter++;
+    }
+
+    public void checkShootOrNot(int rate, int shotInterval) {
+
+        int i = new Random().nextInt(rate);
+
+        if (i == 0 && !projectile.alive && shotAvailableCounter == shotInterval) {
+
+            projectile.set(worldX, worldY, direction, true, this);
+
+            for (int ii = 0; ii < gamePanel.projectile[1].length; ii++) {
+
+                if (gamePanel.projectile[gamePanel.currentMap][ii] == null) {
+                    gamePanel.projectile[gamePanel.currentMap][ii] = projectile;
+
+                    break;
+                }
+            }
+            shotAvailableCounter = 0;
+        }
+    }
+
+    public void checkStartChasingOrNot(Entity target, int distance, int rate) {
+
+        if (getTileDistance(target) < distance) {
+
+            int i = new Random().nextInt(rate);
+            if (i == 0)
+                onPath = true;
+        }
+    }
+
+    public void checkStopChasingOrNot(Entity target, int distance, int rate) {
+
+        if (getTileDistance(target) > distance) {
+
+            int i = new Random().nextInt(rate);
+            if (i == 0)
+                onPath = false;
+        }
+    }
+
+    public void getRandomDirection() {
+
+        actionLockCounter++;
+
+        if (actionLockCounter == 120) {
+
+            Random random = new Random();
+            int number = random.nextInt(4);
+
+            switch (number) {
+
+                case 0 -> direction = "up";
+                case 1 -> direction = "down";
+                case 2 -> direction = "left";
+                case 3 -> direction = "right";
+            }
+
+            actionLockCounter = 0;
+        }
     }
 
     public void damagePlayer(int attack) {
