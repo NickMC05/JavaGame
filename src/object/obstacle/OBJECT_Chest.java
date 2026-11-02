@@ -41,14 +41,13 @@ public class OBJECT_Chest extends Entity {
             StringBuilder stringBuilder = new StringBuilder();
             stringBuilder.append("You open the chest and find a " + loot.name + "!");
 
-            if (gamePanel.player.inventory.size() == gamePanel.player.maxInventorySize) {
+            if (!gamePanel.player.canObtainItem(loot)) {
 
                 stringBuilder.append("\n...But you can't carry anymore!");
             }
             else {
 
                 stringBuilder.append("\n You obtain the " + loot.name + "!");
-                gamePanel.player.inventory.add(loot);
                 down1 = image2;
                 opened = true;
             }

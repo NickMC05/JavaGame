@@ -17,6 +17,7 @@ public class OBJECT_Key extends Entity {
         down1 = setup("/objects/key", gamePanel.tileSize, gamePanel.tileSize);
         description = "[" + name + "]\nIt opens a door.";
         price = 100;
+        stackable = true;
     }
 
     public boolean use(Entity entity) {

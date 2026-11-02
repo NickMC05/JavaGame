@@ -388,6 +388,26 @@ public class UI {
 
             graphics2D.drawImage(entity.inventory.get(i).down1, slotX, slotY, null);
 
+            // Display amount
+            if (entity == gamePanel.player && entity.inventory.get(i).amount > 1) {
+
+                graphics2D.setFont(graphics2D.getFont().deriveFont(32F));
+                int amountX;
+                int amountY;
+
+                String string = Integer.toString(entity.inventory.get(i).amount);
+                amountX = getXforAlignToRightText(string, slotX + 44);
+                amountY = slotY + gamePanel.tileSize;
+
+                // Shadpw
+                graphics2D.setColor(new Color(60, 60, 60));
+                graphics2D.drawString(string, amountX, amountY);
+
+                // Number
+                graphics2D.setColor(Color.white);
+                graphics2D.drawString(string, amountX-3, amountY-3);
+            }
+
             slotX += slotSize;
 
             if (i == 4 || i == 9 || i == 14) {
@@ -812,16 +832,14 @@ public class UI {
                     gamePanel.gameState = GamePanel.GameState.dialogue;
                     currentDialogue = "You need more coin bro...";
                     drawDialogueScreen();
-                }
-                else if (gamePanel.player.inventory.size() == gamePanel.player.maxInventorySize) {
-                    subState = 0;
-                    gamePanel.gameState = GamePanel.GameState.dialogue;
-                    currentDialogue = "You can't carry anymore...";
-                    drawDialogueScreen();
-                }
-                else {
-                    gamePanel.player.coin -= npc.inventory.get(itemIndex).price;
-                    gamePanel.player.inventory.add(npc.inventory.get(itemIndex));
+                } else {
+                    if (gamePanel.player.canObtainItem(npc.inventory.get(itemIndex))) {
+                        gamePanel.player.coin -= npc.inventory.get(itemIndex).price;
+                    } else {
+                        subState = 0;
+                        gamePanel.gameState = GamePanel.GameState.dialogue;
+                        currentDialogue = "You can't carry anymore...";
+                    }
                 }
             }
         }
@@ -875,7 +893,10 @@ public class UI {
                 }
                 else {
                     gamePanel.player.coin += gamePanel.player.inventory.get(itemIndex).price / 2;
-                    gamePanel.player.inventory.remove(itemIndex);
+                    if (gamePanel.player.inventory.get(itemIndex).amount > 1)
+                        gamePanel.player.inventory.get(itemIndex).amount--;
+                    else
+                        gamePanel.player.inventory.remove(itemIndex);
                 }
             }
         }

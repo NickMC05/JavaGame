@@ -54,8 +54,18 @@ public class AssetSetter {
         index++;
 
         gamePanel.object[mapNumber][index] = new OBJECT_Potion_Red(gamePanel);
-        gamePanel.object[mapNumber][index].worldX = gamePanel.tileSize * 22;
-        gamePanel.object[mapNumber][index].worldY = gamePanel.tileSize * 27;
+        gamePanel.object[mapNumber][index].worldX = gamePanel.tileSize * 21;
+        gamePanel.object[mapNumber][index].worldY = gamePanel.tileSize * 20;
+        index++;
+
+        gamePanel.object[mapNumber][index] = new OBJECT_Potion_Red(gamePanel);
+        gamePanel.object[mapNumber][index].worldX = gamePanel.tileSize * 20;
+        gamePanel.object[mapNumber][index].worldY = gamePanel.tileSize * 20;
+        index++;
+
+        gamePanel.object[mapNumber][index] = new OBJECT_Potion_Red(gamePanel);
+        gamePanel.object[mapNumber][index].worldX = gamePanel.tileSize * 19;
+        gamePanel.object[mapNumber][index].worldY = gamePanel.tileSize * 20;
         index++;
 
         gamePanel.object[mapNumber][index] = new OBJECT_Heart(gamePanel);
