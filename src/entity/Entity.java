@@ -13,20 +13,15 @@ import java.util.Random;
 public class Entity {
 
     GamePanel gamePanel;
-
-    // Images
     public BufferedImage up1, up2, down1, down2, left1, left2, right1, right2;
     public BufferedImage attackUp1, attackUp2, attackDown1, attackDown2, attackLeft1, attackLeft2, attackRight1, attackRight2;
     public BufferedImage image, image2, image3;
-
-    // Collision
     public Rectangle solidArea = new Rectangle(0, 0, 48, 48);
     public Rectangle attackArea = new Rectangle(0, 0, 0, 0);
     public int solidAreaDefaultX, solidAreaDefaultY;
     public boolean collision = false;
-
-    // Dialogue
     String dialogues[] = new String[20];
+    public Entity attacker;
 
     // State
     public int worldX, worldY;
@@ -35,12 +30,13 @@ public class Entity {
     int dialogueIndex = 0;
     public boolean collisionOn = false;
     public boolean invincible = false;
-    boolean attacking = false;
+    public boolean attacking = false;
     public boolean alive = true;
     public boolean dying = false;
     boolean hpBarOn = false;
     public boolean onPath = false;
     public boolean knockBack = false;
+    public String knockBackDirection;
 
     // Counter
     public int spriteCounter = 0;
@@ -67,6 +63,8 @@ public class Entity {
     public int exp;
     public int nextLevelExp;
     public int coin;
+    public int motion1_duration;
+    public int motion2_duration;
     public Entity currentWeapon;
     public Entity currentShield;
     public Entity currentLight;
@@ -219,7 +217,7 @@ public class Entity {
             }
             else {
 
-                switch (gamePanel.player.direction) {
+                switch (knockBackDirection) {
 
                     case "up"    -> worldY -= speed;
                     case "down"  -> worldY += speed;
@@ -237,6 +235,10 @@ public class Entity {
                 }
             }
         }
+        else if (attacking) {
+
+            attacking();
+        }
         else {
 
             setAction();
@@ -251,18 +253,16 @@ public class Entity {
                     case "right" -> worldX += speed;
                 }
             }
-        }
 
-        // Switch the sprite for animation
-        spriteCounter++;
-        if (spriteCounter > 24) {
-            // TODO: refactor the hardcoded statements and magic number
-            if (spriteNumber == 1)
-                spriteNumber = 2;
-            else if (spriteNumber == 2)
-                spriteNumber = 1;
-
-            spriteCounter = 0;
+            // Switch the sprite for animation
+            spriteCounter++;
+            if (spriteCounter > 24) {
+                if (spriteNumber == 1)
+                    spriteNumber = 2;
+                else if (spriteNumber == 2)
+                    spriteNumber = 1;
+                spriteCounter = 0;
+            }
         }
 
         // Invincible timer
@@ -277,6 +277,50 @@ public class Entity {
         // Projectile cooldown
         if (shotAvailableCounter < 30)
             shotAvailableCounter++;
+    }
+
+    public void checkAttackOrNot(int rate, int straight, int horizontal) {
+
+        boolean targetInRange = false;
+        int xDistance = getXdistance(gamePanel.player);
+        int yDistance = getYdistance(gamePanel.player);
+
+        switch (direction) {
+
+            case "up":
+                if(gamePanel.player.worldY < worldY && yDistance < straight && xDistance < horizontal)
+                    targetInRange = true;
+                break;
+
+            case "down":
+                if(gamePanel.player.worldY > worldY && yDistance < straight && xDistance < horizontal)
+                    targetInRange = true;
+                break;
+
+            case "left":
+                if(gamePanel.player.worldX < worldX && xDistance < straight && yDistance < horizontal)
+                    targetInRange = true;
+                break;
+
+            case "right":
+                if(gamePanel.player.worldX > worldX && xDistance < straight && yDistance < horizontal)
+                    targetInRange = true;
+                break;
+        }
+
+        if (targetInRange) {
+
+            // Check if it initiates an attack
+            int i = new Random().nextInt(rate);
+
+            if (i == 0) {
+
+                attacking = true;
+                spriteNumber = 1;
+                spriteCounter = 0;
+                shotAvailableCounter = 0;
+            }
+        }
     }
 
     public void checkShootOrNot(int rate, int shotInterval) {
@@ -340,6 +384,78 @@ public class Entity {
         }
     }
 
+    public void attacking() {
+
+        spriteCounter++;
+
+        if (spriteCounter <= motion1_duration) {
+            spriteNumber = 1;
+        }
+        else if (spriteCounter <= motion2_duration) {
+            spriteNumber = 2;
+
+            // Save the current worldX, worldY, solidArea
+            int currentWorldX = worldX;
+            int currentWorldY = worldY;
+            int solidAreaWidth = solidArea.width;
+            int solidAreaHeight = solidArea.height;
+
+            // Adjust player's worldX/Y for the attackArea
+            switch (direction) {
+                case "up":
+                    worldY -= attackArea.height;
+                    worldX += (solidArea.width - attackArea.width) / 2;
+                    break;
+                case "down":
+                    worldY += solidArea.height;
+                    worldX += (solidArea.width - attackArea.width) / 2;
+                    break;
+                case "left":
+                    worldX -= attackArea.width;
+                    worldY += (solidArea.height - attackArea.height) / 2;
+                    break;
+                case "right":
+                    worldX += solidArea.width;
+                    worldY += (solidArea.height - attackArea.height) / 2;
+                    break;
+            }
+
+            // attackArea becomes solidArea
+            solidArea.width = attackArea.width;
+            solidArea.height = attackArea.height;
+
+            if (type == Type.monster) {
+
+                if (gamePanel.collisionChecker.checkPlayer(this))
+                    damagePlayer(attack);
+
+            // Player
+            } else {
+
+                // Check monster collision with the updated worldX, worldY, solidArea
+                int monsterIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.monster);
+                gamePanel.player.damageMonster(monsterIndex, this, attack, currentWeapon.knockBackPower);
+
+                int interactiveTileIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.interactiveTile);
+                gamePanel.player.damageInteractiveTile(interactiveTileIndex);
+
+                int projectileIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.projectile);
+                gamePanel.player.damageProjectile(projectileIndex);
+            }
+
+            // After checking collision, restore the original data
+            worldX = currentWorldX;
+            worldY = currentWorldY;
+            solidArea.width = solidAreaWidth;
+            solidArea.height = solidAreaHeight;
+        }
+        else {
+            spriteNumber = 1;
+            spriteCounter = 0;
+            attacking = false;
+        }
+    }
+
     public void damagePlayer(int attack) {
 
         gamePanel.playSoundEffect(6);
@@ -348,6 +464,14 @@ public class Entity {
         gamePanel.player.life -= damage;
 
         gamePanel.player.invincible = true;
+    }
+
+    public void setKnockBack(Entity target, Entity attacker, int knockBackPower) {
+
+        this.attacker = attacker;
+        target.knockBackDirection = attacker.direction;
+        target.speed += knockBackPower;
+        target.knockBack = true;
     }
 
     public void draw(Graphics2D graphics2D) {
@@ -361,14 +485,58 @@ public class Entity {
             worldY + gamePanel.tileSize > gamePanel.player.worldY - gamePanel.player.screenY &&
             worldY - gamePanel.tileSize < gamePanel.player.worldY + gamePanel.player.screenY) {
 
-            // Selects the sprite based on direction and animation frame
-            BufferedImage image = switch (direction) {
-                case "up"    -> spriteNumber == 1 ? up1 : up2;
-                case "down"  -> spriteNumber == 1 ? down1 : down2;
-                case "left"  -> spriteNumber == 1 ? left1 : left2;
-                case "right" -> spriteNumber == 1 ? right1 : right2;
-                default      -> down1;
-            };
+            BufferedImage image = null;
+            int tempScreenX = screenX;
+            int tempScreenY = screenY;
+
+            switch (direction) {
+
+                case "up":
+                    if (!attacking) {
+                        if (spriteNumber == 1) image = up1;
+                        if (spriteNumber == 2) image = up2;
+                    } else {
+                        tempScreenY = screenY - gamePanel.tileSize;
+                        if (spriteNumber == 1) image = attackUp1;
+                        if (spriteNumber == 2) image = attackUp2;
+                    }
+                    break;
+
+                case "down":
+                    if (!attacking) {
+                        if (spriteNumber == 1) image = down1;
+                        if (spriteNumber == 2) image = down2;
+                    } else {
+                        if (spriteNumber == 1) image = attackDown1;
+                        if (spriteNumber == 2) image = attackDown2;
+                    }
+                    break;
+
+                case "left":
+                    if (!attacking) {
+                        if (spriteNumber == 1) image = left1;
+                        if (spriteNumber == 2) image = left2;
+                    } else {
+                        tempScreenX = screenX - gamePanel.tileSize;
+                        if (spriteNumber == 1) image = attackLeft1;
+                        if (spriteNumber == 2) image = attackLeft2;
+                    }
+                    break;
+
+                case "right":
+                    if (!attacking) {
+                        if (spriteNumber == 1) image = right1;
+                        if (spriteNumber == 2) image = right2;
+                    } else {
+                        if (spriteNumber == 1) image = attackRight1;
+                        if (spriteNumber == 2) image = attackRight2;
+                    }
+                    break;
+
+                default:
+                    image = down1;
+                    break;
+            }
 
             // Monster HP bar
             if (type == Type.monster && hpBarOn) {
@@ -399,7 +567,7 @@ public class Entity {
             if (dying)
                 dyingAnimation(graphics2D);
 
-            graphics2D.drawImage(image, screenX, screenY, null);
+            graphics2D.drawImage(image, tempScreenX, tempScreenY, null);
 
             // Reset alpha
             changeAlpha(graphics2D, 1f);

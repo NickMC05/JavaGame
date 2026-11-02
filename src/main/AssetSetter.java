@@ -3,6 +3,7 @@ package main;
 import entity.NPC_Merchant;
 import entity.NPC_OldMan;
 import monster.MONSTER_GreenSlime;
+import monster.MONSTER_ORC;
 import object.consumable.OBJECT_Potion_Red;
 import object.consumable.OBJECT_Tent;
 import object.item.OBJECT_Key;
@@ -138,6 +139,11 @@ public class AssetSetter {
         gamePanel.monster[mapNumber][index] = new MONSTER_GreenSlime(gamePanel);
         gamePanel.monster[mapNumber][index].worldX = gamePanel.tileSize * 23;
         gamePanel.monster[mapNumber][index].worldY = gamePanel.tileSize * 38;
+        index++;
+
+        gamePanel.monster[mapNumber][index] = new MONSTER_ORC(gamePanel);
+        gamePanel.monster[mapNumber][index].worldX = gamePanel.tileSize * 12;
+        gamePanel.monster[mapNumber][index].worldY = gamePanel.tileSize * 33;
     }
 
     public void setInteractiveTile() {

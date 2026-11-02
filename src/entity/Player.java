@@ -55,7 +55,7 @@ public class Player extends Entity {
 
         // Player status
         level = 1;
-        maxLife = 6;
+        maxLife = 600;
         life = maxLife;
         maxMana = 4;
         mana = maxMana;
@@ -98,6 +98,8 @@ public class Player extends Entity {
     public int getAttack() {
 
         attackArea = currentWeapon.attackArea;
+        motion1_duration = currentWeapon.motion1_duration;
+        motion2_duration = currentWeapon.motion2_duration;
         return attack = strength * currentWeapon.attackValue;
     }
 
@@ -272,69 +274,6 @@ public class Player extends Entity {
         }
     }
 
-    public void attacking() {
-
-        spriteCounter++;
-
-        if (spriteCounter <= 5) {
-            spriteNumber = 1;
-        }
-        else if (spriteCounter <= 25) {
-            spriteNumber = 2;
-
-            // Save the current worldX, worldY, solidArea
-            int currentWorldX = worldX;
-            int currentWorldY = worldY;
-            int solidAreaWidth = solidArea.width;
-            int solidAreaHeight = solidArea.height;
-
-            // Adjust player's worldX/Y for the attackArea
-            switch (direction) {
-                case "up":
-                    worldY -= attackArea.height;
-                    worldX += (solidArea.width - attackArea.width) / 2;
-                    break;
-                case "down":
-                    worldY += solidArea.height;
-                    worldX += (solidArea.width - attackArea.width) / 2;
-                    break;
-                case "left":
-                    worldX -= attackArea.width;
-                    worldY += (solidArea.height - attackArea.height) / 2;
-                    break;
-                case "right":
-                    worldX += solidArea.width;
-                    worldY += (solidArea.height - attackArea.height) / 2;
-                    break;
-            }
-
-            // attackArea becomes solidArea
-            solidArea.width = attackArea.width;
-            solidArea.height = attackArea.height;
-
-            // Check monster collision with the updated worldX, worldY, solidArea
-            int monsterIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.monster);
-            damageMonster(monsterIndex, attack, currentWeapon.knockBackPower);
-
-            int interactiveTileIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.interactiveTile);
-            damageInteractiveTile(interactiveTileIndex);
-
-            int projectileIndex = gamePanel.collisionChecker.checkEntity(this, gamePanel.projectile);
-            damageProjectile(projectileIndex);
-
-            // After checking collision, restore the original data
-            worldX = currentWorldX;
-            worldY = currentWorldY;
-            solidArea.width = solidAreaWidth;
-            solidArea.height = solidAreaHeight;
-        }
-        else {
-            spriteNumber = 1;
-            spriteCounter = 0;
-            attacking = false;
-        }
-    }
-
     public void pickUpObject(int index) {
 
         if (index != 999) {
@@ -400,7 +339,7 @@ public class Player extends Entity {
         }
     }
 
-    public void damageMonster(int index, int attack, int knockBackPower) {
+    public void damageMonster(int index, Entity attacker, int attack, int knockBackPower) {
 
         if (index != 999) {
 
@@ -409,7 +348,7 @@ public class Player extends Entity {
                 gamePanel.playSoundEffect(5);
 
                 if (knockBackPower > 0)
-                    knockBack(gamePanel.monster[gamePanel.currentMap][index], knockBackPower);
+                    setKnockBack(gamePanel.monster[gamePanel.currentMap][index], attacker, knockBackPower);
 
                 int damage = Math.max(0, attack - gamePanel.monster[gamePanel.currentMap][index].defense);
                 gamePanel.monster[gamePanel.currentMap][index].life -= damage;
@@ -433,13 +372,6 @@ public class Player extends Entity {
         }
     }
 
-    public void knockBack(Entity entity, int knockBackPower) {
-
-        entity.direction = direction;
-        entity.speed += knockBackPower;
-        entity.knockBack = true;
-    }
-
     public void damageInteractiveTile(int index) {
 
         if (index != 999 && gamePanel.interactiveTile[gamePanel.currentMap][index].destructible
@@ -457,7 +389,7 @@ public class Player extends Entity {
         }
     }
 
-    private void damageProjectile(int index) {
+    public void damageProjectile(int index) {
 
         if (index != 999) {
 
