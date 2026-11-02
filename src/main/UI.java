@@ -380,7 +380,8 @@ public class UI {
 
             // Equip cursor
             if (entity.inventory.get(i) == entity.currentWeapon ||
-                    entity.inventory.get(i) == entity.currentShield) {
+                    entity.inventory.get(i) == entity.currentShield ||
+                    entity.inventory.get(i) == entity.currentLight) {
 
                 graphics2D.setColor(new Color(240, 190, 90));
                 graphics2D.fillRoundRect(slotX, slotY, gamePanel.tileSize, gamePanel.tileSize, 10, 10);
@@ -399,7 +400,7 @@ public class UI {
                 amountX = getXforAlignToRightText(string, slotX + 44);
                 amountY = slotY + gamePanel.tileSize;
 
-                // Shadpw
+                // Shadow
                 graphics2D.setColor(new Color(60, 60, 60));
                 graphics2D.drawString(string, amountX, amountY);
 

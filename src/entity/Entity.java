@@ -68,6 +68,7 @@ public class Entity {
     public int coin;
     public Entity currentWeapon;
     public Entity currentShield;
+    public Entity currentLight;
     public Projectile projectile;
 
     // Item attributes
@@ -82,6 +83,7 @@ public class Entity {
     public int knockBackPower = 0;
     public boolean stackable = false;
     public int amount = 1;
+    public int lightRadius;
 
     // Entity type
     public enum Type {
@@ -93,7 +95,8 @@ public class Entity {
         shield,
         consumable,
         pickupOnly,
-        obstacle
+        obstacle,
+        light
     }
     public Type type;
 

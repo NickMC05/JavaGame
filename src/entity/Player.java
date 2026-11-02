@@ -19,7 +19,7 @@ public class Player extends Entity {
     public final int screenY;
     int standCounter = 0;
     public boolean attackCancelled = false;
-    public final int maxInventorySize = 20;
+    public boolean lightUpdated = false;
 
     public Player(GamePanel gamePanel, KeyHandler keyHandler) {
 
@@ -489,6 +489,13 @@ public class Player extends Entity {
             else if (selectedItem.type == Type.shield) {
                 currentShield = selectedItem;
                 defense = getDefense();
+            }
+            else if (selectedItem.type == Type.light) {
+                if (currentLight == selectedItem)
+                    currentLight = null;
+                else
+                    currentLight = selectedItem;
+                lightUpdated = true;
             }
             else if (selectedItem.type == Type.consumable) {
                 if (selectedItem.use(this)) {

@@ -224,6 +224,9 @@ public class GamePanel extends JPanel implements Runnable {
                 if (interactiveTile[currentMap][i] != null)
                     interactiveTile[currentMap][i].update();
             }
+
+            // Environment
+            environmentManager.update();
         }
     }
 
