@@ -23,12 +23,18 @@ public class OBJECT_Door extends Entity {
         solidArea.height = 32;
         solidAreaDefaultX = solidArea.x;
         solidAreaDefaultY = solidArea.y;
+
+        setDialogue();
+    }
+
+    public void setDialogue() {
+
+        dialogues[0][0] = "You need a key to open this.";
     }
 
     @Override
     public void interact() {
 
-        gamePanel.gameState = GamePanel.GameState.dialogue;
-        gamePanel.ui.currentDialogue = "You need a key to open this.";
+        startDialogue(this, 0);
     }
 }

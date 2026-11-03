@@ -119,7 +119,7 @@ public class KeyHandler implements KeyListener {
     private void dialogueState(KeyEvent e) {
 
         if (e.getKeyCode() == KeyEvent.VK_ENTER)
-            gamePanel.gameState = GamePanel.GameState.play;
+            enterPressed = true;
     }
 
     private void characterState(KeyEvent e) {

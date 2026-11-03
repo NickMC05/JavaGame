@@ -71,6 +71,7 @@ public class Player extends Entity {
         getAttackImage();
         getGuardImage();
         setItems();
+        setDialogue();
     }
 
     public void setDefaultPositions() {
@@ -78,6 +79,11 @@ public class Player extends Entity {
         worldX = gamePanel.tileSize * 23;
         worldY = gamePanel.tileSize * 21;
         direction = "down";
+    }
+
+    public void setDialogue() {
+
+        dialogues[0][0] = "You are level " + level + " now!\nYou feel stronger!";
     }
 
     public void restoreStatus() {
@@ -416,7 +422,6 @@ public class Player extends Entity {
             // Play NPC dialogue
             if (index != 999) {
                 attackCancelled = true;
-                gamePanel.gameState = GamePanel.GameState.dialogue;
                 gamePanel.npc[gamePanel.currentMap][index].speak();
             }
         }
@@ -516,7 +521,8 @@ public class Player extends Entity {
 
             gamePanel.playSoundEffect(8);
             gamePanel.gameState = GamePanel.GameState.dialogue;
-            gamePanel.ui.currentDialogue = "You are level " + level + " now!\nYou feel stronger!";
+
+            startDialogue(this, 0);
         }
     }
 

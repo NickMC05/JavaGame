@@ -8,11 +8,11 @@ import object.pickupOnly.OBJECT_ManaCrystal;
 
 import java.util.Random;
 
-public class MONSTER_ORC extends Entity {
+public class MONSTER_Orc extends Entity {
 
     GamePanel gamePanel;
 
-    public MONSTER_ORC(GamePanel gamePanel) {
+    public MONSTER_Orc(GamePanel gamePanel) {
 
         super(gamePanel);
 

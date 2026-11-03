@@ -27,6 +27,8 @@ public class UI {
     int subState = 0;
     int counter = 0;
     public Entity npc;
+    int charIndex = 0;
+    String combinedText = "";
 
     public UI(GamePanel gamePanel) {
 
@@ -228,7 +230,44 @@ public class UI {
         graphics2D.setFont(graphics2D.getFont().deriveFont(Font.PLAIN, 20F));
         x += gamePanel.tileSize;
         y += gamePanel.tileSize;
+
+        if (npc.dialogues[npc.dialogueSet][npc.dialogueIndex] != null) {
+
+            // Instant show the whole dialogue text
+                // currentDialogue = npc.dialogues[npc.dialogueSet][npc.dialogueIndex];
+
+            char characters[] = npc.dialogues[npc.dialogueSet][npc.dialogueIndex].toCharArray();
+
+            if (charIndex < characters.length) {
+
+                gamePanel.playSoundEffect(17);
+                String string = String.valueOf(characters[charIndex]);
+                combinedText = combinedText + string;
+                currentDialogue = combinedText;
+
+                charIndex++;
+            }
+
+            if (gamePanel.keyHandler.enterPressed) {
+
+                charIndex = 0;
+                combinedText = "";
+
+                if (gamePanel.gameState == GamePanel.GameState.dialogue) {
+
+                    npc.dialogueIndex++;
+                    gamePanel.keyHandler.enterPressed = false;
+                }
+            }
+        } else {
+            npc.dialogueIndex = 0;
+
+            if (gamePanel.gameState == GamePanel.GameState.dialogue)
+                gamePanel.gameState = GamePanel.GameState.play;
+        }
+
         for (String line : currentDialogue.split("\n")) {
+
             graphics2D.drawString(line, x, y);
             y += 40;
         }
@@ -752,6 +791,7 @@ public class UI {
 
     private void trade_select() {
 
+        npc.dialogueSet = 0;
         drawDialogueScreen();
 
         // Draw window
@@ -785,8 +825,7 @@ public class UI {
             graphics2D.drawString(">", x - 24, y);
             if (gamePanel.keyHandler.enterPressed) {
                 commandNumber = 0;
-                gamePanel.gameState = GamePanel.GameState.dialogue;
-                currentDialogue = "Cya!";
+                npc.startDialogue(npc, 1);
             }
         }
     }
@@ -833,16 +872,13 @@ public class UI {
             if (gamePanel.keyHandler.enterPressed) {
                 if (npc.inventory.get(itemIndex).price > gamePanel.player.coin) {
                     subState = 0;
-                    gamePanel.gameState = GamePanel.GameState.dialogue;
-                    currentDialogue = "You need more coin bro...";
-                    drawDialogueScreen();
+                    npc.startDialogue(npc, 2);
                 } else {
                     if (gamePanel.player.canObtainItem(npc.inventory.get(itemIndex))) {
                         gamePanel.player.coin -= npc.inventory.get(itemIndex).price;
                     } else {
                         subState = 0;
-                        gamePanel.gameState = GamePanel.GameState.dialogue;
-                        currentDialogue = "You can't carry anymore...";
+                        npc.startDialogue(npc, 3);
                     }
                 }
             }
@@ -892,8 +928,7 @@ public class UI {
                     commandNumber = 0;
                     subState = 0;
                     gamePanel.gameState = GamePanel.GameState.dialogue;
-                    currentDialogue = "You can't sell equipped item...";
-                    drawDialogueScreen();
+                    npc.startDialogue(npc, 4);
                 }
                 else {
                     gamePanel.player.coin += gamePanel.player.inventory.get(itemIndex).price / 2;

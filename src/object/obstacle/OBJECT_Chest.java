@@ -30,35 +30,36 @@ public class OBJECT_Chest extends Entity {
     public void setLoot(Entity loot) {
 
         this.loot = loot;
+
+        setDialogue();
+    }
+
+    public void setDialogue() {
+
+        dialogues[0][0] = "You open the chest and find a " + loot.name + "!\n...But you can't carry anymore!";
+
+        dialogues[1][0] = "You open the chest and find a " + loot.name + "!\n You obtain the " + loot.name + "!";
+
+        dialogues[2][0] = "It's empty...";
     }
 
     public void interact() {
-
-        gamePanel.gameState = GamePanel.GameState.dialogue;
 
         if (!opened) {
 
             gamePanel.playSoundEffect(3);
 
-            StringBuilder stringBuilder = new StringBuilder();
-            stringBuilder.append("You open the chest and find a " + loot.name + "!");
-
             if (!gamePanel.player.canObtainItem(loot)) {
-
-                stringBuilder.append("\n...But you can't carry anymore!");
+                startDialogue(this, 0);
             }
             else {
-
-                stringBuilder.append("\n You obtain the " + loot.name + "!");
+                startDialogue(this, 1);
                 down1 = image2;
                 opened = true;
             }
-
-            gamePanel.ui.currentDialogue = stringBuilder.toString();
         }
         else {
-
-            gamePanel.ui.currentDialogue = "It's empty...";
+            startDialogue(this, 2);
         }
     }
 }

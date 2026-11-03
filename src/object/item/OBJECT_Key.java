@@ -20,15 +20,20 @@ public class OBJECT_Key extends Entity {
         stackable = true;
     }
 
-    public boolean use(Entity entity) {
+    public void setDialogue() {
 
-        gamePanel.gameState = GamePanel.GameState.dialogue;
+        dialogues[0][0] = "You use the " + name + " and open the door";
+
+        dialogues[1][0] = "What are you doing?";
+    }
+
+    public boolean use(Entity entity) {
 
         int objectIndex = getDetected(entity, gamePanel.object, "Door");
 
         if (objectIndex != 999) {
 
-            gamePanel.ui.currentDialogue = "You use the " + name + " and open the door";
+            startDialogue(this, 0);
             gamePanel.playSoundEffect(3);
             gamePanel.object[gamePanel.currentMap][objectIndex] = null;
 
@@ -36,7 +41,7 @@ public class OBJECT_Key extends Entity {
         }
         else {
 
-            gamePanel.ui.currentDialogue = "What are you doing?";
+            startDialogue(this, 1);
 
             return false;
         }

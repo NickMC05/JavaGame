@@ -8,6 +8,7 @@ public class EventHandler {
 
     GamePanel gamePanel;
     EventRectangle eventRectangle[][][];
+    Entity eventMaster;
 
     int previousEventX, previousEventY;
     boolean canTouchEvent = true;
@@ -16,8 +17,8 @@ public class EventHandler {
     public EventHandler(GamePanel gamePanel) {
 
         this.gamePanel = gamePanel;
-
         eventRectangle = new EventRectangle[gamePanel.maxMap][gamePanel.maxWorldColumns][gamePanel.maxWorldRows];
+        eventMaster = new Entity(gamePanel);
 
         int map = 0;
         int column = 0;
@@ -43,6 +44,17 @@ public class EventHandler {
                 }
             }
         }
+
+        setDialogue();
+    }
+
+    public void setDialogue() {
+
+        eventMaster.dialogues[0][0] = "You fall into a pit!";
+
+        eventMaster.dialogues[1][0] = "You drink the water.\nYour life has been recovered.\n(The progress has been saved)";
+
+        eventMaster.dialogues[1][1] = "The water tastes better than Aqua.";
     }
 
     public void checkEvent() {
@@ -113,7 +125,7 @@ public class EventHandler {
 
         gamePanel.gameState = gameState;
         gamePanel.playSoundEffect(6);
-        gamePanel.ui.currentDialogue = "You fall into a pit!";
+        eventMaster.startDialogue(eventMaster, 0);
         gamePanel.player.life -= 1;
 
         canTouchEvent = false;
@@ -126,7 +138,7 @@ public class EventHandler {
             gamePanel.gameState = gameState;
             gamePanel.player.attackCancelled = true;
             gamePanel.playSoundEffect(2);
-            gamePanel.ui.currentDialogue = "You drink the water.\nYour life has been recovered.\n(The progress has been saved)";
+            eventMaster.startDialogue(eventMaster, 1);
             gamePanel.player.life = gamePanel.player.maxLife;
             gamePanel.player.mana = gamePanel.player.maxMana;
             gamePanel.assetSetter.setMonster();

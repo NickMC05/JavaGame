@@ -22,10 +22,14 @@ public class OBJECT_Potion_Red extends Entity {
         stackable = true;
     }
 
+    public void setDialogue() {
+
+        dialogues[0][0] = "You drink the " + name + "!\nYour life has been recovered by " + value + ".";
+    }
+
     public boolean use(Entity entity) {
 
-        gamePanel.gameState = GamePanel.GameState.dialogue;
-        gamePanel.ui.currentDialogue = "You drink the " + name + "!\nYour life has been recovered by " + value + ".";
+        startDialogue(this, 0);
 
         entity.life += value;
 

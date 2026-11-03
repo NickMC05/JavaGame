@@ -21,14 +21,15 @@ public class Entity {
     public Rectangle attackArea = new Rectangle(0, 0, 0, 0);
     public int solidAreaDefaultX, solidAreaDefaultY;
     public boolean collision = false;
-    String dialogues[] = new String[20];
+    public String dialogues[][] = new String[20][20];
     public Entity attacker;
 
     // State
     public int worldX, worldY;
     public String direction = "down";
     public int spriteNumber = 1;
-    int dialogueIndex = 0;
+    public int dialogueSet = 0;
+    public int dialogueIndex = 0;
     public boolean collisionOn = false;
     public boolean invincible = false;
     public boolean attacking = false;
@@ -131,28 +132,42 @@ public class Entity {
 
     public int getGoalRow(Entity target) { return (gamePanel.player.worldY + gamePanel.player.solidArea.y) / gamePanel.tileSize; }
 
+    public void resetCounter() {
+
+        spriteCounter = 0;
+        actionLockCounter = 0;
+        invincibleCounter = 0;
+        shotAvailableCounter = 0;
+        dyingCounter = 0;
+        hpBarCounter = 0;
+        knockBackCounter = 0;
+        guardCounter = 0;
+        offBalanceCounter = 0;
+    }
+
     public void setLoot(Entity loot) {}
 
     public void setAction() {}
 
     public void damageReaction() {}
 
-    public void speak() {
+    public void speak() {}
 
-        if (dialogues[dialogueIndex] == null)
-            dialogueIndex = 0;
+    public void facePlayer() {
 
-        // Update UI dialogue text
-        gamePanel.ui.currentDialogue = dialogues[dialogueIndex];
-        dialogueIndex++;
-
-        // Look at player
         switch (gamePanel.player.direction) {
             case "up"    -> direction = "down";
             case "down"  -> direction = "up";
             case "left"  -> direction = "right";
             case "right" -> direction = "left";
         }
+    }
+
+    public void startDialogue(Entity entity, int setNumber) {
+
+        gamePanel.gameState = GamePanel.GameState.dialogue;
+        gamePanel.ui.npc = entity;
+        dialogueSet = setNumber;
     }
 
     public void interact() {}
