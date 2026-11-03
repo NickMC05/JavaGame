@@ -41,6 +41,8 @@ public class Entity {
     public boolean guarding = false;
     public boolean transparent = false;
     public boolean offBalance = false;
+    public Entity loot;
+    public boolean opened = false;
 
     // Counter
     public int spriteCounter = 0;
@@ -128,6 +130,8 @@ public class Entity {
     public int getGoalColumn(Entity target) { return (gamePanel.player.worldX + gamePanel.player.solidArea.x) / gamePanel.tileSize; }
 
     public int getGoalRow(Entity target) { return (gamePanel.player.worldY + gamePanel.player.solidArea.y) / gamePanel.tileSize; }
+
+    public void setLoot(Entity loot) {}
 
     public void setAction() {}
 

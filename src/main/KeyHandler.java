@@ -56,6 +56,11 @@ public class KeyHandler implements KeyListener {
                     gamePanel.gameState = GamePanel.GameState.play;
                     gamePanel.playMusic(0);
                 }
+                else if (gamePanel.ui.commandNumber == 1) {
+                    gamePanel.saveLoad.load();
+                    gamePanel.gameState = GamePanel.GameState.play;
+                    gamePanel.playMusic(0);
+                }
                 else if (gamePanel.ui.commandNumber == 2)
                     System.exit(0);
             }

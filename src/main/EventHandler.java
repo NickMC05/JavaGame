@@ -116,9 +116,6 @@ public class EventHandler {
         gamePanel.ui.currentDialogue = "You fall into a pit!";
         gamePanel.player.life -= 1;
 
-        // One-time event only
-        // eventRectangle[column][row].eventDone = true;
-
         canTouchEvent = false;
     }
 
@@ -129,10 +126,11 @@ public class EventHandler {
             gamePanel.gameState = gameState;
             gamePanel.player.attackCancelled = true;
             gamePanel.playSoundEffect(2);
-            gamePanel.ui.currentDialogue = "You drink the water.\nYour life has been recovered.";
+            gamePanel.ui.currentDialogue = "You drink the water.\nYour life has been recovered.\n(The progress has been saved)";
             gamePanel.player.life = gamePanel.player.maxLife;
             gamePanel.player.mana = gamePanel.player.maxMana;
             gamePanel.assetSetter.setMonster();
+            gamePanel.saveLoad.save();
         }
     }
 

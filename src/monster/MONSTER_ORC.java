@@ -101,14 +101,13 @@ public class MONSTER_ORC extends Entity {
     public void checkDrop() {
 
         // Cast a die
-        int i = new Random().nextInt(5);
+        int i = new Random().nextInt(4);
 
         // Set the monster drop
         switch (i) {
             case 0, 1 -> dropItem(new OBJECT_Coin_Bronze(gamePanel));
             case 2    -> dropItem(new OBJECT_Heart(gamePanel));
             case 3    -> dropItem(new OBJECT_ManaCrystal(gamePanel));
-            // case 4    -> dropItem(new OBJ_Slime_Staff(gamePanel));
         }
     }
 }

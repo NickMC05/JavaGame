@@ -101,14 +101,26 @@ public class AssetSetter {
         gamePanel.object[mapNumber][index].worldY = gamePanel.tileSize * 12;
         index++;
 
-        gamePanel.object[mapNumber][index] = new OBJECT_Chest(gamePanel, new OBJECT_Key(gamePanel));
+        gamePanel.object[mapNumber][index] = new OBJECT_Chest(gamePanel);
+        gamePanel.object[mapNumber][index].setLoot(new OBJECT_Key(gamePanel));
         gamePanel.object[mapNumber][index].worldX = gamePanel.tileSize * 30;
         gamePanel.object[mapNumber][index].worldY = gamePanel.tileSize * 29;
+        index++;
+
+        gamePanel.object[mapNumber][index] = new OBJECT_Chest(gamePanel);
+        gamePanel.object[mapNumber][index].setLoot(new OBJECT_Tent(gamePanel));
+        gamePanel.object[mapNumber][index].worldX = gamePanel.tileSize * 17;
+        gamePanel.object[mapNumber][index].worldY = gamePanel.tileSize * 20;
+        index++;
+
+        gamePanel.object[mapNumber][index] = new OBJECT_Chest(gamePanel);
+        gamePanel.object[mapNumber][index].setLoot(new OBJECT_Potion_Red(gamePanel));
+        gamePanel.object[mapNumber][index].worldX = gamePanel.tileSize * 16;
+        gamePanel.object[mapNumber][index].worldY = gamePanel.tileSize * 20;
     }
 
     public void setNPC() {
 
-        int mapNum = 0;
         int mapNumber = 0;
 
         gamePanel.npc[mapNumber][0] = new NPC_OldMan(gamePanel);

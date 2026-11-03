@@ -6,14 +6,11 @@ import main.GamePanel;
 public class OBJECT_Chest extends Entity {
 
     GamePanel gamePanel;
-    Entity loot;
-    boolean opened = false;
 
-    public OBJECT_Chest(GamePanel gamePanel, Entity loot) {
+    public OBJECT_Chest(GamePanel gamePanel) {
 
         super(gamePanel);
         this.gamePanel = gamePanel;
-        this.loot = loot;
 
         type = Type.obstacle;
         name = "Chest";
@@ -28,6 +25,11 @@ public class OBJECT_Chest extends Entity {
         solidArea.height = 32;
         solidAreaDefaultX = solidArea.x;
         solidAreaDefaultY = solidArea.y;
+    }
+
+    public void setLoot(Entity loot) {
+
+        this.loot = loot;
     }
 
     public void interact() {
