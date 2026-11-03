@@ -38,10 +38,6 @@ public class Player extends Entity {
         solidAreaDefaultY = solidArea.y;
 
         setDefaultValues();
-        getImage();
-        getAttackImage();
-        getGuardImage();
-        setItems();
     }
 
     public void setDefaultValues() {
@@ -66,9 +62,15 @@ public class Player extends Entity {
         coin = 350;
         currentWeapon = new OBJECT_Sword_Normal(gamePanel);
         currentShield = new OBJECT_Shield_Wood(gamePanel);
+        currentLight = null;
         projectile = new OBJECT_Fireball(gamePanel);
         attack = getAttack();
         defense = getDefense();
+
+        getImage();
+        getAttackImage();
+        getGuardImage();
+        setItems();
     }
 
     public void setDefaultPositions() {
@@ -78,12 +80,16 @@ public class Player extends Entity {
         direction = "down";
     }
 
-    public void restoreLifeAndMan() {
+    public void restoreStatus() {
 
         life = maxLife;
         mana = maxMana;
         invincible = false;
         transparent = false;
+        attacking = false;
+        guarding = false;
+        knockBack = false;
+        lightUpdated = true;
     }
 
     public void setItems() {

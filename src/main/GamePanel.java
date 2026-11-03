@@ -117,22 +117,20 @@ public class GamePanel extends JPanel implements Runnable {
         gameThread.start();
     }
 
-    public void retry() {
+    public void resetGame(boolean restart) {
 
         player.setDefaultPositions();
-        player.restoreLifeAndMan();
+        player.restoreStatus();
         assetSetter.setNPC();
         assetSetter.setMonster();
-    }
 
-    public void restart() {
+        if (restart) {
 
-        player.setDefaultValues();
-        player.setItems();
-        assetSetter.setObject();
-        assetSetter.setNPC();
-        assetSetter.setMonster();
-        assetSetter.setInteractiveTile();
+            player.setDefaultValues();
+            assetSetter.setObject();
+            assetSetter.setInteractiveTile();
+            environmentManager.lighting.resetDay();
+        }
     }
 
     public void setFullScreen() {

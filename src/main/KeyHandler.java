@@ -207,12 +207,12 @@ public class KeyHandler implements KeyListener {
             case KeyEvent.VK_ENTER -> {
                 if (gamePanel.ui.commandNumber == 0) {
                     gamePanel.gameState = GamePanel.GameState.play;
-                    gamePanel.retry();
+                    gamePanel.resetGame(false);
                     gamePanel.playMusic(0);
                 }
                 else if (gamePanel.ui.commandNumber == 1) {
                     gamePanel.gameState = GamePanel.GameState.title;
-                    gamePanel.restart();
+                    gamePanel.resetGame(true);
                 }
             }
         }

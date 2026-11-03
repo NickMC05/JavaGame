@@ -497,10 +497,12 @@ public class Entity {
                     offBalance = true;
                     spriteCounter -= 60;
                 }
-
                 // Normal guard
-                damage /= 3;
-                gamePanel.playSoundEffect(15);
+                else {
+
+                    damage /= 3;
+                    gamePanel.playSoundEffect(15);
+                }
             }
             else {
 

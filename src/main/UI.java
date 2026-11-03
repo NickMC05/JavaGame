@@ -679,6 +679,7 @@ public class UI {
             if (gamePanel.keyHandler.enterPressed) {
                 subState = 0;
                 commandNumber = 4;
+                gamePanel.resetGame(true);
             }
         }
     }
