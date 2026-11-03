@@ -8,6 +8,8 @@ import java.awt.*;
 
 public class OBJECT_Fireball extends Projectile {
 
+    public static final String objectName = "Fireball";
+
     GamePanel gamePanel;
 
     public OBJECT_Fireball(GamePanel gamePanel) {
@@ -15,7 +17,7 @@ public class OBJECT_Fireball extends Projectile {
         super(gamePanel);
         this.gamePanel = gamePanel;
 
-        name = "Fireball";
+        name = objectName;
         speed = 10;
         maxLife = 80;
         life = maxLife;

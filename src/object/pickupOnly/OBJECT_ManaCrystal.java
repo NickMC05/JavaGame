@@ -5,6 +5,8 @@ import main.GamePanel;
 
 public class OBJECT_ManaCrystal extends Entity {
 
+    public static final String objectName = "Mana Crystal";
+
     GamePanel gamePanel;
 
     public OBJECT_ManaCrystal(GamePanel gamePanel) {
@@ -13,7 +15,7 @@ public class OBJECT_ManaCrystal extends Entity {
         this.gamePanel = gamePanel;
 
         type = Type.pickupOnly;
-        name = "Mana Crystal";
+        name = objectName;
         value = 1;
         down1 = setup("/objects/manacrystal_full", gamePanel.tileSize, gamePanel.tileSize);
         image = setup("/objects/manacrystal_full", gamePanel.tileSize, gamePanel.tileSize);

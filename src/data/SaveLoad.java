@@ -28,33 +28,6 @@ public class SaveLoad {
         this.gamePanel = gamePanel;
     }
 
-    public Entity getObject(String itemName) {
-
-        Entity object = null;
-
-        switch (itemName) {
-
-            case "Woodcutter's Axe" -> object = new OBJECT_Axe(gamePanel);
-            case "Boots"            -> object = new OBJECT_Boots(gamePanel);
-            case "Normal Sword"     -> object = new OBJECT_Sword_Normal(gamePanel);
-            case "Key"              -> object = new OBJECT_Key(gamePanel);
-            case "Lantern"          -> object = new OBJECT_Lantern(gamePanel);
-            case "Red Potion"       -> object = new OBJECT_Potion_Red(gamePanel);
-            case "Blue Shield"      -> object = new OBJECT_Shield_Blue(gamePanel);
-            case "Wood Shield"      -> object = new OBJECT_Shield_Wood(gamePanel);
-            case "Tent"             -> object = new OBJECT_Tent(gamePanel);
-            case "Door"             -> object = new OBJECT_Door(gamePanel);
-            case "Chest"            -> object = new OBJECT_Chest(gamePanel);
-            case "Bronze Coin"      -> object = new OBJECT_Coin_Bronze(gamePanel);
-            case "Heart"            -> object = new OBJECT_Heart(gamePanel);
-            case "Mana Crystal"     -> object = new OBJECT_ManaCrystal(gamePanel);
-
-            default                 -> System.out.println("Object not found: " + itemName);
-        }
-
-        return object;
-    }
-
     public void save() {
 
         try {
@@ -143,7 +116,7 @@ public class SaveLoad {
             // Player inventory
             gamePanel.player.inventory.clear();
             for (int i = 0; i < dataStorage.itemNames.size(); i++) {
-                gamePanel.player.inventory.add(getObject(dataStorage.itemNames.get(i)));
+                gamePanel.player.inventory.add(gamePanel.entityGenerator.getObject(dataStorage.itemNames.get(i)));
                 gamePanel.player.inventory.get(i).amount = dataStorage.itemAmounts.get(i);
             }
 
@@ -165,12 +138,12 @@ public class SaveLoad {
                     }
                     else {
 
-                        gamePanel.object[mapNumber][i] = getObject(dataStorage.mapObjectNames[mapNumber][i]);
+                        gamePanel.object[mapNumber][i] = gamePanel.entityGenerator.getObject(dataStorage.mapObjectNames[mapNumber][i]);
                         gamePanel.object[mapNumber][i].worldX = dataStorage.mapObjectWorldX[mapNumber][i];
                         gamePanel.object[mapNumber][i].worldY = dataStorage.mapObjectWorldY[mapNumber][i];
 
                         if (dataStorage.mapObjectLootNames[mapNumber][i] != null)
-                            gamePanel.object[mapNumber][i].loot = getObject(dataStorage.mapObjectNames[mapNumber][i]);
+                            gamePanel.object[mapNumber][i].loot = gamePanel.entityGenerator.getObject(dataStorage.mapObjectNames[mapNumber][i]);
 
                         gamePanel.object[mapNumber][i].opened = dataStorage.mapObjectOpened[mapNumber][i];
 

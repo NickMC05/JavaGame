@@ -5,6 +5,8 @@ import main.GamePanel;
 
 public class OBJECT_Chest extends Entity {
 
+    public static final String objectName = "Chest";
+
     GamePanel gamePanel;
 
     public OBJECT_Chest(GamePanel gamePanel) {
@@ -13,7 +15,7 @@ public class OBJECT_Chest extends Entity {
         this.gamePanel = gamePanel;
 
         type = Type.obstacle;
-        name = "Chest";
+        name = objectName;
         image = setup("/objects/chest", gamePanel.tileSize, gamePanel.tileSize);
         image2 = setup("/objects/chest_opened", gamePanel.tileSize, gamePanel.tileSize);
         down1 = image;

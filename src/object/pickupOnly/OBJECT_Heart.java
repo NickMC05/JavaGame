@@ -5,6 +5,8 @@ import main.GamePanel;
 
 public class OBJECT_Heart extends Entity {
 
+    public static final String objectName = "Heart";
+
     GamePanel gamePanel;
 
     public OBJECT_Heart(GamePanel gamePanel) {
@@ -13,7 +15,7 @@ public class OBJECT_Heart extends Entity {
         this.gamePanel = gamePanel;
 
         type = Type.pickupOnly;
-        name = "Heart";
+        name = objectName;
         value = 2;
         down1 = setup("/objects/heart_full", gamePanel.tileSize, gamePanel.tileSize);
 

@@ -5,6 +5,8 @@ import main.GamePanel;
 
 public class OBJECT_Door extends Entity {
 
+    public static final String objectName = "Door";
+
     GamePanel gamePanel;
 
     public OBJECT_Door(GamePanel gamePanel) {
@@ -13,7 +15,7 @@ public class OBJECT_Door extends Entity {
         this.gamePanel = gamePanel;
 
         type = Type.obstacle;
-        name = "Door";
+        name = objectName;
         down1 = setup("/objects/door", gamePanel.tileSize, gamePanel.tileSize);
         collision = true;
 

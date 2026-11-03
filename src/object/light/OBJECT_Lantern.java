@@ -5,12 +5,14 @@ import main.GamePanel;
 
 public class OBJECT_Lantern extends Entity {
 
+    public static final String objectName = "Lantern";
+
     public OBJECT_Lantern(GamePanel gamePanel) {
 
         super(gamePanel);
 
         type = Type.light;
-        name = "Lantern";
+        name = objectName;
         down1 = setup("/objects/lantern", gamePanel.tileSize, gamePanel.tileSize);
         description = "[" + name + "]\nIlluminates your\nsurroundings.";
         price = 200;

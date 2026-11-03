@@ -5,12 +5,14 @@ import main.GamePanel;
 
 public class OBJECT_Axe extends Entity {
 
+    public static final String objectName = "Woodcutter's Axe";
+
     public OBJECT_Axe(GamePanel gamePanel) {
 
         super(gamePanel);
 
         type = Type.axe;
-        name = "Woodcutter's Axe";
+        name = objectName;
         down1 = setup("/objects/axe", gamePanel.tileSize, gamePanel.tileSize);
         attackValue = 2;
         attackArea.width = 30;

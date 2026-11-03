@@ -3,6 +3,7 @@ package main;
 import ai.PathFinder;
 import data.SaveLoad;
 import entity.Entity;
+import entity.EntityGenerator;
 import entity.Player;
 import environment.EnvironmentManager;
 import tile.Map;
@@ -58,6 +59,7 @@ public class GamePanel extends JPanel implements Runnable {
     EnvironmentManager environmentManager = new EnvironmentManager(this);
     Map map = new Map(this);
     SaveLoad saveLoad = new SaveLoad(this);
+    public EntityGenerator entityGenerator = new EntityGenerator(this);
     Thread gameThread;
 
     // Entity and object

@@ -5,6 +5,8 @@ import main.GamePanel;
 
 public class OBJECT_Key extends Entity {
 
+    public static final String objectName = "Key";
+
     GamePanel gamePanel;
 
     public OBJECT_Key(GamePanel gamePanel) {
@@ -13,7 +15,7 @@ public class OBJECT_Key extends Entity {
         this.gamePanel = gamePanel;
 
         type = Type.consumable;
-        name = "Key";
+        name = objectName;
         down1 = setup("/objects/key", gamePanel.tileSize, gamePanel.tileSize);
         description = "[" + name + "]\nIt opens a door.";
         price = 100;

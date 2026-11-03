@@ -5,6 +5,8 @@ import main.GamePanel;
 
 public class OBJECT_Potion_Red extends Entity {
 
+    public static final String objectName = "Red Potion";
+
     GamePanel gamePanel;
 
     public OBJECT_Potion_Red(GamePanel gamePanel) {
@@ -14,7 +16,7 @@ public class OBJECT_Potion_Red extends Entity {
         this.gamePanel = gamePanel;
 
         type = Type.consumable;
-        name = "Red Potion";
+        name = objectName;
         value = 5;
         down1 = setup("/objects/potion_red", gamePanel.tileSize, gamePanel.tileSize);
         description = "[" + name + "]\nHeals your life by " + value + ".";
