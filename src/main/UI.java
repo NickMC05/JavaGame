@@ -928,7 +928,7 @@ public class UI {
                 gamePanel.environmentManager.lighting.dayState = Lighting.DayState.day;
                 gamePanel.environmentManager.lighting.dayCounter = 0;
                 gamePanel.gameState = GamePanel.GameState.play;
-                gamePanel.player.getPlayerImage();
+                gamePanel.player.getImage();
             }
         }
     }

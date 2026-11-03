@@ -10,7 +10,6 @@ import object.weapons.OBJECT_Sword_Normal;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.util.ArrayList;
 
 public class Player extends Entity {
 
@@ -39,8 +38,9 @@ public class Player extends Entity {
         solidAreaDefaultY = solidArea.y;
 
         setDefaultValues();
-        getPlayerImage();
-        getPlayerAttackImage();
+        getImage();
+        getAttackImage();
+        getGuardImage();
         setItems();
     }
 
@@ -55,7 +55,7 @@ public class Player extends Entity {
 
         // Player status
         level = 1;
-        maxLife = 600;
+        maxLife = 20;
         life = maxLife;
         maxMana = 4;
         mana = maxMana;
@@ -64,7 +64,6 @@ public class Player extends Entity {
         exp = 0;
         nextLevelExp = 5;
         coin = 350;
-        // currentWeapon = new OBJECT_Sword_Normal(gamePanel);
         currentWeapon = new OBJECT_Sword_Normal(gamePanel);
         currentShield = new OBJECT_Shield_Wood(gamePanel);
         projectile = new OBJECT_Fireball(gamePanel);
@@ -84,6 +83,7 @@ public class Player extends Entity {
         life = maxLife;
         mana = maxMana;
         invincible = false;
+        transparent = false;
     }
 
     public void setItems() {
@@ -105,7 +105,7 @@ public class Player extends Entity {
 
     public int getDefense() { return defense = dexterity * currentShield.defenseValue; }
 
-    public void getPlayerImage() {
+    public void getImage() {
 
         up1 = setup("/player/boy_up_1", gamePanel.tileSize, gamePanel.tileSize);
         up2 = setup("/player/boy_up_2", gamePanel.tileSize, gamePanel.tileSize);
@@ -129,7 +129,7 @@ public class Player extends Entity {
         right2 = image;
     }
 
-    public void getPlayerAttackImage() {
+    public void getAttackImage() {
 
         if (currentWeapon.type == Type.sword) {
             attackUp1 = setup("/player/boy_attack_up_1", gamePanel.tileSize, gamePanel.tileSize * 2);
@@ -153,11 +153,63 @@ public class Player extends Entity {
         }
     }
 
+    public void getGuardImage() {
+
+        guardUp = setup("/player/boy_guard_up", gamePanel.tileSize, gamePanel.tileSize);
+        guardDown = setup("/player/boy_guard_down", gamePanel.tileSize, gamePanel.tileSize);
+        guardLeft = setup("/player/boy_guard_left", gamePanel.tileSize, gamePanel.tileSize);
+        guardRight = setup("/player/boy_guard_right", gamePanel.tileSize, gamePanel.tileSize);
+    }
+
     public void update() {
 
+        // Knockback effect
+        if (knockBack) {
+
+            // Check collision
+            collisionOn = false;
+            gamePanel.collisionChecker.checkTile(this);
+            gamePanel.collisionChecker.checkObject(this, true);
+            gamePanel.collisionChecker.checkEntity(this, gamePanel.npc);
+            gamePanel.collisionChecker.checkEntity(this, gamePanel.monster);
+
+            // Check interactive tile collision
+            gamePanel.collisionChecker.checkEntity(this, gamePanel.interactiveTile);
+
+            if (collisionOn) {
+
+                knockBackCounter = 0;
+                knockBack = false;
+                speed = defaultSpeed;
+            }
+            else {
+
+                switch (knockBackDirection) {
+
+                    case "up"    -> worldY -= speed;
+                    case "down"  -> worldY += speed;
+                    case "left"  -> worldX -= speed;
+                    case "right" -> worldX += speed;
+                }
+
+                knockBackCounter++;
+
+                if (knockBackCounter == 10) {
+
+                    knockBackCounter = 0;
+                    knockBack = false;
+                    speed = defaultSpeed;
+                }
+            }
+        }
         // Player attack
-        if (attacking) {
+        else if (attacking) {
             attacking();
+        }
+        // Player guard
+        else if (keyHandler.spacePressed) {
+            guarding = true;
+            guardCounter++;
         }
         // Player input
         else if (keyHandler.upPressed || keyHandler.downPressed ||
@@ -210,6 +262,8 @@ public class Player extends Entity {
 
             attackCancelled = false;
             keyHandler.enterPressed = false;
+            guarding = false;
+            guardCounter = 0;
 
             // Movement animation
             spriteCounter++;
@@ -227,6 +281,9 @@ public class Player extends Entity {
                 spriteNumber = 1;
                 standCounter = 0;
             }
+
+            guarding = false;
+            guardCounter = 0;
         }
 
         // Shoot projectile
@@ -254,11 +311,20 @@ public class Player extends Entity {
         // Invincibility timer
         if (invincible && ++invincibleCounter > 60) {
             invincible = false;
+            transparent = false;
             invincibleCounter = 0;
         }
 
         if (shotAvailableCounter < 30)
             shotAvailableCounter++;
+
+        if (offBalance) {
+            offBalanceCounter++;
+            if (offBalanceCounter > 60) {
+                offBalance = false;
+                offBalanceCounter = 0;
+            }
+        }
 
         if (life > maxLife)
             life = maxLife;
@@ -331,10 +397,11 @@ public class Player extends Entity {
 
                 gamePanel.playSoundEffect(6);
 
-                int damage = Math.max(0, gamePanel.monster[gamePanel.currentMap][index].attack - defense);
+                int damage = Math.max(1, gamePanel.monster[gamePanel.currentMap][index].attack - defense);
                 life -= damage;
 
                 invincible = true;
+                transparent = true;
             }
         }
     }
@@ -349,6 +416,9 @@ public class Player extends Entity {
 
                 if (knockBackPower > 0)
                     setKnockBack(gamePanel.monster[gamePanel.currentMap][index], attacker, knockBackPower);
+
+                if (gamePanel.monster[gamePanel.currentMap][index].offBalance)
+                    attack *= 5;
 
                 int damage = Math.max(0, attack - gamePanel.monster[gamePanel.currentMap][index].defense);
                 gamePanel.monster[gamePanel.currentMap][index].life -= damage;
@@ -428,7 +498,7 @@ public class Player extends Entity {
             if (selectedItem.type == Type.sword || selectedItem.type == Type.axe) {
                 currentWeapon = selectedItem;
                 attack = getAttack();
-                getPlayerAttackImage();
+                getAttackImage();
             }
             else if (selectedItem.type == Type.shield) {
                 currentShield = selectedItem;
@@ -522,6 +592,8 @@ public class Player extends Entity {
                     if (spriteNumber == 1) image = attackUp1;
                     if (spriteNumber == 2) image = attackUp2;
                 }
+                if (guarding)
+                    image = guardUp;
                 break;
 
             case "down":
@@ -532,6 +604,8 @@ public class Player extends Entity {
                     if (spriteNumber == 1) image = attackDown1;
                     if (spriteNumber == 2) image = attackDown2;
                 }
+                if (guarding)
+                    image = guardDown;
                 break;
 
             case "left":
@@ -543,6 +617,8 @@ public class Player extends Entity {
                     if (spriteNumber == 1) image = attackLeft1;
                     if (spriteNumber == 2) image = attackLeft2;
                 }
+                if (guarding)
+                    image = guardLeft;
                 break;
 
             case "right":
@@ -553,6 +629,8 @@ public class Player extends Entity {
                     if (spriteNumber == 1) image = attackRight1;
                     if (spriteNumber == 2) image = attackRight2;
                 }
+                if (guarding)
+                    image = guardRight;
                 break;
 
             default:
@@ -561,7 +639,7 @@ public class Player extends Entity {
         }
 
         // Invincible visual effect
-        if (invincible)
+        if (transparent)
             changeAlpha(graphics2D, 0.4f);
 
         graphics2D.drawImage(image, tempScreenX, tempScreenY, null);

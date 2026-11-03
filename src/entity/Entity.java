@@ -15,6 +15,7 @@ public class Entity {
     GamePanel gamePanel;
     public BufferedImage up1, up2, down1, down2, left1, left2, right1, right2;
     public BufferedImage attackUp1, attackUp2, attackDown1, attackDown2, attackLeft1, attackLeft2, attackRight1, attackRight2;
+    public BufferedImage guardUp, guardDown, guardLeft, guardRight;
     public BufferedImage image, image2, image3;
     public Rectangle solidArea = new Rectangle(0, 0, 48, 48);
     public Rectangle attackArea = new Rectangle(0, 0, 0, 0);
@@ -37,6 +38,9 @@ public class Entity {
     public boolean onPath = false;
     public boolean knockBack = false;
     public String knockBackDirection;
+    public boolean guarding = false;
+    public boolean transparent = false;
+    public boolean offBalance = false;
 
     // Counter
     public int spriteCounter = 0;
@@ -46,6 +50,8 @@ public class Entity {
     int dyingCounter = 0;
     int hpBarCounter = 0;
     int knockBackCounter = 0;
+    public int guardCounter = 0;
+    int offBalanceCounter = 0;
 
     // Character attributes
     public String name;
@@ -224,18 +230,18 @@ public class Entity {
                     case "left"  -> worldX -= speed;
                     case "right" -> worldX += speed;
                 }
+            }
 
-                knockBackCounter++;
+            knockBackCounter++;
 
-                if (knockBackCounter == 10) {
+            if (knockBackCounter == 10) {
 
-                    knockBackCounter = 0;
-                    knockBack = false;
-                    speed = defaultSpeed;
-                }
+                knockBackCounter = 0;
+                knockBack = false;
+                speed = defaultSpeed;
             }
         }
-        else if (attacking) {
+        if (attacking) {
 
             attacking();
         }
@@ -384,6 +390,21 @@ public class Entity {
         }
     }
 
+    public String getOppositeDirection(String direction) {
+
+        String oppositeDirection = "";
+
+        switch(direction) {
+
+            case "up"    -> oppositeDirection = "down";
+            case "down"  -> oppositeDirection = "up";
+            case "left"  -> oppositeDirection = "right";
+            case "right" -> oppositeDirection = "left";
+        }
+
+        return oppositeDirection;
+    }
+
     public void attacking() {
 
         spriteCounter++;
@@ -458,12 +479,46 @@ public class Entity {
 
     public void damagePlayer(int attack) {
 
-        gamePanel.playSoundEffect(6);
+        if (!gamePanel.player.invincible) {
 
-        int damage = Math.max(0, attack - gamePanel.player.defense);
-        gamePanel.player.life -= damage;
+            int damage = Math.max(0, attack - gamePanel.player.defense);
 
-        gamePanel.player.invincible = true;
+            // Get an opposite direction of this attacker
+            String canGuardDirection = getOppositeDirection(direction);
+
+            if (gamePanel.player.guarding && gamePanel.player.direction.equals(canGuardDirection)) {
+
+                // Parry
+                if (gamePanel.player.guardCounter < 10) {
+
+                    damage = 0;
+                    gamePanel.playSoundEffect(16);
+                    setKnockBack(this, gamePanel.player, knockBackPower);
+                    offBalance = true;
+                    spriteCounter -= 60;
+                }
+
+                // Normal guard
+                damage /= 3;
+                gamePanel.playSoundEffect(15);
+            }
+            else {
+
+                // Not guarding
+                gamePanel.playSoundEffect(6);
+                if (damage < 1)
+                    damage = 1;
+            }
+
+            if (damage != 0) {
+
+                gamePanel.player.transparent = true;
+                setKnockBack(gamePanel.player, this, knockBackPower);
+            }
+
+            gamePanel.player.life -= damage;
+            gamePanel.player.invincible = true;
+        }
     }
 
     public void setKnockBack(Entity target, Entity attacker, int knockBackPower) {

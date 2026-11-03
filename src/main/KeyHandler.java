@@ -6,7 +6,7 @@ import java.awt.event.KeyListener;
 public class KeyHandler implements KeyListener {
 
     GamePanel gamePanel;
-    public boolean upPressed, downPressed, leftPressed, rightPressed, enterPressed, shotKeyPressed;
+    public boolean upPressed, downPressed, leftPressed, rightPressed, enterPressed, shotKeyPressed, spacePressed;
 
     boolean showDebugText = false;
 
@@ -90,6 +90,9 @@ public class KeyHandler implements KeyListener {
             // Map
             case KeyEvent.VK_M -> gamePanel.gameState = GamePanel.GameState.map;
             case KeyEvent.VK_X -> gamePanel.map.miniMapOn = !gamePanel.map.miniMapOn;
+
+            // Guard
+            case KeyEvent.VK_SPACE -> spacePressed = true;
 
             // [DEBUG]
             case KeyEvent.VK_T -> showDebugText = !showDebugText;
@@ -327,6 +330,8 @@ public class KeyHandler implements KeyListener {
             case KeyEvent.VK_A -> leftPressed = false;
             case KeyEvent.VK_D -> rightPressed = false;
             case KeyEvent.VK_F -> shotKeyPressed = false;
+            case KeyEvent.VK_ENTER -> enterPressed = false;
+            case KeyEvent.VK_SPACE -> spacePressed = false;
         }
     }
 }
