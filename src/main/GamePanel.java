@@ -86,7 +86,16 @@ public class GamePanel extends JPanel implements Runnable {
         sleep,
         map
     }
-    public GameState gameState = GameState.title;
+    public GameState gameState;
+
+    // Area
+    public enum Area {
+        outside,
+        indoor,
+        dungeon
+    }
+    public Area currentArea;
+    public Area nextArea;
 
     public GamePanel() {
 
@@ -106,6 +115,9 @@ public class GamePanel extends JPanel implements Runnable {
         assetSetter.setInteractiveTile();
 
         environmentManager.setup();
+
+        gameState = GameState.title;
+        currentArea = Area.outside;
 
         temporaryScreen = new BufferedImage(screenWidth, screenHeight, BufferedImage.TYPE_INT_ARGB);
         graphics2D = (Graphics2D) temporaryScreen.getGraphics();
@@ -367,5 +379,23 @@ public class GamePanel extends JPanel implements Runnable {
 
         soundEffect.setFile(index);
         soundEffect.play();
+    }
+
+    public void changeArea() {
+
+        if (nextArea != currentArea) {
+
+            stopMusic();
+
+            switch (nextArea) {
+
+                case outside -> playMusic(0);
+                case indoor  -> playMusic(18);
+                case dungeon -> playMusic(19);
+            }
+        }
+
+        currentArea = nextArea;
+        assetSetter.setMonster();
     }
 }

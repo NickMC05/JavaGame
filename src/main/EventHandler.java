@@ -77,8 +77,12 @@ public class EventHandler {
             else if (hit(0, 23, 12, "up"))  healingPool(GamePanel.GameState.dialogue);
 
             // Map transition
-            else if (hit(0, 10, 39, "any")) teleport(1, 12, 13);
-            else if (hit(1, 12, 13, "any")) teleport(0, 10, 39);
+            else if (hit(0, 10, 39, "any")) teleport(1, 12, 12, GamePanel.Area.indoor ); // To the merchant's house
+            else if (hit(1, 12, 13, "any")) teleport(0, 10, 39, GamePanel.Area.outside); // To outside
+            else if (hit(0, 12, 9 , "any")) teleport(2, 9 , 41, GamePanel.Area.dungeon); // To the dungeon
+            else if (hit(2, 9 , 41, "any")) teleport(0, 12, 9 , GamePanel.Area.outside); // To outside
+            else if (hit(2, 8 , 7 , "any")) teleport(3, 26, 41, GamePanel.Area.dungeon); // To B2
+            else if (hit(3, 26, 41, "any")) teleport(2, 8 , 7 , GamePanel.Area.dungeon); // To B1
 
             // Merchant
             else if (hit(1, 12, 9, "up"))   speak(gamePanel.npc[1][0]);
@@ -146,9 +150,10 @@ public class EventHandler {
         }
     }
 
-    private void teleport(int map, int column, int row) {
+    private void teleport(int map, int column, int row, GamePanel.Area area) {
 
         gamePanel.gameState = GamePanel.GameState.transition;
+        gamePanel.nextArea = area;
         temporaryMap = map;
         temporaryColumn = column;
         temporaryRow = row;

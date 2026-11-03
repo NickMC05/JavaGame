@@ -775,6 +775,7 @@ public class UI {
             gamePanel.player.worldY = gamePanel.tileSize * gamePanel.eventHandler.temporaryRow;
             gamePanel.eventHandler.previousEventX = gamePanel.player.worldX;
             gamePanel.eventHandler.previousEventY = gamePanel.player.worldY;
+            gamePanel.changeArea();
         }
     }
 

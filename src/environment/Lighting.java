@@ -137,8 +137,12 @@ public class Lighting {
 
     public void draw(Graphics2D graphics2D) {
 
-        graphics2D.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, filterAlpha));
-        graphics2D.drawImage(darknessFilter, 0, 0, null);
+        if (gamePanel.currentArea == GamePanel.Area.outside)
+            graphics2D.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, filterAlpha));
+
+        if (gamePanel.currentArea == GamePanel.Area.outside || gamePanel.currentArea == GamePanel.Area.dungeon)
+            graphics2D.drawImage(darknessFilter, 0, 0, null);
+
         graphics2D.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 1f));
 
         // [DEBUG] Show day state
