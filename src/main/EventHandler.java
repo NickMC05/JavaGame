@@ -1,5 +1,6 @@
 package main;
 
+import data.Progress;
 import entity.Entity;
 
 import java.awt.*;
@@ -86,6 +87,9 @@ public class EventHandler {
 
             // Merchant
             else if (hit(1, 12, 9, "up"))   speak(gamePanel.npc[1][0]);
+
+            // Boss
+            else if (hit(3, 25, 27, "any")) skeletonLord();
         }
     }
 
@@ -167,6 +171,15 @@ public class EventHandler {
             gamePanel.gameState = GamePanel.GameState.dialogue;
             gamePanel.player.attackCancelled = true;
             entity.speak();
+        }
+    }
+
+    public void skeletonLord() {
+
+        if (!gamePanel.bossBattleOn && !Progress.skeletonLordDefeated) {
+
+            gamePanel.gameState = GamePanel.GameState.cutscene;
+            gamePanel.cutsceneManager.sceneNum = 1;
         }
     }
 }

@@ -62,6 +62,7 @@ public class GamePanel extends JPanel implements Runnable {
     Map map = new Map(this);
     SaveLoad saveLoad = new SaveLoad(this);
     public EntityGenerator entityGenerator = new EntityGenerator(this);
+    public CutsceneManager cutsceneManager = new CutsceneManager(this);
     Thread gameThread;
 
     // Entity and object
@@ -86,9 +87,13 @@ public class GamePanel extends JPanel implements Runnable {
         transition,
         trade,
         sleep,
-        map
+        map,
+        cutscene
     }
     public GameState gameState;
+
+    // Others
+    public boolean bossBattleOn = false;
 
     // Area
     public enum Area {
@@ -140,6 +145,8 @@ public class GamePanel extends JPanel implements Runnable {
     public void resetGame(boolean restart) {
 
         currentArea = Area.outside;
+        removeTempEntity();
+        bossBattleOn = false;
         player.setDefaultPositions();
         player.restoreStatus();
         player.resetCounter();
@@ -329,6 +336,9 @@ public class GamePanel extends JPanel implements Runnable {
             // Minimap
             map.drawMiniMap(graphics2D);
 
+            // Cutscene
+            cutsceneManager.draw(graphics2D);
+
             // UI
             ui.draw(graphics2D);
         }
@@ -406,5 +416,17 @@ public class GamePanel extends JPanel implements Runnable {
 
         currentArea = nextArea;
         assetSetter.setMonster();
+    }
+
+    public void removeTempEntity() {
+
+        for (int mapNumber = 0; mapNumber < maxMap; mapNumber++) {
+
+            for (int i = 0; i < object[1].length; i++) {
+
+                if (object[mapNumber][i] != null && object[mapNumber][i].temp)
+                    object[mapNumber][i] = null;
+            }
+        }
     }
 }

@@ -1,7 +1,9 @@
 package monster;
 
+import data.Progress;
 import entity.Entity;
 import main.GamePanel;
+import object.obstacle.OBJECT_Door_Iron;
 import object.pickupOnly.OBJECT_Coin_Bronze;
 import object.pickupOnly.OBJECT_Heart;
 import object.pickupOnly.OBJECT_ManaCrystal;
@@ -30,6 +32,7 @@ public class MONSTER_SkeletonLord extends Entity {
         defense = 2;
         exp = 50;
         knockBackPower = 5;
+        sleep = true;
 
         int size = gamePanel.tileSize * 5;
         solidArea.x = 64;
@@ -45,6 +48,7 @@ public class MONSTER_SkeletonLord extends Entity {
 
         getImage();
         getAttackImage();
+        setDialogue();
     }
 
     public void getImage() {
@@ -103,9 +107,16 @@ public class MONSTER_SkeletonLord extends Entity {
         }
     }
 
+    public void setDialogue() {
+
+        dialogues[0][0] = "No one can steal my treasure!";
+        dialogues[0][1] = "You will die here!";
+        dialogues[0][2] = "WELCOME TO YOUR DOOM!";
+    }
+
     public void setAction() {
 
-        if (inRage == false && life < maxLife / 2) {
+        if (!inRage && life < maxLife / 2) {
 
             inRage = true;
             getImage();
@@ -128,6 +139,24 @@ public class MONSTER_SkeletonLord extends Entity {
     public void damageReaction() { actionLockCounter = 0; }
 
     public void checkDrop() {
+
+        gamePanel.bossBattleOn = false;
+        Progress.skeletonLordDefeated = true;
+
+        // Restore the previous music
+        gamePanel.stopMusic();
+        gamePanel.playSoundEffect(19);
+
+        // Remove the iron doors
+        for (int i = 0; i < gamePanel.object[1].length; i++) {
+
+            if (gamePanel.object[gamePanel.currentMap][i] != null &&
+                    gamePanel.object[gamePanel.currentMap][i].name.equals(OBJECT_Door_Iron.objectName)) {
+
+                gamePanel.playSoundEffect(21);
+                gamePanel.object[gamePanel.currentMap][i] = null;
+            }
+        }
 
         // Cast a die
         int i = new Random().nextInt(4);

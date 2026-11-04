@@ -155,6 +155,13 @@ public class AssetSetter {
         gamePanel.object[mapNumber][index] = new OBJECT_Door_Iron(gamePanel);
         gamePanel.object[mapNumber][index].worldX = gamePanel.tileSize * 18;
         gamePanel.object[mapNumber][index].worldY = gamePanel.tileSize * 23;
+
+        mapNumber = 3;
+        index = 0;
+
+        gamePanel.object[mapNumber][index] = new OBJECT_Door_Iron(gamePanel);
+        gamePanel.object[mapNumber][index].worldX = gamePanel.tileSize * 25;
+        gamePanel.object[mapNumber][index].worldY = gamePanel.tileSize * 15;
     }
 
     public void setNPC() {

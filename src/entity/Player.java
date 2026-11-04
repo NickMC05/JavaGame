@@ -703,7 +703,8 @@ public class Player extends Entity {
         if (transparent)
             changeAlpha(graphics2D, 0.4f);
 
-        graphics2D.drawImage(image, tempScreenX, tempScreenY, null);
+        if (drawing)
+            graphics2D.drawImage(image, tempScreenX, tempScreenY, null);
 
         // Reset alpha
         changeAlpha(graphics2D, 1f);

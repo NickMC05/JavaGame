@@ -287,7 +287,7 @@ public class UI {
         graphics2D.drawString(text, x, y);
     }
 
-    private void drawDialogueScreen() {
+    public void drawDialogueScreen() {
 
         // Window
         int x = gamePanel.tileSize * 3;
@@ -323,17 +323,21 @@ public class UI {
                 charIndex = 0;
                 combinedText = "";
 
-                if (gamePanel.gameState == GamePanel.GameState.dialogue) {
+                if (gamePanel.gameState == GamePanel.GameState.dialogue || gamePanel.gameState == GamePanel.GameState.cutscene) {
 
                     npc.dialogueIndex++;
                     gamePanel.keyHandler.enterPressed = false;
                 }
             }
         } else {
+
             npc.dialogueIndex = 0;
 
             if (gamePanel.gameState == GamePanel.GameState.dialogue)
                 gamePanel.gameState = GamePanel.GameState.play;
+
+            else if (gamePanel.gameState == GamePanel.GameState.cutscene)
+                gamePanel.cutsceneManager.scenePhase++;
         }
 
         for (String line : currentDialogue.split("\n")) {
@@ -344,8 +348,6 @@ public class UI {
     }
 
     private void drawCharacterScreen() {
-
-        // TODO: make it less hardcoded for maintainability
 
         // Create a frame
         final int frameX = gamePanel.tileSize * 2;

@@ -25,15 +25,15 @@ public class KeyHandler implements KeyListener {
 
         switch (gamePanel.gameState) {
 
-            case title -> titleState(e);
-            case play -> playState(e);
-            case pause -> pauseState(e);
-            case dialogue -> dialogueState(e);
-            case character -> characterState(e);
-            case options -> optionsState(e);
-            case gameOver -> gameOverState(e);
-            case trade -> tradeState(e);
-            case map -> mapState(e);
+            case title              -> titleState(e);
+            case play               -> playState(e);
+            case pause              -> pauseState(e);
+            case dialogue, cutscene -> dialogueState(e);
+            case character          -> characterState(e);
+            case options            -> optionsState(e);
+            case gameOver           -> gameOverState(e);
+            case trade              -> tradeState(e);
+            case map                -> mapState(e);
         }
     }
 

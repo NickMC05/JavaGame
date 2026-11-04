@@ -24,6 +24,7 @@ public class Entity {
     public String dialogues[][] = new String[20][20];
     public Entity attacker;
     public Entity linkedEntity;
+    public boolean temp = false;
 
     // State
     public int worldX, worldY;
@@ -46,6 +47,8 @@ public class Entity {
     public Entity loot;
     public boolean opened = false;
     public boolean inRage = false;
+    public boolean sleep = false;
+    public boolean drawing = true;
 
     // Counter
     public int spriteCounter = 0;
@@ -244,78 +247,81 @@ public class Entity {
 
     public void update() {
 
-        if (knockBack) {
+        if (!sleep) {
 
-            checkCollision();
+            if (knockBack) {
 
-            if (collisionOn) {
+                checkCollision();
 
-                knockBackCounter = 0;
-                knockBack = false;
-                speed = defaultSpeed;
+                if (collisionOn) {
+
+                    knockBackCounter = 0;
+                    knockBack = false;
+                    speed = defaultSpeed;
+                }
+                else {
+
+                    switch (knockBackDirection) {
+
+                        case "up"    -> worldY -= speed;
+                        case "down"  -> worldY += speed;
+                        case "left"  -> worldX -= speed;
+                        case "right" -> worldX += speed;
+                    }
+                }
+
+                knockBackCounter++;
+
+                if (knockBackCounter == 10) {
+
+                    knockBackCounter = 0;
+                    knockBack = false;
+                    speed = defaultSpeed;
+                }
+            }
+            if (attacking) {
+
+                attacking();
             }
             else {
 
-                switch (knockBackDirection) {
+                setAction();
+                checkCollision();
 
-                    case "up"    -> worldY -= speed;
-                    case "down"  -> worldY += speed;
-                    case "left"  -> worldX -= speed;
-                    case "right" -> worldX += speed;
+                // If no collision, player can move
+                if (!collisionOn) {
+                    switch (direction) {
+                        case "up"    -> worldY -= speed;
+                        case "down"  -> worldY += speed;
+                        case "left"  -> worldX -= speed;
+                        case "right" -> worldX += speed;
+                    }
+                }
+
+                // Switch the sprite for animation
+                spriteCounter++;
+                if (spriteCounter > 24) {
+                    if (spriteNumber == 1)
+                        spriteNumber = 2;
+                    else if (spriteNumber == 2)
+                        spriteNumber = 1;
+                    spriteCounter = 0;
                 }
             }
 
-            knockBackCounter++;
-
-            if (knockBackCounter == 10) {
-
-                knockBackCounter = 0;
-                knockBack = false;
-                speed = defaultSpeed;
-            }
-        }
-        if (attacking) {
-
-            attacking();
-        }
-        else {
-
-            setAction();
-            checkCollision();
-
-            // If no collision, player can move
-            if (!collisionOn) {
-                switch (direction) {
-                    case "up"    -> worldY -= speed;
-                    case "down"  -> worldY += speed;
-                    case "left"  -> worldX -= speed;
-                    case "right" -> worldX += speed;
+            // Invincible timer
+            if (invincible) {
+                invincibleCounter++;
+                if (invincibleCounter > 60) {
+                    invincible = false;
+                    invincibleCounter = 0;
                 }
             }
 
-            // Switch the sprite for animation
-            spriteCounter++;
-            if (spriteCounter > 24) {
-                if (spriteNumber == 1)
-                    spriteNumber = 2;
-                else if (spriteNumber == 2)
-                    spriteNumber = 1;
-                spriteCounter = 0;
-            }
+            // Projectile cooldown
+            if (shotAvailableCounter < 30)
+                shotAvailableCounter++;
         }
-
-        // Invincible timer
-        if (invincible) {
-            invincibleCounter++;
-            if (invincibleCounter > 60) {
-                invincible = false;
-                invincibleCounter = 0;
-            }
-        }
-
-        // Projectile cooldown
-        if (shotAvailableCounter < 30)
-            shotAvailableCounter++;
     }
 
     public void checkAttackOrNot(int rate, int straight, int horizontal) {
