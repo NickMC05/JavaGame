@@ -145,7 +145,7 @@ public class MONSTER_SkeletonLord extends Entity {
 
         // Restore the previous music
         gamePanel.stopMusic();
-        gamePanel.playSoundEffect(19);
+        gamePanel.playMusic(19);
 
         // Remove the iron doors
         for (int i = 0; i < gamePanel.object[1].length; i++) {

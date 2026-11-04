@@ -9,6 +9,7 @@ import object.light.OBJECT_Lantern;
 import object.obstacle.OBJECT_Chest;
 import object.obstacle.OBJECT_Door;
 import object.obstacle.OBJECT_Door_Iron;
+import object.pickupOnly.OBJECT_BlueHeart;
 import object.pickupOnly.OBJECT_Coin_Bronze;
 import object.pickupOnly.OBJECT_Heart;
 import object.pickupOnly.OBJECT_ManaCrystal;
@@ -48,6 +49,7 @@ public class EntityGenerator {
             case OBJECT_Heart.objectName        -> object = new OBJECT_Heart(gamePanel);
             case OBJECT_ManaCrystal.objectName  -> object = new OBJECT_ManaCrystal(gamePanel);
             case OBJECT_Pickaxe.objectName      -> object = new OBJECT_Pickaxe(gamePanel);
+            case OBJECT_BlueHeart.objectName    -> object = new OBJECT_BlueHeart(gamePanel);
 
             default                             -> System.out.println("Object not found: " + itemName);
         }

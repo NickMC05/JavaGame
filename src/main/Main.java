@@ -12,7 +12,8 @@ public class Main {
         window = new JFrame();
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         window.setResizable(false);
-        window.setTitle("2D Adventure Java Game");
+        window.setTitle("Goofy Adventure");
+        new Main().setIcon();
 
         GamePanel gamePanel = new GamePanel();
         window.add(gamePanel);
@@ -29,5 +30,11 @@ public class Main {
         // Start game
         gamePanel.setupGame();
         gamePanel.startGameThread();
+    }
+
+    public void setIcon() {
+
+        ImageIcon icon = new ImageIcon(getClass().getResource("/player/boy_up_1.png"));
+        window.setIconImage(icon.getImage());
     }
 }

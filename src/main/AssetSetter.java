@@ -1,5 +1,6 @@
 package main;
 
+import data.Progress;
 import entity.NPC_BigRock;
 import entity.NPC_Merchant;
 import entity.NPC_OldMan;
@@ -14,6 +15,7 @@ import object.light.OBJECT_Lantern;
 import object.obstacle.OBJECT_Chest;
 import object.obstacle.OBJECT_Door;
 import object.obstacle.OBJECT_Door_Iron;
+import object.pickupOnly.OBJECT_BlueHeart;
 import object.pickupOnly.OBJECT_Coin_Bronze;
 import object.pickupOnly.OBJECT_Heart;
 import object.pickupOnly.OBJECT_ManaCrystal;
@@ -162,6 +164,11 @@ public class AssetSetter {
         gamePanel.object[mapNumber][index] = new OBJECT_Door_Iron(gamePanel);
         gamePanel.object[mapNumber][index].worldX = gamePanel.tileSize * 25;
         gamePanel.object[mapNumber][index].worldY = gamePanel.tileSize * 15;
+        index++;
+
+        gamePanel.object[mapNumber][index] = new OBJECT_BlueHeart(gamePanel);
+        gamePanel.object[mapNumber][index].worldX = gamePanel.tileSize * 25;
+        gamePanel.object[mapNumber][index].worldY = gamePanel.tileSize * 8;
     }
 
     public void setNPC() {
@@ -255,9 +262,12 @@ public class AssetSetter {
         mapNumber = 3;
         index = 0;
 
-        gamePanel.monster[mapNumber][index] = new MONSTER_SkeletonLord(gamePanel);
-        gamePanel.monster[mapNumber][index].worldX = gamePanel.tileSize * 23;
-        gamePanel.monster[mapNumber][index].worldY = gamePanel.tileSize * 16;
+        if (!Progress.skeletonLordDefeated) {
+
+            gamePanel.monster[mapNumber][index] = new MONSTER_SkeletonLord(gamePanel);
+            gamePanel.monster[mapNumber][index].worldX = gamePanel.tileSize * 23;
+            gamePanel.monster[mapNumber][index].worldY = gamePanel.tileSize * 16;
+        }
     }
 
     public void setInteractiveTile() {

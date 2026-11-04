@@ -16,6 +16,6 @@ public class OBJECT_Lantern extends Entity {
         down1 = setup("/objects/lantern", gamePanel.tileSize, gamePanel.tileSize);
         description = "[" + name + "]\nIlluminates your\nsurroundings.";
         price = 200;
-        lightRadius = 150;
+        lightRadius = 360;
     }
 }

@@ -2,6 +2,7 @@ package entity;
 
 import main.GamePanel;
 import main.KeyHandler;
+import object.light.OBJECT_Lantern;
 import object.projectiles.OBJECT_Fireball;
 import object.item.OBJECT_Key;
 import object.shields.OBJECT_Shield_Wood;
@@ -110,6 +111,8 @@ public class Player extends Entity {
         inventory.add(currentShield);
         inventory.add(new OBJECT_Axe(gamePanel));
         inventory.add(new OBJECT_Key(gamePanel));
+        // [TEST]
+        inventory.add(new OBJECT_Lantern(gamePanel));
     }
 
     public int getAttack() {

@@ -179,7 +179,7 @@ public class EventHandler {
         if (!gamePanel.bossBattleOn && !Progress.skeletonLordDefeated) {
 
             gamePanel.gameState = GamePanel.GameState.cutscene;
-            gamePanel.cutsceneManager.sceneNum = 1;
+            gamePanel.cutsceneManager.currentScene = CutsceneManager.Scene.skeletonLord;
         }
     }
 }

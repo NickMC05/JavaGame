@@ -1057,7 +1057,7 @@ public class UI {
         graphics2D.drawRoundRect(x+5, y+5, width-10, height-10, 25, 25);
     }
 
-    private int getXforCenteredText(String text) {
+    public int getXforCenteredText(String text) {
 
         int length = (int) graphics2D.getFontMetrics().getStringBounds(text, graphics2D).getWidth();
         return (gamePanel.screenWidth / 2) - (length / 2);
