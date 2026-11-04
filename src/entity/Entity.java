@@ -23,6 +23,7 @@ public class Entity {
     public boolean collision = false;
     public String dialogues[][] = new String[20][20];
     public Entity attacker;
+    public Entity linkedEntity;
 
     // State
     public int worldX, worldY;
@@ -104,7 +105,8 @@ public class Entity {
         consumable,
         pickupOnly,
         obstacle,
-        light
+        light,
+        pickaxe
     }
     public Type type;
 
@@ -148,6 +150,8 @@ public class Entity {
     public void setLoot(Entity loot) {}
 
     public void setAction() {}
+
+    public void move(String direction) {}
 
     public void damageReaction() {}
 

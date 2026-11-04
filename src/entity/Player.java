@@ -45,7 +45,7 @@ public class Player extends Entity {
         // Player's starting position and states
         worldX = gamePanel.tileSize * 23;
         worldY = gamePanel.tileSize * 21;
-        defaultSpeed = 4;
+        defaultSpeed = 8;
         speed = defaultSpeed;
         direction = "down";
 
@@ -189,6 +189,16 @@ public class Player extends Entity {
             attackLeft2 = setup("/player/boy_axe_left_2", gamePanel.tileSize * 2, gamePanel.tileSize);
             attackRight1 = setup("/player/boy_axe_right_1", gamePanel.tileSize * 2, gamePanel.tileSize);
             attackRight2 = setup("/player/boy_axe_right_2", gamePanel.tileSize * 2, gamePanel.tileSize);
+        }
+        else if (currentWeapon.type == Type.pickaxe) {
+            attackUp1 = setup("/player/boy_pick_up_1", gamePanel.tileSize, gamePanel.tileSize * 2);
+            attackUp2 = setup("/player/boy_pick_up_2", gamePanel.tileSize, gamePanel.tileSize * 2);
+            attackDown1 = setup("/player/boy_pick_down_1", gamePanel.tileSize, gamePanel.tileSize * 2);
+            attackDown2 = setup("/player/boy_pick_down_2", gamePanel.tileSize, gamePanel.tileSize * 2);
+            attackLeft1 = setup("/player/boy_pick_left_1", gamePanel.tileSize * 2, gamePanel.tileSize);
+            attackLeft2 = setup("/player/boy_pick_left_2", gamePanel.tileSize * 2, gamePanel.tileSize);
+            attackRight1 = setup("/player/boy_pick_right_1", gamePanel.tileSize * 2, gamePanel.tileSize);
+            attackRight2 = setup("/player/boy_pick_right_2", gamePanel.tileSize * 2, gamePanel.tileSize);
         }
     }
 
@@ -417,13 +427,15 @@ public class Player extends Entity {
 
     public void interactNPC(int index) {
 
-        if (keyHandler.enterPressed) {
+        if (index != 999) {
 
             // Play NPC dialogue
-            if (index != 999) {
+            if (keyHandler.enterPressed) {
                 attackCancelled = true;
                 gamePanel.npc[gamePanel.currentMap][index].speak();
             }
+
+            gamePanel.npc[gamePanel.currentMap][index].move(direction);
         }
     }
 
@@ -492,8 +504,11 @@ public class Player extends Entity {
 
             generateParticle(gamePanel.interactiveTile[gamePanel.currentMap][index], gamePanel.interactiveTile[gamePanel.currentMap][index]);
 
-            if (gamePanel.interactiveTile[gamePanel.currentMap][index].life <= 0)
+            if (gamePanel.interactiveTile[gamePanel.currentMap][index].life <= 0) {
+
+                gamePanel.interactiveTile[gamePanel.currentMap][index].checkDrop();
                 gamePanel.interactiveTile[gamePanel.currentMap][index] = gamePanel.interactiveTile[gamePanel.currentMap][index].getDestroyedForm();
+            }
         }
     }
 
@@ -535,7 +550,7 @@ public class Player extends Entity {
 
             Entity selectedItem = inventory.get(itemIndex);
 
-            if (selectedItem.type == Type.sword || selectedItem.type == Type.axe) {
+            if (selectedItem.type == Type.sword || selectedItem.type == Type.axe || selectedItem.type == Type.pickaxe) {
                 currentWeapon = selectedItem;
                 attack = getAttack();
                 getAttackImage();

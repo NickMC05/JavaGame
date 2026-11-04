@@ -393,6 +393,8 @@ public class GamePanel extends JPanel implements Runnable {
                 case indoor  -> playMusic(18);
                 case dungeon -> playMusic(19);
             }
+
+            assetSetter.setNPC();
         }
 
         currentArea = nextArea;

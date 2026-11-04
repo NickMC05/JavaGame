@@ -8,12 +8,14 @@ import object.item.OBJECT_Key;
 import object.light.OBJECT_Lantern;
 import object.obstacle.OBJECT_Chest;
 import object.obstacle.OBJECT_Door;
+import object.obstacle.OBJECT_Door_Iron;
 import object.pickupOnly.OBJECT_Coin_Bronze;
 import object.pickupOnly.OBJECT_Heart;
 import object.pickupOnly.OBJECT_ManaCrystal;
 import object.shields.OBJECT_Shield_Blue;
 import object.shields.OBJECT_Shield_Wood;
 import object.weapons.OBJECT_Axe;
+import object.weapons.OBJECT_Pickaxe;
 import object.weapons.OBJECT_Sword_Normal;
 
 public class EntityGenerator {
@@ -40,10 +42,12 @@ public class EntityGenerator {
             case OBJECT_Shield_Wood.objectName  -> object = new OBJECT_Shield_Wood(gamePanel);
             case OBJECT_Tent.objectName         -> object = new OBJECT_Tent(gamePanel);
             case OBJECT_Door.objectName         -> object = new OBJECT_Door(gamePanel);
+            case OBJECT_Door_Iron.objectName    -> object = new OBJECT_Door_Iron(gamePanel);
             case OBJECT_Chest.objectName        -> object = new OBJECT_Chest(gamePanel);
             case OBJECT_Coin_Bronze.objectName  -> object = new OBJECT_Coin_Bronze(gamePanel);
             case OBJECT_Heart.objectName        -> object = new OBJECT_Heart(gamePanel);
             case OBJECT_ManaCrystal.objectName  -> object = new OBJECT_ManaCrystal(gamePanel);
+            case OBJECT_Pickaxe.objectName      -> object = new OBJECT_Pickaxe(gamePanel);
 
             default                             -> System.out.println("Object not found: " + itemName);
         }
