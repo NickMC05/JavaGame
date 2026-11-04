@@ -20,6 +20,7 @@ public class MONSTER_SkeletonLord extends Entity {
         this.gamePanel = gamePanel;
 
         type = Type.monster;
+        boss = true;
         name = monsterName;
         defaultSpeed = 1;
         speed = defaultSpeed;

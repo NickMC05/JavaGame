@@ -66,6 +66,7 @@ public class UI {
             case title -> drawTitleScreen();
             case play -> {
                 drawPlayerLife();
+                drawMonsterLife();
                 drawMessage();
             }
             case pause -> drawPauseScreen();
@@ -87,12 +88,20 @@ public class UI {
         int x = gamePanel.tileSize / 2;
         int y = gamePanel.tileSize / 2;
         int i = 0;
+        int iconSize = 32;
+        int manaStartX = (gamePanel.tileSize / 2) - 5;
+        int manaStartY = 0;
 
         // Draw blank life
-        while (i < gamePanel.player.maxLife/2) {
-            graphics2D.drawImage(heart_blank, x, y, null);
+        while (i < gamePanel.player.maxLife / 2) {
+            graphics2D.drawImage(heart_blank, x, y, iconSize, iconSize, null);
             i++;
-            x += gamePanel.tileSize;
+            x += iconSize;
+            manaStartY = y + 32;
+            if (i % 8 == 0) {
+                x = gamePanel.tileSize / 2;
+                y += iconSize;
+            }
         }
 
         // Draw current life
@@ -100,32 +109,93 @@ public class UI {
         y = gamePanel.tileSize / 2;
         i = 0;
         while (i < gamePanel.player.life) {
-            graphics2D.drawImage(heart_half, x, y, null);
+            graphics2D.drawImage(heart_half, x, y, iconSize, iconSize, null);
             i++;
             if (i < gamePanel.player.life)
-                graphics2D.drawImage(heart_full, x, y, null);
+                graphics2D.drawImage(heart_full, x, y, iconSize, iconSize, null);
             i++;
-            x += gamePanel.tileSize;
+            x += iconSize;
+            if (i % 16 == 0) {
+                x = gamePanel.tileSize / 2;
+                y += iconSize;
+            }
         }
 
         // Draw blank mana
-        x = (gamePanel.tileSize / 2) - 5;
-        y = (int) (gamePanel.tileSize * 1.5);
+        x = manaStartX;
+        y = manaStartY;
         i = 0;
         while (i < gamePanel.player.maxMana) {
-            graphics2D.drawImage(crystal_blank, x, y, null);
+            graphics2D.drawImage(crystal_blank, x, y, iconSize, iconSize, null);
             i++;
-            x += 35;
+            x += 20;
+            if (i % 10 == 0) {
+                x = manaStartX;
+                y += iconSize;
+            }
         }
 
         // Draw mana
-        x = (gamePanel.tileSize / 2) - 5;
-        y = (int) (gamePanel.tileSize * 1.5);
+        x = manaStartX;
+        y = manaStartY;
         i = 0;
         while (i < gamePanel.player.mana) {
-            graphics2D.drawImage(crystal_full, x, y, null);
+            graphics2D.drawImage(crystal_full, x, y, iconSize, iconSize, null);
             i++;
-            x += 35;
+            x += 20;
+            if (i % 10 == 0) {
+                x = manaStartX;
+                y += iconSize;
+            }
+        }
+    }
+
+    public void drawMonsterLife() {
+
+        for (int i = 0; i < gamePanel.monster[1].length; i++) {
+
+            Entity monster = gamePanel.monster[gamePanel.currentMap][i];
+
+            if (monster != null && monster.inCamera()) {
+
+                if (monster.hpBarOn && !monster.boss) {
+
+                    double oneScale = (double) gamePanel.tileSize / monster.maxLife;
+                    double hpBarValue = oneScale * monster.life;
+
+                    graphics2D.setColor(new Color(0, 0, 0));
+                    graphics2D.fillRect(monster.getScreenX() - 1, monster.getScreenY() - 16, gamePanel.tileSize + 2, 12);
+
+                    graphics2D.setColor(new Color(255, 0, 0));
+                    graphics2D.fillRect(monster.getScreenX(), monster.getScreenY() - 15, (int) hpBarValue, 10);
+
+                    monster.hpBarCounter++;
+
+                    if (monster.hpBarCounter > 600) {
+
+                        monster.hpBarCounter = 0;
+                        monster.hpBarOn = false;
+                    }
+                }
+                else if (monster.boss) {
+
+                    double oneScale = (double) gamePanel.tileSize * 8 / monster.maxLife;
+                    double hpBarValue = oneScale * monster.life;
+
+                    int x = gamePanel.screenWidth / 2 - gamePanel.tileSize * 4;
+                    int y = gamePanel.tileSize * 10;
+
+                    graphics2D.setColor(new Color(0, 0, 0));
+                    graphics2D.fillRect(x - 1, y - 1, gamePanel.tileSize * 8 + 2, 22);
+
+                    graphics2D.setColor(new Color(255, 0, 0));
+                    graphics2D.fillRect(x, y, (int) hpBarValue, 20);
+
+                    graphics2D.setFont(graphics2D.getFont().deriveFont(Font.BOLD, 24f));
+                    graphics2D.setColor(Color.white);
+                    graphics2D.drawString(monster.name, x + 4, y - 10);
+                }
+            }
         }
     }
 

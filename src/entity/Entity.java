@@ -36,7 +36,7 @@ public class Entity {
     public boolean attacking = false;
     public boolean alive = true;
     public boolean dying = false;
-    boolean hpBarOn = false;
+    public boolean hpBarOn = false;
     public boolean onPath = false;
     public boolean knockBack = false;
     public String knockBackDirection;
@@ -53,7 +53,7 @@ public class Entity {
     public int invincibleCounter = 0;
     public int shotAvailableCounter = 0;
     int dyingCounter = 0;
-    int hpBarCounter = 0;
+    public int hpBarCounter = 0;
     int knockBackCounter = 0;
     public int guardCounter = 0;
     int offBalanceCounter = 0;
@@ -80,6 +80,7 @@ public class Entity {
     public Entity currentShield;
     public Entity currentLight;
     public Projectile projectile;
+    public boolean boss;
 
     // Item attributes
     public ArrayList<Entity> inventory = new ArrayList<>();
@@ -112,6 +113,10 @@ public class Entity {
     public Type type;
 
     public Entity(GamePanel gamePanel) { this.gamePanel = gamePanel; }
+
+    public int getScreenX() { return worldX - gamePanel.player.worldX + gamePanel.player.screenX; }
+
+    public int getScreenY() { return worldY - gamePanel.player.worldY + gamePanel.player.screenY; }
 
     public int getLeftX() { return worldX + solidArea.x; }
 
@@ -584,20 +589,29 @@ public class Entity {
         target.knockBack = true;
     }
 
+    public boolean inCamera() {
+
+        boolean inCamera = false;
+
+        if (worldX + gamePanel.tileSize * 5 > gamePanel.player.worldX - gamePanel.player.screenX &&
+                worldX - gamePanel.tileSize < gamePanel.player.worldX + gamePanel.player.screenX &&
+                worldY + gamePanel.tileSize * 5 > gamePanel.player.worldY - gamePanel.player.screenY &&
+                worldY - gamePanel.tileSize < gamePanel.player.worldY + gamePanel.player.screenY) {
+
+            inCamera = true;
+        }
+
+        return inCamera;
+    }
+
     public void draw(Graphics2D graphics2D) {
 
-        int screenX = worldX - gamePanel.player.worldX + gamePanel.player.screenX;
-        int screenY = worldY - gamePanel.player.worldY + gamePanel.player.screenY;
-
         // Render tiles that are visible in player camera
-        if (worldX + gamePanel.tileSize * 5 > gamePanel.player.worldX - gamePanel.player.screenX &&
-            worldX - gamePanel.tileSize < gamePanel.player.worldX + gamePanel.player.screenX &&
-            worldY + gamePanel.tileSize * 5 > gamePanel.player.worldY - gamePanel.player.screenY &&
-            worldY - gamePanel.tileSize < gamePanel.player.worldY + gamePanel.player.screenY) {
+        if (inCamera()) {
 
             BufferedImage image = null;
-            int tempScreenX = screenX;
-            int tempScreenY = screenY;
+            int tempScreenX = getScreenX();
+            int tempScreenY = getScreenY();
 
             switch (direction) {
 
@@ -606,7 +620,7 @@ public class Entity {
                         if (spriteNumber == 1) image = up1;
                         if (spriteNumber == 2) image = up2;
                     } else {
-                        tempScreenY = screenY - up1.getHeight();
+                        tempScreenY = getScreenY() - up1.getHeight();
                         if (spriteNumber == 1) image = attackUp1;
                         if (spriteNumber == 2) image = attackUp2;
                     }
@@ -627,7 +641,7 @@ public class Entity {
                         if (spriteNumber == 1) image = left1;
                         if (spriteNumber == 2) image = left2;
                     } else {
-                        tempScreenX = screenX - left1.getWidth();
+                        tempScreenX = getScreenX() - left1.getWidth();
                         if (spriteNumber == 1) image = attackLeft1;
                         if (spriteNumber == 2) image = attackLeft2;
                     }
@@ -646,26 +660,6 @@ public class Entity {
                 default:
                     image = down1;
                     break;
-            }
-
-            // Monster HP bar
-            if (type == Type.monster && hpBarOn) {
-
-                double oneScale = (double) gamePanel.tileSize / maxLife;
-                double hpBarValue = oneScale * Math.max(0, life);
-
-                graphics2D.setColor(new Color(35, 35, 35));
-                graphics2D.fillRect(screenX-1, screenY-16, gamePanel.tileSize+2, 12);
-
-                graphics2D.setColor(new Color(255, 0, 30));
-                graphics2D.fillRect(screenX, screenY - 15, (int)hpBarValue, 10);
-
-                hpBarCounter++;
-
-                if (hpBarCounter > 600) {
-                    hpBarOn = false;
-                    hpBarCounter = 0;
-                }
             }
 
             if (invincible) {
