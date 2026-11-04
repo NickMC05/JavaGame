@@ -143,7 +143,7 @@ public class SaveLoad {
                         gamePanel.object[mapNumber][i].worldY = dataStorage.mapObjectWorldY[mapNumber][i];
 
                         if (dataStorage.mapObjectLootNames[mapNumber][i] != null)
-                            gamePanel.object[mapNumber][i].loot = gamePanel.entityGenerator.getObject(dataStorage.mapObjectNames[mapNumber][i]);
+                            gamePanel.object[mapNumber][i].setLoot(gamePanel.entityGenerator.getObject(dataStorage.mapObjectNames[mapNumber][i]));
 
                         gamePanel.object[mapNumber][i].opened = dataStorage.mapObjectOpened[mapNumber][i];
 

@@ -43,9 +43,12 @@ public class Player extends Entity {
     public void setDefaultValues() {
 
         // Player's starting position and states
-        worldX = gamePanel.tileSize * 23;
-        worldY = gamePanel.tileSize * 21;
-        defaultSpeed = 8;
+        // worldX = gamePanel.tileSize * 23;
+        // worldY = gamePanel.tileSize * 21;
+        // [TEST]
+        worldX = gamePanel.tileSize * 8;
+        worldY = gamePanel.tileSize * 8;
+        defaultSpeed = 4;
         speed = defaultSpeed;
         direction = "down";
 
@@ -76,6 +79,7 @@ public class Player extends Entity {
 
     public void setDefaultPositions() {
 
+        gamePanel.currentMap = 0;
         worldX = gamePanel.tileSize * 23;
         worldY = gamePanel.tileSize * 21;
         direction = "down";
@@ -381,7 +385,7 @@ public class Player extends Entity {
         if (mana > maxMana)
             mana = maxMana;
 
-        if (life <= 0) {
+        if (!keyHandler.godModeOn && life <= 0) {
             gamePanel.gameState = GamePanel.GameState.gameOver;
             gamePanel.ui.commandNumber = -1;
             gamePanel.stopMusic();

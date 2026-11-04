@@ -8,7 +8,9 @@ public class KeyHandler implements KeyListener {
     GamePanel gamePanel;
     public boolean upPressed, downPressed, leftPressed, rightPressed, enterPressed, shotKeyPressed, spacePressed;
 
+    // [DEBUG]
     boolean showDebugText = false;
+    public boolean godModeOn = false;
 
     public KeyHandler(GamePanel gamePanel) {
 
@@ -54,12 +56,16 @@ public class KeyHandler implements KeyListener {
             case KeyEvent.VK_ENTER -> {
                 if (gamePanel.ui.commandNumber == 0) {
                     gamePanel.gameState = GamePanel.GameState.play;
-                    gamePanel.playMusic(0);
+                    // gamePanel.playMusic(0);
+                    // [TEST]
+                    gamePanel.playMusic(19);
                 }
                 else if (gamePanel.ui.commandNumber == 1) {
                     gamePanel.saveLoad.load();
                     gamePanel.gameState = GamePanel.GameState.play;
-                    gamePanel.playMusic(0);
+                    // gamePanel.playMusic(0);
+                    // [TEST]
+                    gamePanel.playMusic(19);
                 }
                 else if (gamePanel.ui.commandNumber == 2)
                     System.exit(0);
@@ -101,6 +107,7 @@ public class KeyHandler implements KeyListener {
 
             // [DEBUG]
             case KeyEvent.VK_T -> showDebugText = !showDebugText;
+            case KeyEvent.VK_G -> godModeOn = !godModeOn;
         }
     }
 

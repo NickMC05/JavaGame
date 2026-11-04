@@ -3,8 +3,10 @@ package main;
 import entity.NPC_BigRock;
 import entity.NPC_Merchant;
 import entity.NPC_OldMan;
+import monster.MONSTER_Bat;
 import monster.MONSTER_GreenSlime;
 import monster.MONSTER_Orc;
+import monster.MONSTER_SkeletonLord;
 import object.consumable.OBJECT_Potion_Red;
 import object.consumable.OBJECT_Tent;
 import object.item.OBJECT_Key;
@@ -210,6 +212,45 @@ public class AssetSetter {
         gamePanel.monster[mapNumber][index] = new MONSTER_Orc(gamePanel);
         gamePanel.monster[mapNumber][index].worldX = gamePanel.tileSize * 12;
         gamePanel.monster[mapNumber][index].worldY = gamePanel.tileSize * 33;
+
+        mapNumber = 2;
+        index = 0;
+
+        gamePanel.monster[mapNumber][index] = new MONSTER_Bat(gamePanel);
+        gamePanel.monster[mapNumber][index].worldX = gamePanel.tileSize * 34;
+        gamePanel.monster[mapNumber][index].worldY = gamePanel.tileSize * 39;
+        index++;
+
+        gamePanel.monster[mapNumber][index] = new MONSTER_Bat(gamePanel);
+        gamePanel.monster[mapNumber][index].worldX = gamePanel.tileSize * 36;
+        gamePanel.monster[mapNumber][index].worldY = gamePanel.tileSize * 25;
+        index++;
+
+        gamePanel.monster[mapNumber][index] = new MONSTER_Bat(gamePanel);
+        gamePanel.monster[mapNumber][index].worldX = gamePanel.tileSize * 39;
+        gamePanel.monster[mapNumber][index].worldY = gamePanel.tileSize * 26;
+        index++;
+
+        gamePanel.monster[mapNumber][index] = new MONSTER_Bat(gamePanel);
+        gamePanel.monster[mapNumber][index].worldX = gamePanel.tileSize * 28;
+        gamePanel.monster[mapNumber][index].worldY = gamePanel.tileSize * 11;
+        index++;
+
+        gamePanel.monster[mapNumber][index] = new MONSTER_Bat(gamePanel);
+        gamePanel.monster[mapNumber][index].worldX = gamePanel.tileSize * 10;
+        gamePanel.monster[mapNumber][index].worldY = gamePanel.tileSize * 19;
+        index++;
+
+        gamePanel.monster[mapNumber][index] = new MONSTER_Bat(gamePanel);
+        gamePanel.monster[mapNumber][index].worldX = gamePanel.tileSize * 18;
+        gamePanel.monster[mapNumber][index].worldY = gamePanel.tileSize * 9;
+
+        mapNumber = 3;
+        index = 0;
+
+        gamePanel.monster[mapNumber][index] = new MONSTER_SkeletonLord(gamePanel);
+        gamePanel.monster[mapNumber][index].worldX = gamePanel.tileSize * 23;
+        gamePanel.monster[mapNumber][index].worldY = gamePanel.tileSize * 16;
     }
 
     public void setInteractiveTile() {

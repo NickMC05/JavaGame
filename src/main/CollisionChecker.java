@@ -67,6 +67,12 @@ public class CollisionChecker {
 
         int index = 999;
 
+        // Use a temporal direction when it's being knock backed
+        String direction = entity.direction;
+
+        if(entity.knockBack)
+            direction = entity.knockBackDirection;
+
         for (int i = 0; i < gamePanel.object[1].length; i++) {
             if (gamePanel.object[gamePanel.currentMap][i] != null) {
 
@@ -77,7 +83,7 @@ public class CollisionChecker {
                 gamePanel.object[gamePanel.currentMap][i].solidArea.y += gamePanel.object[gamePanel.currentMap][i].worldY;
 
                 // Moves the entity's collision area in its current direction
-                switch (entity.direction) {
+                switch (direction) {
                     case "up"    -> entity.solidArea.y -= entity.speed;
                     case "down"  -> entity.solidArea.y += entity.speed;
                     case "left"  -> entity.solidArea.x -= entity.speed;

@@ -84,7 +84,7 @@ public class MONSTER_Orc extends Entity {
             checkStartChasingOrNot(gamePanel.player, 5, 100);
 
             // Get a random direction
-            getRandomDirection();
+            getRandomDirection(120);
         }
 
         // Check if it attacks

@@ -33,7 +33,9 @@ public class GamePanel extends JPanel implements Runnable {
     public int maxWorldColumns = 50;
     public int maxWorldRows = 50;
     public final int maxMap = 10;
-    public int currentMap = 0;
+    // public int currentMap = 0;
+    // [TEST]
+    public int currentMap = 2;
 
     // Full screen
     int screenWidth2 = screenWidth;
@@ -117,7 +119,9 @@ public class GamePanel extends JPanel implements Runnable {
         environmentManager.setup();
 
         gameState = GameState.title;
-        currentArea = Area.outside;
+        // currentArea = Area.outside;
+        // [TEST]
+        currentArea = Area.dungeon;
 
         temporaryScreen = new BufferedImage(screenWidth, screenHeight, BufferedImage.TYPE_INT_ARGB);
         graphics2D = (Graphics2D) temporaryScreen.getGraphics();
@@ -135,6 +139,7 @@ public class GamePanel extends JPanel implements Runnable {
 
     public void resetGame(boolean restart) {
 
+        currentArea = Area.outside;
         player.setDefaultPositions();
         player.restoreStatus();
         player.resetCounter();
@@ -349,6 +354,8 @@ public class GamePanel extends JPanel implements Runnable {
             graphics2D.drawString("Column:" + (player.worldX+player.solidArea.x)/tileSize, x, y);
             y += lineHeight;
             graphics2D.drawString("Row:" + (player.worldY+player.solidArea.y)/tileSize, x, y);
+            y += lineHeight;
+            graphics2D.drawString("God Mode:" + keyHandler.godModeOn, x, y);
             y += lineHeight;
 
             // [DEBUG] Draw time

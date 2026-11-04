@@ -71,7 +71,7 @@ public class MONSTER_GreenSlime extends Entity {
             checkStartChasingOrNot(gamePanel.player,  5, 100);
 
             // Get a random direction
-            getRandomDirection();
+            getRandomDirection(120);
         }
     }
 

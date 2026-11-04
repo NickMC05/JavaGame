@@ -45,6 +45,7 @@ public class Entity {
     public boolean offBalance = false;
     public Entity loot;
     public boolean opened = false;
+    public boolean inRage = false;
 
     // Counter
     public int spriteCounter = 0;
@@ -124,9 +125,13 @@ public class Entity {
 
     public int getRow() { return (worldY + solidArea.y) / gamePanel.tileSize; }
 
-    public int getXdistance(Entity target) { return Math.abs(worldX - gamePanel.player.worldX); }
+    public int getCenterX() { return worldX + up1.getWidth() / 2; }
 
-    public int getYdistance(Entity target) { return Math.abs(worldY - gamePanel.player.worldY); }
+    public int getCenterY() { return worldY + left1.getHeight() / 2; }
+
+    public int getXdistance(Entity target) { return Math.abs(getCenterX() - target.worldX); }
+
+    public int getYdistance(Entity target) { return Math.abs(getCenterY() - target.worldY); }
 
     public int getTileDistance(Entity target) { return (getXdistance(target) + getYdistance(target)) / gamePanel.tileSize; }
 
@@ -317,22 +322,22 @@ public class Entity {
         switch (direction) {
 
             case "up":
-                if(gamePanel.player.worldY < worldY && yDistance < straight && xDistance < horizontal)
+                if(gamePanel.player.getCenterY() < getCenterY() && yDistance < straight && xDistance < horizontal)
                     targetInRange = true;
                 break;
 
             case "down":
-                if(gamePanel.player.worldY > worldY && yDistance < straight && xDistance < horizontal)
+                if(gamePanel.player.getCenterY() > getCenterY() && yDistance < straight && xDistance < horizontal)
                     targetInRange = true;
                 break;
 
             case "left":
-                if(gamePanel.player.worldX < worldX && xDistance < straight && yDistance < horizontal)
+                if(gamePanel.player.getCenterX() < getCenterX() && xDistance < straight && yDistance < horizontal)
                     targetInRange = true;
                 break;
 
             case "right":
-                if(gamePanel.player.worldX > worldX && xDistance < straight && yDistance < horizontal)
+                if(gamePanel.player.getCenterX() > getCenterX() && xDistance < straight && yDistance < horizontal)
                     targetInRange = true;
                 break;
         }
@@ -392,11 +397,11 @@ public class Entity {
         }
     }
 
-    public void getRandomDirection() {
+    public void getRandomDirection(int interval) {
 
         actionLockCounter++;
 
-        if (actionLockCounter == 120) {
+        if (actionLockCounter == interval) {
 
             Random random = new Random();
             int number = random.nextInt(4);
@@ -407,6 +412,31 @@ public class Entity {
                 case 1 -> direction = "down";
                 case 2 -> direction = "left";
                 case 3 -> direction = "right";
+            }
+
+            actionLockCounter = 0;
+        }
+    }
+
+    public void moveTowardPlayer(int interval) {
+
+        actionLockCounter++;
+
+        if (actionLockCounter > interval) {
+
+            if (getXdistance(gamePanel.player) > getYdistance(gamePanel.player)) {
+
+                if (gamePanel.player.getCenterX() < getCenterX())
+                    direction = "left";
+                else
+                    direction = "right";
+            }
+            else if (getXdistance(gamePanel.player) < getYdistance(gamePanel.player)) {
+
+                if (gamePanel.player.getCenterY() < getCenterY())
+                    direction = "up";
+                else
+                    direction = "down";
             }
 
             actionLockCounter = 0;
@@ -560,9 +590,9 @@ public class Entity {
         int screenY = worldY - gamePanel.player.worldY + gamePanel.player.screenY;
 
         // Render tiles that are visible in player camera
-        if (worldX + gamePanel.tileSize > gamePanel.player.worldX - gamePanel.player.screenX &&
+        if (worldX + gamePanel.tileSize * 5 > gamePanel.player.worldX - gamePanel.player.screenX &&
             worldX - gamePanel.tileSize < gamePanel.player.worldX + gamePanel.player.screenX &&
-            worldY + gamePanel.tileSize > gamePanel.player.worldY - gamePanel.player.screenY &&
+            worldY + gamePanel.tileSize * 5 > gamePanel.player.worldY - gamePanel.player.screenY &&
             worldY - gamePanel.tileSize < gamePanel.player.worldY + gamePanel.player.screenY) {
 
             BufferedImage image = null;
@@ -576,7 +606,7 @@ public class Entity {
                         if (spriteNumber == 1) image = up1;
                         if (spriteNumber == 2) image = up2;
                     } else {
-                        tempScreenY = screenY - gamePanel.tileSize;
+                        tempScreenY = screenY - up1.getHeight();
                         if (spriteNumber == 1) image = attackUp1;
                         if (spriteNumber == 2) image = attackUp2;
                     }
@@ -597,7 +627,7 @@ public class Entity {
                         if (spriteNumber == 1) image = left1;
                         if (spriteNumber == 2) image = left2;
                     } else {
-                        tempScreenX = screenX - gamePanel.tileSize;
+                        tempScreenX = screenX - left1.getWidth();
                         if (spriteNumber == 1) image = attackLeft1;
                         if (spriteNumber == 2) image = attackLeft2;
                     }

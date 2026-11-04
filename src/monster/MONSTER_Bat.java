@@ -1,0 +1,80 @@
+package monster;
+
+import entity.Entity;
+import main.GamePanel;
+import object.pickupOnly.OBJECT_Coin_Bronze;
+import object.pickupOnly.OBJECT_Heart;
+import object.pickupOnly.OBJECT_ManaCrystal;
+import object.projectiles.OBJECT_Rock;
+
+import java.util.Random;
+
+public class MONSTER_Bat extends Entity {
+
+    GamePanel gamePanel;
+
+    public MONSTER_Bat(GamePanel gamePanel) {
+
+        super(gamePanel);
+
+        this.gamePanel = gamePanel;
+
+        type = Type.monster;
+        name = "Bat";
+        defaultSpeed = 4;
+        speed = defaultSpeed;
+        maxLife = 7;
+        life = maxLife;
+        attack = 7;
+        defense = 0;
+        exp = 7;
+
+        solidArea.x = 3;
+        solidArea.y = 15;
+        solidArea.width = 42;
+        solidArea.height = 21;
+        solidAreaDefaultX = solidArea.x;
+        solidAreaDefaultY = solidArea.y;
+
+        getImage();
+    }
+
+    public void getImage() {
+
+        up1 = setup("/monster/bat_down_1", gamePanel.tileSize, gamePanel.tileSize);
+        up2 = setup("/monster/bat_down_2", gamePanel.tileSize, gamePanel.tileSize);
+        down1 = setup("/monster/bat_down_1", gamePanel.tileSize, gamePanel.tileSize);
+        down2 = setup("/monster/bat_down_2", gamePanel.tileSize, gamePanel.tileSize);
+        left1 = setup("/monster/bat_down_1", gamePanel.tileSize, gamePanel.tileSize);
+        left2 = setup("/monster/bat_down_2", gamePanel.tileSize, gamePanel.tileSize);
+        right1 = setup("/monster/bat_down_1", gamePanel.tileSize, gamePanel.tileSize);
+        right2 = setup("/monster/bat_down_2", gamePanel.tileSize, gamePanel.tileSize);
+    }
+
+    public void setAction() {
+
+        if (!onPath) {
+
+            // Get a random direction
+            getRandomDirection(10);
+        }
+    }
+
+    public void damageReaction() {
+
+        actionLockCounter = 0;
+    }
+
+    public void checkDrop() {
+
+        // Cast a die
+        int i = new Random().nextInt(4);
+
+        // Set the monster drop
+        switch (i) {
+            case 0, 1 -> dropItem(new OBJECT_Coin_Bronze(gamePanel));
+            case 2    -> dropItem(new OBJECT_Heart(gamePanel));
+            case 3    -> dropItem(new OBJECT_ManaCrystal(gamePanel));
+        }
+    }
+}
