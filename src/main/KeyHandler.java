@@ -56,16 +56,12 @@ public class KeyHandler implements KeyListener {
             case KeyEvent.VK_ENTER -> {
                 if (gamePanel.ui.commandNumber == 0) {
                     gamePanel.gameState = GamePanel.GameState.play;
-                    // gamePanel.playMusic(0);
-                    // [TEST]
-                    gamePanel.playMusic(19);
+                    gamePanel.playMusic(0);
                 }
                 else if (gamePanel.ui.commandNumber == 1) {
                     gamePanel.saveLoad.load();
                     gamePanel.gameState = GamePanel.GameState.play;
-                    // gamePanel.playMusic(0);
-                    // [TEST]
-                    gamePanel.playMusic(19);
+                    gamePanel.playMusic(0);
                 }
                 else if (gamePanel.ui.commandNumber == 2)
                     System.exit(0);

@@ -33,9 +33,7 @@ public class GamePanel extends JPanel implements Runnable {
     public int maxWorldColumns = 50;
     public int maxWorldRows = 50;
     public final int maxMap = 10;
-    // public int currentMap = 0;
-    // [TEST]
-    public int currentMap = 2;
+    public int currentMap = 0;
 
     // Full screen
     int screenWidth2 = screenWidth;
@@ -124,9 +122,7 @@ public class GamePanel extends JPanel implements Runnable {
         environmentManager.setup();
 
         gameState = GameState.title;
-        // currentArea = Area.outside;
-        // [TEST]
-        currentArea = Area.dungeon;
+        currentArea = Area.outside;
 
         temporaryScreen = new BufferedImage(screenWidth, screenHeight, BufferedImage.TYPE_INT_ARGB);
         graphics2D = (Graphics2D) temporaryScreen.getGraphics();

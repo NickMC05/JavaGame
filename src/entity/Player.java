@@ -44,11 +44,8 @@ public class Player extends Entity {
     public void setDefaultValues() {
 
         // Player's starting position and states
-        // worldX = gamePanel.tileSize * 23;
-        // worldY = gamePanel.tileSize * 21;
-        // [TEST]
-        worldX = gamePanel.tileSize * 8;
-        worldY = gamePanel.tileSize * 8;
+        worldX = gamePanel.tileSize * 23;
+        worldY = gamePanel.tileSize * 21;
         defaultSpeed = 4;
         speed = defaultSpeed;
         direction = "down";
@@ -111,8 +108,6 @@ public class Player extends Entity {
         inventory.add(currentShield);
         inventory.add(new OBJECT_Axe(gamePanel));
         inventory.add(new OBJECT_Key(gamePanel));
-        // [TEST]
-        inventory.add(new OBJECT_Lantern(gamePanel));
     }
 
     public int getAttack() {
